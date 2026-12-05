@@ -38,6 +38,10 @@ public class AcademicProfileService {
         return profiles.findActive(userId).map(p -> toDto(userId, p));
     }
 
+    public Optional<AcademicProfile> findActive(UUID userId) {
+        return profiles.findActive(userId);
+    }
+
     public AcademicProfile requireActive(UUID userId) {
         return profiles.findActive(userId).orElseThrow(() -> new NotFoundException("Your academic profile"));
     }

@@ -2,9 +2,15 @@ package com.smartstudy.academic;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import static com.smartstudy.support.TestData.body;
+import static com.smartstudy.support.TestData.expect;
+import static com.smartstudy.support.TestData.read;
+import static com.smartstudy.support.TestData.studentWithProfile;
+
 import com.jayway.jsonpath.JsonPath;
 import com.smartstudy.support.ApiClient;
 import com.smartstudy.support.IntegrationTestBase;
+import com.smartstudy.support.TestData.Student;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
@@ -30,39 +36,7 @@ class AcademicIntegrationTest extends IntegrationTestBase {
     @Autowired
     ApplicationEvents events;
 
-    record Setup(ApiClient client, String email, String universityId, String programmeId, String regulationId) {}
-
-    private static String body(MvcResult r) throws Exception {
-        return r.getResponse().getContentAsString();
-    }
-
-    private static String read(MvcResult r, String path) throws Exception {
-        Object v = JsonPath.read(body(r), path);
-        return v == null ? null : v.toString();
-    }
-
-    private static MvcResult expect(MvcResult r, int status) throws Exception {
-        assertThat(r.getResponse().getStatus()).as(body(r)).isEqualTo(status);
-        return r;
-    }
-
-    /** A student who adds a (test-only) university, programme and regulation and saves a profile for semester 1. */
-    private Setup studentWithProfile(boolean withRegulation) throws Exception {
-        ApiClient c = new ApiClient(mvc);
-        String email = c.registerNewStudent("Student");
-        String uni = read(expect(c.postJson("/api/catalog/institutions", """
-                {"name":"Test University %s","type":"UNIVERSITY","city":"Testville"}""".formatted(UUID.randomUUID())), 201), "$.id");
-        String prog = read(expect(c.postJson("/api/catalog/programmes", """
-                {"institutionId":"%s","name":"B.Com","level":"UG","durationSemesters":6}""".formatted(uni)), 201), "$.id");
-        String reg = read(expect(c.postJson("/api/catalog/regulations", """
-                {"programmeId":"%s","code":"R2023","effectiveFromAcademicYear":"2023-24"}""".formatted(prog)), 201), "$.id");
-        expect(c.putJson("/api/academic/profile", """
-                {"institutionId":"%s","programmeId":"%s","regulationId":%s,"currentYear":1,"currentSemester":1,"academicYear":"2026-27"}"""
-                .formatted(uni, prog, withRegulation ? "\"" + reg + "\"" : "null")), 200);
-        return new Setup(c, email, uni, prog, reg);
-    }
-
-    private String sharedCurriculum(Setup s, String regulationId, int semester, String year) {
+    private String sharedCurriculum(Student s, String regulationId, int semester, String year) {
         return jdbc.queryForObject("""
                 INSERT INTO curricula (university_id, programme_id, regulation_id, semester_no, academic_year,
                     verification_status, visibility) VALUES (?::uuid, ?::uuid, ?::uuid, ?, ?, 'STUDENT_UPLOADED', 'SHARED') RETURNING id""",
@@ -71,7 +45,7 @@ class AcademicIntegrationTest extends IntegrationTestBase {
 
     @Test
     void profileIsSavedAndSurvivesSigningInAgain() throws Exception {
-        Setup s = studentWithProfile(true);
+        Student s = studentWithProfile(mvc, true);
         s.client().forgetSession();
         expect(s.client().get("/api/academic/profile"), 401);
         s.client().login(s.email(), ApiClient.PASSWORD, false);
@@ -90,7 +64,7 @@ class AcademicIntegrationTest extends IntegrationTestBase {
 
     @Test
     void onlyAnExactMatchIsOfferedAndADifferentRegulationIsNot() throws Exception {
-        Setup s = studentWithProfile(true);
+        Student s = studentWithProfile(mvc, true);
         String otherReg = read(expect(s.client().postJson("/api/catalog/regulations", """
                 {"programmeId":"%s","code":"R2019"}""".formatted(s.programmeId())), 201), "$.id");
         String exact = sharedCurriculum(s, s.regulationId(), 1, "2026-27");
@@ -110,7 +84,7 @@ class AcademicIntegrationTest extends IntegrationTestBase {
 
     @Test
     void unknownRegulationRequiresExplicitConfirmation() throws Exception {
-        Setup s = studentWithProfile(false);
+        Student s = studentWithProfile(mvc, false);
         String candidate = sharedCurriculum(s, s.regulationId(), 1, "2026-27");
         MvcResult r = expect(s.client().get("/api/academic/curricula/matches"), 200);
         assertThat(read(r, "$[0].matchKind")).isEqualTo("NEEDS_REGULATION_CONFIRMATION");
@@ -127,7 +101,7 @@ class AcademicIntegrationTest extends IntegrationTestBase {
 
     @Test
     void sharedSyllabusCannotBeEditedButOwnSyllabusCan() throws Exception {
-        Setup s = studentWithProfile(true);
+        Student s = studentWithProfile(mvc, true);
         String shared = sharedCurriculum(s, s.regulationId(), 1, "2026-27");
         expect(s.client().postJson("/api/academic/curricula/" + shared + "/use", "{}"), 200);
         expect(s.client().postJson("/api/academic/curricula/" + shared + "/subjects", "{\"name\":\"Hack\"}"), 403);
@@ -154,7 +128,7 @@ class AcademicIntegrationTest extends IntegrationTestBase {
 
     @Test
     void prerequisiteCyclesAreRefused() throws Exception {
-        Setup s = studentWithProfile(true);
+        Student s = studentWithProfile(mvc, true);
         String[] ids = ownSubject(s.client());
         expect(s.client().postJson("/api/academic/topics/" + ids[3] + "/prerequisites", "{\"prerequisiteId\":\"%s\"}".formatted(ids[2])), 200);
         MvcResult cycle = expect(s.client().postJson("/api/academic/topics/" + ids[2] + "/prerequisites",
@@ -171,7 +145,7 @@ class AcademicIntegrationTest extends IntegrationTestBase {
 
     @Test
     void examCrudWithDaysLeftVersionCheckAndChangeEvent() throws Exception {
-        Setup s = studentWithProfile(true);
+        Student s = studentWithProfile(mvc, true);
         String[] ids = ownSubject(s.client());
         LocalDate today = LocalDate.now(ZoneId.of("Asia/Kolkata"));   // the test student's timezone
 
@@ -203,7 +177,7 @@ class AcademicIntegrationTest extends IntegrationTestBase {
 
     @Test
     void calendarEventsAndMarksValidation() throws Exception {
-        Setup s = studentWithProfile(true);
+        Student s = studentWithProfile(mvc, true);
         String[] ids = ownSubject(s.client());
         LocalDate day = LocalDate.of(2027, 1, 10);
         expect(s.client().postJson("/api/academic/events", """
@@ -226,14 +200,14 @@ class AcademicIntegrationTest extends IntegrationTestBase {
 
     @Test
     void anotherStudentCannotSeeOrChangeMyData() throws Exception {
-        Setup a = studentWithProfile(true);
+        Student a = studentWithProfile(mvc, true);
         String[] ids = ownSubject(a.client());
         LocalDate today = LocalDate.now(ZoneId.of("Asia/Kolkata"));
         String exam = read(expect(a.client().postJson("/api/academic/exams", examJson(ids[0], today.plusDays(9), ids[1], 50)), 201), "$.id");
         String event = read(expect(a.client().postJson("/api/academic/events", """
                 {"eventType":"OTHER","title":"Private","startDate":"%s"}""".formatted(today)), 201), "$.id");
 
-        Setup b = studentWithProfile(true);
+        Student b = studentWithProfile(mvc, true);
         ApiClient other = b.client();
         expect(other.get("/api/academic/subjects/" + ids[0]), 404);
         expect(other.postJson("/api/academic/subjects/" + ids[0] + "/units", "{\"title\":\"x\"}"), 404);

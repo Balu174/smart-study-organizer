@@ -77,6 +77,11 @@ public class ApiClient {
                 .with(csrf()).contentType(MediaType.APPLICATION_JSON).content(json)).andReturn();
     }
 
+    /** POST without a body but with an {@code If-Match} version header. */
+    public MvcResult withHeaderPost(String url, int ifMatchVersion) throws Exception {
+        return mvc.perform(withSession(post(url)).header("If-Match", ifMatchVersion).with(csrf())).andReturn();
+    }
+
     public MvcResult patchJson(String url, String json) throws Exception {
         return mvc.perform(withSession(MockMvcRequestBuilders.patch(url))
                 .with(csrf()).contentType(MediaType.APPLICATION_JSON).content(json)).andReturn();
@@ -84,6 +89,19 @@ public class ApiClient {
 
     public MvcResult delete(String url) throws Exception {
         return mvc.perform(withSession(MockMvcRequestBuilders.delete(url)).with(csrf())).andReturn();
+    }
+
+    /** Multipart upload of one file plus form fields (name, value, name, value…). */
+    public MvcResult upload(String url, String filename, byte[] content, String... fields) throws Exception {
+        var b = MockMvcRequestBuilders.multipart(url)
+                .file(new org.springframework.mock.web.MockMultipartFile("file", filename, "application/octet-stream", content));
+        for (int i = 0; i + 1 < fields.length; i += 2) {
+            b.param(fields[i], fields[i + 1]);
+        }
+        if (session != null) {
+            b.cookie(session);
+        }
+        return mvc.perform(b.with(csrf())).andReturn();
     }
 
     public Cookie sessionCookie() {

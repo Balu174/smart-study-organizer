@@ -101,6 +101,9 @@ public class ExamService {
 
     private void validate(UUID userId, ExamInput in) {
         access.readableBySubject(userId, in.subjectId());
+        if (in.sourceDocumentId() != null && !repo.documentOwnedBy(userId, in.sourceDocumentId())) {
+            throw ValidationException.forField("sourceDocumentId", "Choose one of your own documents.");
+        }
         var units = new HashSet<>(repo.unitIdsOfSubject(in.subjectId()));
         var topics = new HashSet<>(repo.topicIdsOfSubject(in.subjectId()));
         if (!units.containsAll(nullSafe(in.unitIds())) || !topics.containsAll(nullSafe(in.topicIds()))) {

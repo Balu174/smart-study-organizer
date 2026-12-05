@@ -18,7 +18,13 @@ import org.springframework.stereotype.Repository;
 public class CatalogRepository {
 
     /** Visibility rule used by every catalogue query (alias "x" is the table being read). */
-    private static final String VISIBLE = "(x.verified OR x.is_sample OR x.added_by_user_id = :userId)";
+    /**
+     * Every catalogue entry is visible to every student (decision E-32): a college added by one student must be
+     * selectable by classmates, otherwise they could neither find it nor add it again (duplicate check).
+     * Unverified entries are labelled "Student added — not verified yet" and sorted after verified ones.
+     * Kept as a named condition so a future moderation flag (e.g. hidden spam) has one place to go.
+     */
+    private static final String VISIBLE = "(x.id IS NOT NULL)";
 
     private final NamedParameterJdbcTemplate jdbc;
 

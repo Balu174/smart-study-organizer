@@ -59,6 +59,20 @@ public class ExamRepository {
                 (rs, i) -> map(rs)).stream().findFirst();
     }
 
+    /** An exam that came from a (replaced) document, matched by subject and name. */
+    public Optional<ExamRow> findFromDocument(UUID userId, UUID documentId, UUID subjectId, String name) {
+        return jdbc.query(SELECT + " WHERE e.user_id = :u AND e.source_document_id = :d AND e.subject_id = :s AND lower(e.name) = lower(:n)",
+                new MapSqlParameterSource("u", userId).addValue("d", documentId).addValue("s", subjectId).addValue("n", name.trim()),
+                (rs, i) -> map(rs)).stream().findFirst();
+    }
+
+    /** Documents are private: an exam may only point at the student's own document. */
+    public boolean documentOwnedBy(UUID userId, UUID documentId) {
+        return Boolean.TRUE.equals(jdbc.queryForObject(
+                "SELECT EXISTS (SELECT 1 FROM documents WHERE id = :d AND owner_user_id = :u)",
+                new MapSqlParameterSource("u", userId).addValue("d", documentId), Boolean.class));
+    }
+
     public UUID insert(UUID userId, UUID profileId, ExamDtos.ExamInput in, String verificationStatus, boolean sample) {
         return jdbc.queryForObject("""
                 INSERT INTO exams (user_id, academic_profile_id, name, exam_kind, subject_id, exam_date, start_time,

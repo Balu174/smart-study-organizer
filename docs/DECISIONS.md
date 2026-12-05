@@ -69,6 +69,7 @@ These are taken directly from `docs/MASTER_PROMPT.md` and are implemented as wri
 | E-29 | The CSRF token is read from the `XSRF-TOKEN` cookie and sent as `X-XSRF-TOKEN` by our own axios interceptor (fetches `/api/auth/csrf` when the cookie is missing; one automatic retry on `CSRF_INVALID`) | Works the same in every browser; the frontend and API are same-origin in dev (Vite proxy) and prod (bundled jar). A split-origin deployment would need extra CSRF configuration (noted in DEPLOYMENT.md later). |
 | E-30 | `/actuator/health` shows only `{"status":"UP"}` to anonymous visitors; components (DB, disk paths) are shown to admins only. Students see connection status through `/api/system/status` | Avoids leaking server paths; found during Phase 1 review. |
 | E-31 | Areas from later phases are visible in the sidebar but greyed out with a "Later" badge and are not links; their first-release actions (semester setup, skill goal) show a "Coming later" badge on the College/Skills pages. The pages offer only actions that already work (study week, balance, interests, pause skills) | Spec forbids buttons that look functional but do nothing. |
+| E-32 | Catalogue entries added by students (colleges, programmes, regulations) are visible to all students, labelled "Student added — not verified yet" and sorted after verified entries | Found in Phase 2 testing: when they were visible only to the person who added them, a classmate could neither find the college nor add it again (duplicate check). Names of institutions are not personal data. |
 
 ---
 

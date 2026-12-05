@@ -76,6 +76,12 @@ public class CalendarRepository {
                 new MapSqlParameterSource("id", id).addValue("u", userId));
     }
 
+    /** Removes events that came from a document which has been replaced by a newer version. */
+    public int deleteEventsFromDocument(UUID userId, UUID documentId) {
+        return jdbc.update("DELETE FROM academic_events WHERE user_id = :u AND source_document_id = :d",
+                new MapSqlParameterSource("u", userId).addValue("d", documentId));
+    }
+
     public boolean eventExists(UUID userId, UUID id) {
         return Boolean.TRUE.equals(jdbc.queryForObject("SELECT EXISTS (SELECT 1 FROM academic_events WHERE id = :id AND user_id = :u)",
                 new MapSqlParameterSource("id", id).addValue("u", userId), Boolean.class));

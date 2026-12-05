@@ -82,7 +82,7 @@ public class CalendarService {
         return repo.marks(userId, subjectId);
     }
 
-    static void validateMarks(List<ExamDtos.MarksComponentInput> components) {
+    public static void validateMarks(List<ExamDtos.MarksComponentInput> components) {
         BigDecimal total = components.stream().map(c -> c.weightPercent() == null ? BigDecimal.ZERO : c.weightPercent())
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         if (total.compareTo(BigDecimal.valueOf(100)) > 0) {
