@@ -71,6 +71,21 @@ public class ApiClient {
                 .with(csrf()).contentType(MediaType.APPLICATION_JSON).content(json)).andReturn();
     }
 
+    /** PUT with an {@code If-Match} version header (optimistic locking). */
+    public MvcResult putJson(String url, String json, int ifMatchVersion) throws Exception {
+        return mvc.perform(withSession(MockMvcRequestBuilders.put(url)).header("If-Match", ifMatchVersion)
+                .with(csrf()).contentType(MediaType.APPLICATION_JSON).content(json)).andReturn();
+    }
+
+    public MvcResult patchJson(String url, String json) throws Exception {
+        return mvc.perform(withSession(MockMvcRequestBuilders.patch(url))
+                .with(csrf()).contentType(MediaType.APPLICATION_JSON).content(json)).andReturn();
+    }
+
+    public MvcResult delete(String url) throws Exception {
+        return mvc.perform(withSession(MockMvcRequestBuilders.delete(url)).with(csrf())).andReturn();
+    }
+
     public Cookie sessionCookie() {
         return session;
     }

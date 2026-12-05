@@ -37,7 +37,19 @@ class SystemStatusIntegrationTest extends IntegrationTestBase {
         client.forgetSession();
         client.login(email, ApiClient.PASSWORD, false);
         String body = client.get("/api/system/status").getResponse().getContentAsString();
-        assertThat(body).contains("PostgreSQL 16").contains("companion settings").contains("poolTotal");
+        assertThat(body).contains("PostgreSQL 16").contains("poolTotal").contains(latestMigrationDescription());
+    }
+
+    /** The newest migration file, e.g. "V5__questions_roadmaps_projects.sql" -> "5 - questions roadmaps projects". */
+    private static String latestMigrationDescription() throws java.io.IOException {
+        try (var files = java.nio.file.Files.list(java.nio.file.Path.of("src/main/resources/db/migration"))) {
+            String name = files.map(f -> f.getFileName().toString())
+                    .filter(n -> n.matches("V\\d+__.*\\.sql"))
+                    .max(java.util.Comparator.comparingInt(n -> Integer.parseInt(n.substring(1, n.indexOf("__")))))
+                    .orElseThrow();
+            return name.substring(1, name.indexOf("__")) + " - "
+                    + name.substring(name.indexOf("__") + 2, name.length() - 4).replace('_', ' ');
+        }
     }
 
     @Test

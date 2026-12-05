@@ -79,6 +79,17 @@ class GlobalExceptionHandlerTest {
         assertThat(p.getDetail()).doesNotContain("SELECT");
     }
 
+    @Test
+    void onlyConnectionProblemsAreReportedAsDatabaseUnavailable() {
+        ProblemDetail down = handler.database(new org.springframework.jdbc.CannotGetJdbcConnectionException("no connection"));
+        assertThat(down.getStatus()).isEqualTo(503);
+        assertThat(down.getProperties()).containsEntry("code", "DATABASE_ERROR");
+        ProblemDetail bug = handler.database(new org.springframework.jdbc.BadSqlGrammarException("q", "SELECT x", new java.sql.SQLException()));
+        assertThat(bug.getStatus()).isEqualTo(500);
+        assertThat(bug.getProperties()).containsEntry("code", "INTERNAL_ERROR");
+        assertThat(bug.getDetail()).doesNotContain("SELECT");
+    }
+
     /** Exposes the package-private handler methods to this test. */
     static class TestableHandler extends GlobalExceptionHandler {
         ProblemDetail app(AppException ex) {
@@ -87,6 +98,10 @@ class GlobalExceptionHandlerTest {
 
         ProblemDetail duplicate(DuplicateKeyException ex) {
             return invoke("handleDuplicate", DuplicateKeyException.class, ex);
+        }
+
+        ProblemDetail database(org.springframework.dao.DataAccessException ex) {
+            return invoke("handleDatabase", org.springframework.dao.DataAccessException.class, ex);
         }
 
         ProblemDetail unexpected(Exception ex) {

@@ -106,11 +106,19 @@ public class GlobalExceptionHandler {
                 "Please send the data as JSON.");
     }
 
+    /**
+     * Only real connection/timeout problems are reported as "couldn't reach the database" (503). Any other
+     * database error (for example a bug in a query) is an internal error: saying the database is down would be untrue.
+     */
     @ExceptionHandler(DataAccessException.class)
     ProblemDetail handleDatabase(DataAccessException ex) {
-        log.error("Database error", ex);
-        return ProblemFactory.create(HttpStatus.SERVICE_UNAVAILABLE, "DATABASE_ERROR", "Database problem",
-                "We couldn't reach the database just now. Please try again in a moment.");
+        if (ex instanceof org.springframework.dao.DataAccessResourceFailureException
+                || ex instanceof org.springframework.dao.TransientDataAccessException) {
+            log.error("Database unavailable", ex);
+            return ProblemFactory.create(HttpStatus.SERVICE_UNAVAILABLE, "DATABASE_ERROR", "Database problem",
+                    "We couldn't reach the database just now. Please try again in a moment.");
+        }
+        return handleUnexpected(ex);
     }
 
     @ExceptionHandler(Exception.class)
