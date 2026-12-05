@@ -19,14 +19,19 @@ updated when migrations land. Columns marked † are additions to the spec's min
 
 | Migration | Phase | Contents |
 |---|---|---|
-| `V1__baseline.sql` | 1 | users, user_preferences, login_attempts, Spring Session tables, institutions, programmes, curriculum_regulations, audit_log, learning_outcome_events, content_reports |
-| `V2__learning_core.sql` | 1 | curricula, subjects, units, skill_tracks, concepts, concept_prerequisites, concept_connections, concept_mastery, mastery_events (tables used by later phases) |
-| `V3__academic.sql` | 2 | academic_profiles, academic_profile_curricula, documents, extraction_jobs, academic_events, exams, exam_portions, marks_components, curriculum_share_requests |
-| `V4__questions_roadmaps_skills.sql` | 2 | questions, question_concepts, learning_goals, roadmaps, roadmap_items, plan_changes, projects, project_milestones |
-| `V5__ai_companion.sql` | 3 | companion_settings, conversations, messages, ai_usage_log, ai_daily_usage |
-| `V6__studio_assessment.sql` | 4 | lessons, lesson_jobs†, lesson_progress, practice_sessions, attempts, answer_drafts |
-| `V7__adaptive.sql` | 5 | adaptation_decisions, gap_diagnoses |
-| `V8__motivation_resources.sql` | 6 | xp_ledger, daily_activity, streaks, badges, user_badges, missions, weekly_goals, resources, resource_links, resource_feedback, dashboard_item_states† |
+| `V1__baseline.sql` | 1 ✅ | users, user_preferences, login_attempts, Spring Session tables, institutions, programmes, curriculum_regulations, audit_log, learning_outcome_events, content_reports |
+| `V2__learning_core.sql` | 1 ✅ | curricula, subjects, units, skill_tracks, **learning_goals**, concepts, concept_prerequisites, concept_connections, concept_mastery, mastery_events (tables used by later phases; the dashboard already reads concept_mastery and learning_goals) |
+| `V3__companion_settings.sql` | 1 ✅ | companion_settings (needed in Phase 1 for onboarding step 3 and Settings › Companion) |
+| `V4__academic.sql` | 2 | academic_profiles, academic_profile_curricula, documents, extraction_jobs, academic_events, exams, exam_portions, marks_components, curriculum_share_requests |
+| `V5__questions_roadmaps.sql` | 2–3 | questions, question_concepts, roadmaps, roadmap_items, plan_changes, projects, project_milestones |
+| `V6__ai_companion.sql` | 3 | conversations, messages, ai_usage_log, ai_daily_usage |
+| `V7__studio_assessment.sql` | 4 | lessons, lesson_jobs†, lesson_progress, practice_sessions, attempts, answer_drafts |
+| `V8__adaptive.sql` | 5 | adaptation_decisions, gap_diagnoses |
+| `V9__motivation_resources.sql` | 6 | xp_ledger, daily_activity, streaks, badges, user_badges, missions, weekly_goals, resources, resource_links, resource_feedback, dashboard_item_states† |
+
+Renumbering note (Phase 1, 2026-12-05): `learning_goals` moved into V2 and `companion_settings` into its own V3
+because Phase 1 already uses them. Later migrations shift by one number. Exact file names of future migrations may
+still change; the rule that matters is that an applied migration is never renamed or edited.
 
 Applied migrations are never edited; fixes go in new migrations.
 
