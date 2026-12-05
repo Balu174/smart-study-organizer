@@ -93,6 +93,11 @@ app:
     max-failures: 5
     window-minutes: 15
 
+# Exam planner (M.5). Sprint is suggested when the exam is this many days away or closer.
+planner:
+  sprint-threshold-days: 5
+  missed-sweep-cron: "0 7 * * * *"   # hourly check for sessions missed on earlier days
+
 ai:
   provider: ${AI_PROVIDER:none}
   api-key: ${AI_API_KEY:}

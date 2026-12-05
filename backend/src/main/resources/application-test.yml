@@ -6,6 +6,8 @@ app:
   login:
     max-failures: 5
     window-minutes: 15
+planner:
+  missed-sweep-cron: "-"   # disabled in tests; tests call the sweeper directly
 logging:
   level:
     com.smartstudy: INFO

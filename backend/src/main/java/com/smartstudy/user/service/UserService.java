@@ -28,9 +28,11 @@ public class UserService {
     private final CompanionSettingsService companion;
     private final PasswordEncoder encoder;
     private final PasswordPolicy policy;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     public UserService(UserRepository users, PreferencesRepository preferences, CompanionSettingsService companion,
-                       PasswordEncoder encoder, PasswordPolicy policy) {
+                       PasswordEncoder encoder, PasswordPolicy policy, org.springframework.context.ApplicationEventPublisher events) {
+        this.events = events;
         this.users = users;
         this.preferences = preferences;
         this.companion = companion;
@@ -62,7 +64,7 @@ public class UserService {
 
     @Transactional
     public PreferencesDto updatePreferences(UUID userId, PreferencesDto dto) {
-        preferences(userId);
+        UserPreferences before = preferences(userId);
         if (dto.restDays().stream().distinct().count() != dto.restDays().size()) {
             throw ValidationException.forField("restDays", "Each rest day can only be chosen once.");
         }
@@ -73,7 +75,13 @@ public class UserService {
                 dto.serifLessons(), dto.textScale(), dto.sectionBalance(), dto.skillsPaused(), dto.remindersEnabled(),
                 dto.quietHours() == null || dto.quietHours().start() == null ? null
                         : new UserPreferences.QuietHours(dto.quietHours().start(), dto.quietHours().end())));
-        return PreferencesDto.from(preferences(userId));
+        UserPreferences after = preferences(userId);
+        boolean timeChanged = java.util.Arrays.stream(java.time.DayOfWeek.values()).anyMatch(d -> before.minutesFor(d) != after.minutesFor(d))
+                || !new java.util.HashSet<>(before.restDays()).equals(new java.util.HashSet<>(after.restDays()));
+        if (timeChanged) {
+            events.publishEvent(new StudyTimeChangedEvent(userId));
+        }
+        return PreferencesDto.from(after);
     }
 
     /**
