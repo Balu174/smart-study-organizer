@@ -3,8 +3,7 @@
 > Next session: read `docs/MASTER_PROMPT.md`, this file, and `docs/DECISIONS.md` first, then continue.
 
 ## Current phase
-**Phase 0 — Analysis, validation and design: COMPLETE, waiting for the person's answers and approval (STOP).**
-Phase 1 must not start until the answers are recorded in `docs/DECISIONS.md` §4.
+**Phase 0 complete and approved (answers in `DECISIONS.md` §4). Phase 1 — Product foundation: IN PROGRESS.**
 
 ## Toolchain (checked 2026-12-05, cloud session)
 | Tool | Version | Notes |

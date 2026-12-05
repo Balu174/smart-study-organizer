@@ -72,20 +72,29 @@ Full explanations (problem, why it matters, severity, what happens if ignored) a
 
 | ID | Recommendation | Status |
 |---|---|---|
-| R-01 | Build order safeguard: if the session budget runs short, finish phases in order and stop at a clean checkpoint rather than shipping every module half-done | ❓ awaiting |
-| R-02 | Mock exams in release 1 are "pattern-based practice sets" (sections, marks, timer) without automatic choice-rule enforcement ("answer any 5 of 8") — choice rules shown as text only | ❓ awaiting |
-| R-03 | Skill-roadmap "drag to order" uses up/down buttons (accessible, mobile-friendly) instead of drag-and-drop | ❓ awaiting |
-| R-04 | Knowledge-map graph view on phones: list view is default below 768 px; graph view still available | ❓ awaiting |
-| R-05 | Password recovery: the spec has no email sending, so self-service "Forgot password" is impossible. Add an admin-assisted reset (admin sets a one-time temporary password; the student must change it at next login) | ❓ awaiting |
-| R-06 | Add an "Report a problem with this academic data" button on curriculum/exam data (feeds the existing content-report queue) | ❓ awaiting |
-| R-07 | Curated seed content scope: Python track fully authored (as specified); Excel track 6 concepts; no other curated lessons | ❓ awaiting (this is what the spec says; asking to confirm no more is expected) |
-| R-08 | Language: English-only UI in release 1; AI answers may follow the student's preferred language | ❓ awaiting |
+| R-01 | Build order safeguard: if the session budget runs short, finish phases in order and stop at a clean checkpoint rather than shipping every module half-done | ✅ approved 2026-12-05 |
+| R-02 | Mock exams in release 1 are "pattern-based practice sets" (sections, marks, timer) without automatic choice-rule enforcement ("answer any 5 of 8") — choice rules shown as text only | ✅ approved 2026-12-05 |
+| R-03 | Skill-roadmap "drag to order" uses up/down buttons (accessible, mobile-friendly) instead of drag-and-drop | ✅ approved 2026-12-05 |
+| R-04 | Knowledge-map graph view on phones: list view is default below 768 px; graph view still available | ✅ approved 2026-12-05 |
+| R-05 | Password recovery: the spec has no email sending, so self-service "Forgot password" is impossible. Add an admin-assisted reset (admin sets a one-time temporary password; the student must change it at next login) | ✅ approved 2026-12-05 |
+| R-06 | Add an "Report a problem with this academic data" button on curriculum/exam data (feeds the existing content-report queue) | ✅ approved 2026-12-05 |
+| R-07 | Curated seed content scope: Python track fully authored (as specified); Excel track 6 concepts; no other curated lessons | ✅ approved 2026-12-05 |
+| R-08 | Language: English-only UI in release 1; AI answers may follow the student's preferred language | ✅ approved 2026-12-05 |
 
 ---
 
 ## 4. Answers from the person (Phase 0 open questions)
 
-_Not answered yet. Will be recorded here before Phase 1 starts._
+Answered 2026-12-05:
+
+| Question | Answer |
+|---|---|
+| Recommendations R-01 … R-08 | **Approved, all of them.** They are now binding decisions. |
+| AI provider | `none` during the build (environment note). The Anthropic and OpenAI-compatible providers are still built, and the README explains how to enable them. Live-AI tests are reported as "not executed". |
+| Docker on the person's computer | **Will install Docker Desktop.** The README puts the Docker path first and still documents native PostgreSQL. |
+| Demo / pilot institution | **Both**: keep the labelled sample "Demo University — B.Com Semester 1 (SAMPLE DATA)" (demo profile only), and the person adds their real college later through the in-app "Add a missing college" flow (M.2). No name was given, so no real institution is seeded. Rule: a real institution may get a catalogue entry, but its subjects and exams only come from documents the person uploads. Nothing is invented. |
+| Admin | **The person themselves**, via `APP_ADMIN_EMAIL` and `APP_ADMIN_PASSWORD` in their own `.env` (never in chat). |
+| English-only UI | **Yes** (R-08 approved). |
 
 ---
 
