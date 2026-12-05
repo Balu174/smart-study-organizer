@@ -1,0 +1,94 @@
+# Decisions Log
+
+This file records every decision, using the four categories from MASTER_PROMPT.md A.4.
+Approved decisions are binding for all future sessions.
+
+Legend: ✅ confirmed · ⚙️ engineering default (may be overridden) · ❓ awaiting approval · 🔮 future
+
+---
+
+## 1. Confirmed product decisions (from the specification)
+
+These are taken directly from `docs/MASTER_PROMPT.md` and are implemented as written. The full list lives in
+`docs/PRD.md` §2. The most important ones:
+
+| ID | Decision | Source |
+|---|---|---|
+| C-01 | Two functional learning sections (College Learning, My Skill Development) from release 1 | B.2, C.2 |
+| C-02 | One shared AI ecosystem (one companion/tutor, one adaptive engine, one Studio) | B.2, C.3 |
+| C-03 | Academic and skill records (goals, roadmaps, maps, mastery) are kept separate | B.2, M.14, M.21 |
+| C-04 | Mastery is evidence-based; one quiz can never produce MASTERED | C.7, M.13 |
+| C-05 | Exam readiness is a separate model and display from mastery | M.5 |
+| C-06 | Academic data always shows source, version and verification status | C.8, M.2, M.3 |
+| C-07 | Uploaded documents are always private; only structured facts may be shared, opt-in, admin-verified | M.3 |
+| C-08 | Curriculum reuse only on an exact match of institution/university + programme + regulation + semester + academic year/version | M.2 |
+| C-09 | Nothing extracted by AI becomes a record without student confirmation | M.3, D.8 |
+| C-10 | App is useful without an AI key; no fake AI output outside the `test` profile | A.5, D.9 |
+| C-11 | Student code never runs on the app server (Judge0 only, or not executed) | D.1, M.11 |
+| C-12 | XP/streaks only for meaningful learning actions; no guilt-based messaging | M.18, C.14 |
+| C-13 | Never invent URLs, academic data, dates or rules; demo data is clearly labelled SAMPLE | A.5 |
+| C-14 | Java Spring Boot holds all business logic; React holds none; Spring JDBC (no JPA); PostgreSQL stores everything | C.17–C.20 |
+| C-15 | Registration requires 18+ confirmation; under-18 support is a future item | D.8 |
+| C-16 | Skill goals are built in Phase 2 alongside academic work so both sections are functional early | F, Phase 2 |
+| C-17 | Future enhancements (M.23) are documented and shown only as "Coming later" | M.23 |
+
+---
+
+## 2. Engineering defaults ⚙️
+
+| ID | Decision | Reason |
+|---|---|---|
+| E-01 | **Java 21** (21.0.13 installed) | Required LTS minimum; it is what this environment has. |
+| E-02 | **Spring Boot 4.2.0** — latest stable on Maven Central on 2026-12-05 (checked `maven-metadata.xml`), supports Java 17+ so Java 21 is fine | Spec requires the latest stable release that supports Java 21. All Spring deps come from the Boot BOM. If a required library (e.g. springdoc) proves incompatible in Phase 1, fall back to the newest compatible 4.x and record it here. |
+| E-03 | **springdoc-openapi 3.x** (3.2.1 latest) | The 3.x line targets Spring Boot 4 / Spring Framework 7. |
+| E-04 | **Flyway** for migrations (version from Boot BOM) | Flyway runs plain SQL over JDBC, so it fits the "JDBC, no ORM" rule and is easy for a beginner to read. |
+| E-05 | **Testcontainers** (PostgreSQL 16 image) for integration tests; fallback to local PostgreSQL via `TEST_DB_*` | Docker daemon starts and pulls images in this environment (verified 2026-12-05). Fallback keeps tests runnable on machines without Docker. |
+| E-06 | **PostgreSQL 16+** | Spec preference; uses jsonb, gen_random_uuid(), partial indexes, timestamptz. |
+| E-07 | **Server-side sessions** (Spring Session JDBC), cookie `HttpOnly`, `SameSite=Lax`, `Secure` in prod | For a same-origin SPA, cookie sessions are simpler and safer than storing JWTs in the browser, and they survive restarts because they live in PostgreSQL. |
+| E-08 | **CSRF** via cookie token repository + SPA handler; Axios sends `X-XSRF-TOKEN` | Current Spring Security SPA recommendation. |
+| E-09 | **BCrypt strength 12** behind `DelegatingPasswordEncoder` | Standard, well supported; delegating encoder lets us upgrade later. |
+| E-10 | **React 18+ / TypeScript / Vite**, TanStack Query, React Router data router, Zustand only for UI state | Spec. |
+| E-11 | **CSS Modules + CSS custom-property tokens**, Radix primitives, lucide icons | Lightweight, readable, accessible. |
+| E-12 | **Lazy-loaded heavy modules**: Mermaid, KaTeX, React Flow + dagre, Recharts, CodeMirror 6 | Keeps the initial bundle ≤ 250 KB gzipped for low-end phones. |
+| E-13 | **Self-hosted fonts** via @fontsource (Inter, Source Serif 4, JetBrains Mono) | No external CDN: privacy and slow connections. |
+| E-14 | **AI provider-agnostic** `AiProvider` interface: Anthropic Messages API + OpenAI-compatible Chat Completions + Disabled; plain `java.net.http.HttpClient` | No vendor lock-in; educational, explicit Java code. |
+| E-15 | **`AI_PROVIDER=none` during the whole build**; `StubAiProvider` exists only in the `test` profile | The person will not provide a key during the build (environment note). Live-AI tests are reported as "not executed". |
+| E-16 | **Judge0** behind a `CodeRunner` interface; `DisabledCodeRunner` default | Never execute student code in the JVM. |
+| E-17 | **Single-jar production build** with Maven profile `-Pprod-bundle` (frontend copied into `static/`), plus `docker-compose.full.yml` | One deployable artifact. |
+| E-18 | Enums stored as `text` + `CHECK` constraints | Easier to evolve than PostgreSQL enum types. |
+| E-19 | Business thresholds in `application.yml` under `learning.*`, `planner.*`, `motivation.*`, `ai.*` | Tunable and testable. |
+| E-20 | Events: synchronous `@EventListener` inside the grading transaction for mastery (must be consistent with the attempt); `@TransactionalEventListener(AFTER_COMMIT)` for XP, streaks, badges, missions, analytics | Mastery must never disagree with the attempt that produced it; motivation side-effects may lag by milliseconds and must not roll back learning evidence if they fail. |
+| E-21 | Release ZIP committed to `release/` on the development branch (person downloads it from GitHub) | Environment note: the person cannot access this cloud machine's files. |
+| E-22 | Light-theme semantic colours used for **text** are darkened to pass WCAG AA (see `UI_DESIGN_SYSTEM.md`); original spec colours are kept for fills, icons and borders where 3:1 suffices | Spec requires AA; measured ratios in `UI_DESIGN_SYSTEM.md`. |
+| E-23 | A `concepts` row represents both academic "topics" and skill concepts (one table, `domain` column) | One mastery engine for both sections while records stay separate by domain. |
+| E-24 | Universities and colleges both live in `institutions` (with `type` and `parent_university_id`) | Matches the spec schema; avoids two near-identical tables. |
+
+---
+
+## 3. Recommendations awaiting approval ❓
+
+Full explanations (problem, why it matters, severity, what happens if ignored) are in `docs/PRD.md` §5.
+**None of these are implemented until the person approves them.**
+
+| ID | Recommendation | Status |
+|---|---|---|
+| R-01 | Build order safeguard: if the session budget runs short, finish phases in order and stop at a clean checkpoint rather than shipping every module half-done | ❓ awaiting |
+| R-02 | Mock exams in release 1 are "pattern-based practice sets" (sections, marks, timer) without automatic choice-rule enforcement ("answer any 5 of 8") — choice rules shown as text only | ❓ awaiting |
+| R-03 | Skill-roadmap "drag to order" uses up/down buttons (accessible, mobile-friendly) instead of drag-and-drop | ❓ awaiting |
+| R-04 | Knowledge-map graph view on phones: list view is default below 768 px; graph view still available | ❓ awaiting |
+| R-05 | Password recovery: the spec has no email sending, so self-service "Forgot password" is impossible. Add an admin-assisted reset (admin sets a one-time temporary password; the student must change it at next login) | ❓ awaiting |
+| R-06 | Add an "Report a problem with this academic data" button on curriculum/exam data (feeds the existing content-report queue) | ❓ awaiting |
+| R-07 | Curated seed content scope: Python track fully authored (as specified); Excel track 6 concepts; no other curated lessons | ❓ awaiting (this is what the spec says; asking to confirm no more is expected) |
+| R-08 | Language: English-only UI in release 1; AI answers may follow the student's preferred language | ❓ awaiting |
+
+---
+
+## 4. Answers from the person (Phase 0 open questions)
+
+_Not answered yet. Will be recorded here before Phase 1 starts._
+
+---
+
+## 5. Future enhancements 🔮
+
+See `docs/FUTURE_ENHANCEMENTS.md` (written in Phase 1) and MASTER_PROMPT.md M.23.
