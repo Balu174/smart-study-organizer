@@ -1,0 +1,78 @@
+.shell { min-height: 100vh; display: flex; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; flex: none; width: var(--sidebar-width);
+  background: var(--color-surface); border-right: 1px solid var(--color-border);
+  display: flex; flex-direction: column; padding: var(--space-4) var(--space-3); gap: var(--space-1);
+}
+.brand { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; padding: var(--space-2) var(--space-3) var(--space-4); color: var(--color-text); text-decoration: none; }
+.brand img { width: 28px; height: 28px; }
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+.nav-group + .nav-group { margin-top: var(--space-4); }
+.nav-heading { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); padding: 0 var(--space-3) var(--space-1); }
+.nav-link {
+  display: flex; align-items: center; gap: var(--space-3); min-height: 40px; padding: 0 var(--space-3);
+  border-radius: var(--radius-control); color: var(--color-text); text-decoration: none; font-size: var(--text-sm); font-weight: 500;
+}
+.nav-link:hover { background: var(--color-surface-subtle); color: var(--color-text); }
+.nav-link.active { background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); color: var(--color-primary); }
+.nav-link.college.active { background: color-mix(in srgb, var(--color-college) 10%, var(--color-surface)); color: var(--color-college-text); }
+.nav-link.skills.active { background: color-mix(in srgb, var(--color-skills) 10%, var(--color-surface)); color: var(--color-skills-text); }
+.nav-link svg { width: 20px; height: 20px; flex: none; }
+.nav-later { color: var(--color-text-secondary); cursor: default; justify-content: space-between; }
+.nav-later:hover { background: none; color: var(--color-text-secondary); }
+.nav-later .badge { font-size: 0.6875rem; padding: 0 6px; }
+.sidebar-footer { margin-top: auto; }
+
+.main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--space-3);
+  min-height: 60px; padding: var(--space-2) var(--space-4); background: color-mix(in srgb, var(--color-canvas) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-border);
+}
+.topbar .spacer { flex: 1; }
+.topbar .brand { padding: 0; display: none; }
+.section-switch { display: inline-flex; padding: 3px; gap: 2px; background: var(--color-surface-subtle); border-radius: var(--radius-pill); border: 1px solid var(--color-border); }
+.section-switch a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-pill); text-decoration: none; color: var(--color-text-secondary); font-size: var(--text-sm); font-weight: 500; }
+.section-switch a.active.college { background: var(--color-surface); color: var(--color-college-text); box-shadow: var(--shadow-1); }
+.section-switch a.active.skills { background: var(--color-surface); color: var(--color-skills-text); box-shadow: var(--shadow-1); }
+.profile-trigger { display: inline-flex; align-items: center; gap: var(--space-2); background: none; border: none; cursor: pointer; padding: var(--space-1); border-radius: var(--radius-pill); min-height: 44px; }
+.menu-content { min-width: 220px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); box-shadow: var(--shadow-2); padding: var(--space-2); z-index: 40; }
+.menu-label { padding: var(--space-2) var(--space-3); font-size: var(--text-sm); }
+.menu-item { display: flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-3); border-radius: var(--radius-control); cursor: pointer; font-size: var(--text-sm); outline: none; color: var(--color-text); text-decoration: none; }
+.menu-item[data-highlighted] { background: var(--color-surface-subtle); }
+.menu-sep { height: 1px; background: var(--color-border); margin: var(--space-1) 0; }
+main:focus { outline: none; }
+
+.bottom-nav {
+  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--color-surface);
+  border-top: 1px solid var(--color-border); padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav ul { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
+.bottom-nav a, .bottom-nav button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; width: 100%;
+  font-size: var(--text-xs); color: var(--color-text-secondary); text-decoration: none; background: none; border: none; cursor: pointer;
+}
+.bottom-nav a.active { color: var(--color-primary); font-weight: 600; }
+.bottom-nav a.active.college { color: var(--color-college-text); }
+.bottom-nav a.active.skills { color: var(--color-skills-text); }
+.more-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: flex; flex-direction: column; gap: var(--space-1); }
+
+/* Tablet: icon-only sidebar */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sidebar { width: 72px; padding-inline: var(--space-2); }
+  .sidebar .nav-text, .sidebar .nav-heading, .sidebar .brand-text, .sidebar .nav-later { display: none; }
+  .sidebar .nav-link { justify-content: center; padding: 0; min-height: 44px; }
+}
+/* Mobile: bottom navigation instead of the sidebar */
+@media (max-width: 767px) {
+  .sidebar { display: none; }
+  .bottom-nav { display: block; }
+  .main-col { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .topbar .brand { display: flex; }
+  .topbar .section-switch { display: none; }
+}
+
+/* Public pages (landing, login, register) */
+.public-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.public-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-6); max-width: var(--content-max); width: 100%; margin: 0 auto; }
+.auth-card { width: min(440px, calc(100vw - 32px)); margin: var(--space-8) auto var(--space-12); }

@@ -61,8 +61,9 @@ management:
         include: health,info
   endpoint:
     health:
-      show-details: always
-      show-components: always
+      show-details: when-authorized   # details (disk paths, DB) only for admins
+      show-components: when-authorized
+      roles: ADMIN
 
 springdoc:
   swagger-ui:

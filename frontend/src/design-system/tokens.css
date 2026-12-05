@@ -1,0 +1,122 @@
+/* Design tokens — values and contrast ratios are documented in docs/UI_DESIGN_SYSTEM.md. */
+:root {
+  color-scheme: light;
+  --color-canvas: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f2f4;
+  --color-border: #e4e6ea;
+  --color-border-strong: #c9cdd4;
+  --color-text: #1b1f27;
+  --color-text-secondary: #5b6372;
+  --color-primary: #3557d6;
+  --color-primary-hover: #2b49bd;
+  --color-on-primary: #ffffff;
+  --color-college: #4c4fd8;
+  --color-college-text: #4c4fd8;
+  --color-skills: #0e8a7e;
+  --color-skills-text: #0b7268;
+  --color-success: #2f9e6e;
+  --color-success-text: #237a55;
+  --color-attention: #c47a12;
+  --color-attention-text: #975d0b;
+  --color-error: #d64545;
+  --color-error-text: #c03535;
+  --color-info: #2b7bc0;
+  --color-info-text: #1f649e;
+
+  --state-not-started: #5f6673;
+  --state-upcoming: #475569;
+  --state-learning: #3557d6;
+  --state-needs-practice: #975d0b;
+  --state-needs-revision: #9a4a0b;
+  --state-demonstrated: #0b7268;
+  --state-mastered: #1e6b4a;
+
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-sheet: 16px;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-2: 0 8px 24px rgb(0 0 0 / 0.1);
+  --motion-fast: 150ms;
+  --motion-normal: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --content-max: 1200px;
+  --sidebar-width: 248px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-canvas: #0f1115;
+  --color-surface: #171a21;
+  --color-surface-subtle: #1e222b;
+  --color-border: #2a2f3a;
+  --color-border-strong: #3a4150;
+  --color-text: #e9ecf1;
+  --color-text-secondary: #a3abb8;
+  --color-primary: #7d97ff;
+  --color-primary-hover: #97acff;
+  --color-on-primary: #0f1115;
+  --color-college: #8f92ff;
+  --color-college-text: #8f92ff;
+  --color-skills: #3cc2b3;
+  --color-skills-text: #3cc2b3;
+  --color-success: #5cc79a;
+  --color-success-text: #5cc79a;
+  --color-attention: #e6a23c;
+  --color-attention-text: #e6a23c;
+  --color-error: #f07070;
+  --color-error-text: #f07070;
+  --color-info: #64a8e6;
+  --color-info-text: #64a8e6;
+
+  --state-not-started: #9ca3af;
+  --state-upcoming: #94a3b8;
+  --state-learning: #7d97ff;
+  --state-needs-practice: #e6a23c;
+  --state-needs-revision: #f0a060;
+  --state-demonstrated: #3cc2b3;
+  --state-mastered: #5cc79a;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+html[data-text-scale='SM'] { font-size: 93.75%; }
+html[data-text-scale='MD'] { font-size: 100%; }
+html[data-text-scale='LG'] { font-size: 112.5%; }
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}

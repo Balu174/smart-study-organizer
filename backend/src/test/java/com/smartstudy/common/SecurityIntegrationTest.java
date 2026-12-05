@@ -37,10 +37,12 @@ class SecurityIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
-    void healthIsPublicAndShowsDatabaseUp() throws Exception {
+    void healthIsPublicButHidesDetailsFromAnonymousVisitors() throws Exception {
+        // Overall status only: disk paths and database details are for admins (see /api/system/status).
         mvc.perform(get("/actuator/health"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.components.db.status").value("UP"));
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.components").doesNotExist());
     }
 
     @Test
