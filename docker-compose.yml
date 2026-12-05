@@ -1,0 +1,64 @@
+# Starts PostgreSQL for development:   docker compose up -d postgres
+# Optional Judge0 code runner:         docker compose --profile judge0 up -d
+# Values come from the .env file next to this file.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartstudy-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smartstudy}
+      POSTGRES_USER: ${POSTGRES_USER:-smartstudy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartstudy-pgdata:/var/lib/postgresql/data   # data survives container restarts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # ---- Optional: Judge0 sandbox for running student code (needs Docker and ~2 GB RAM) ----
+  judge0-db:
+    image: postgres:16-alpine
+    profiles: ["judge0"]
+    environment:
+      POSTGRES_DB: judge0
+      POSTGRES_USER: judge0
+      POSTGRES_PASSWORD: ${JUDGE0_DB_PASSWORD:-judge0_local_only}
+    volumes:
+      - judge0-pgdata:/var/lib/postgresql/data
+  judge0-redis:
+    image: redis:7-alpine
+    profiles: ["judge0"]
+  judge0:
+    image: judge0/judge0:1.13.1
+    profiles: ["judge0"]
+    privileged: true          # Judge0 needs this for its own sandbox (isolate); it is separate from our app
+    ports:
+      - "2358:2358"
+    environment:
+      POSTGRES_HOST: judge0-db
+      POSTGRES_DB: judge0
+      POSTGRES_USER: judge0
+      POSTGRES_PASSWORD: ${JUDGE0_DB_PASSWORD:-judge0_local_only}
+      REDIS_HOST: judge0-redis
+    depends_on: [judge0-db, judge0-redis]
+  judge0-worker:
+    image: judge0/judge0:1.13.1
+    profiles: ["judge0"]
+    command: ["./scripts/workers"]
+    privileged: true
+    environment:
+      POSTGRES_HOST: judge0-db
+      POSTGRES_DB: judge0
+      POSTGRES_USER: judge0
+      POSTGRES_PASSWORD: ${JUDGE0_DB_PASSWORD:-judge0_local_only}
+      REDIS_HOST: judge0-redis
+    depends_on: [judge0-db, judge0-redis]
+
+volumes:
+  smartstudy-pgdata:
+  judge0-pgdata:

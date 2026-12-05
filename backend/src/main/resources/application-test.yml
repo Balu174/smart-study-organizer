@@ -1,0 +1,11 @@
+# Test profile: database comes from Testcontainers (or TEST_DB_* variables); AI is a stub.
+spring:
+  config:
+    import: ""
+app:
+  login:
+    max-failures: 5
+    window-minutes: 15
+logging:
+  level:
+    com.smartstudy: INFO

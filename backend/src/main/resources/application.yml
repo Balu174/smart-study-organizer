@@ -1,0 +1,108 @@
+# ---------------------------------------------------------------------------
+# Main configuration. Values like ${DB_URL:...} read an environment variable
+# (or the .env file) and fall back to the value after the colon.
+# ---------------------------------------------------------------------------
+spring:
+  application:
+    name: smart-study-organizer
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  config:
+    # Reads the .env file from the project root (when started from backend/) or from backend/ itself.
+    import: "optional:file:../.env[.properties],optional:file:./.env[.properties]"
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smartstudy}
+    username: ${DB_USERNAME:smartstudy}
+    password: ${DB_PASSWORD:}
+    hikari:
+      pool-name: SmartStudyPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+      max-lifetime: 1800000
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  session:
+    timeout: ${SESSION_IDLE_TIMEOUT:8h}
+    jdbc:
+      initialize-schema: never   # Flyway creates the session tables (V1__baseline.sql)
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_MB:20}MB
+      max-request-size: ${MAX_UPLOAD_MB:20}MB
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      # Jackson 3 rejects missing primitive fields by default; we treat an omitted boolean as false.
+      fail-on-null-for-primitives: false
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript,image/svg+xml
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: false
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  pattern:
+    level: "%5p [%X{traceId:-}]"
+
+# ---------------------------------------------------------------------------
+# Application settings (app.*) and tunable learning rules.
+# ---------------------------------------------------------------------------
+app:
+  base-url: ${APP_BASE_URL:http://localhost:5173}
+  cors-origins: ${APP_CORS_ORIGINS:}
+  admin-email: ${APP_ADMIN_EMAIL:}
+  admin-password: ${APP_ADMIN_PASSWORD:}
+  demo-data: ${APP_DEMO_DATA:false}
+  demo-password: ${APP_DEMO_PASSWORD:}
+  storage-dir: ${STORAGE_DIR:./storage}
+  max-upload-mb: ${MAX_UPLOAD_MB:20}
+  remember-me-days: 30
+  consent-version: "2026-12-v1"
+  login:
+    max-failures: 5
+    window-minutes: 15
+
+ai:
+  provider: ${AI_PROVIDER:none}
+  api-key: ${AI_API_KEY:}
+  base-url: ${AI_BASE_URL:}
+  model-primary: ${AI_MODEL_PRIMARY:}
+  model-fast: ${AI_MODEL_FAST:}
+  timeout-seconds: ${AI_TIMEOUT_SECONDS:45}
+  daily-token-limit-per-user: ${AI_DAILY_TOKEN_LIMIT_PER_USER:60000}
+  global-daily-token-limit: ${AI_GLOBAL_DAILY_TOKEN_LIMIT:2000000}
+
+code-runner:
+  type: ${CODE_RUNNER:none}
+  judge0-url: ${JUDGE0_URL:}
+  judge0-api-key: ${JUDGE0_API_KEY:}

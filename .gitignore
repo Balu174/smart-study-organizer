@@ -1,0 +1,31 @@
+# Secrets — never commit real environment files
+.env
+.env.*
+!.env.example
+frontend/.env
+!frontend/.env.example
+
+# Build output and dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+dist/
+node_modules/
+
+# Uploaded files and runtime data
+storage/
+backend/storage/
+
+# Logs and test output
+*.log
+frontend/playwright-report/
+frontend/test-results/
+frontend/coverage/
+frontend/e2e/.auth/
+
+# IDE / OS junk
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

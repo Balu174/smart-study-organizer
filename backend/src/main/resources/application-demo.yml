@@ -1,0 +1,3 @@
+# Loads clearly labelled SAMPLE academic data (Phase 2+). Never use in production.
+app:
+  demo-data: true

@@ -1,0 +1,18 @@
+[
+  {"area": "AI Companion", "title": "3D and animated avatars", "description": "A fully customisable 3D avatar with an appearance editor and an animated speaking avatar.", "buildsOn": ["Companion settings", "Avatar presets"]},
+  {"area": "AI Companion", "title": "Voice conversations", "description": "Talk to your companion and hear it answer, with different voice personalities.", "buildsOn": ["AI tutor", "Personality settings"]},
+  {"area": "Learning Studio", "title": "Interactive simulations and experiments", "description": "Generated simulations, complex interactive experiments and 3D visualisations for science and engineering topics.", "buildsOn": ["Lesson blocks", "Teaching strategies"]},
+  {"area": "Adaptive learning", "title": "Machine-learning based adaptation", "description": "Predictive learning analytics and retention prediction trained on real learning evidence.", "buildsOn": ["Mastery engine", "Learning-outcome records"]},
+  {"area": "Assessment", "title": "Photo answer upload", "description": "Take a photo of a handwritten answer and get feedback on it.", "buildsOn": ["Written-answer feedback", "Rubrics"]},
+  {"area": "Assessment", "title": "Reading scanned documents (OCR)", "description": "Automatically read scanned syllabus PDFs and question papers.", "buildsOn": ["Document upload", "Extraction review"]},
+  {"area": "Assessment", "title": "Advanced exam simulation", "description": "Mock exams that enforce choice rules like 'answer any 5 of 8' and more sophisticated automatic grading.", "buildsOn": ["Mock exams", "Exam patterns"]},
+  {"area": "Resources", "title": "Automatic video quality ranking", "description": "Large-scale, automatic quality checks of educational videos using captions and transcripts.", "buildsOn": ["Resource recommendations", "Resource feedback"]},
+  {"area": "Motivation", "title": "Rewards and collectibles", "description": "A reward marketplace, collectible avatar accessories and learning competitions.", "buildsOn": ["XP", "Badges"]},
+  {"area": "Ecosystem", "title": "College ERP integration", "description": "Authorised syncing of timetables, exam dates and marks with your college's systems.", "buildsOn": ["Academic calendar", "Verification"]},
+  {"area": "Ecosystem", "title": "Study groups and peer learning", "description": "Learn together with classmates, with faculty collaboration.", "buildsOn": ["Shared curricula"]},
+  {"area": "Ecosystem", "title": "Career guidance and skill portfolios", "description": "Career suggestions, certifications and a portfolio of your projects and skills.", "buildsOn": ["Skill goals", "Projects"]},
+  {"area": "Ecosystem", "title": "Multilingual voice tutoring", "description": "Tutoring by voice in Indian languages.", "buildsOn": ["AI tutor"]},
+  {"area": "Platform", "title": "Push and email notifications", "description": "Optional reminders by push or email, including self-service password reset by email. Today reminders are in-app only.", "buildsOn": ["In-app reminders"]},
+  {"area": "Platform", "title": "Offline lessons", "description": "Download lessons to study without an internet connection.", "buildsOn": ["Lesson blocks"]},
+  {"area": "Platform", "title": "Support for students under 18", "description": "Use by younger students with verifiable parental consent.", "buildsOn": ["Consent records"]}
+]
