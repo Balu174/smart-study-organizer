@@ -115,4 +115,12 @@ public class UserRepository extends BaseJdbcRepository<User, UUID> {
         jdbc.update("UPDATE users SET role = :role, updated_at = now() WHERE id = :id",
                 new MapSqlParameterSource("id", id).addValue("role", role.name()));
     }
+
+    /**
+     * Hard-deletes a user. Foreign keys with ON DELETE CASCADE remove every row the user owns
+     * (preferences, companion settings, and later documents, attempts, goals...).
+     */
+    public void deleteById(UUID id) {
+        jdbc.update("DELETE FROM users WHERE id = :id", new MapSqlParameterSource("id", id));
+    }
 }
