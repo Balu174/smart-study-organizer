@@ -82,6 +82,11 @@ export const handlers = [
   http.get('/api/system/status', () =>
     HttpResponse.json({ database: { status: 'UP' }, ai: { status: 'NOT_CONFIGURED' }, codeRunner: { status: 'NOT_CONFIGURED' }, storage: { status: 'WRITABLE' }, demoData: false }),
   ),
+  // Phase 2 defaults: a student with no semester and no skill goals yet.
+  http.get('/api/academic/profile', () => new HttpResponse(null, { status: 204 })),
+  http.get('/api/academic/subjects', () => HttpResponse.json([])),
+  http.get('/api/academic/exams', () => HttpResponse.json([])),
+  http.get('/api/skills/goals', () => HttpResponse.json([])),
 ];
 
 export const server = setupServer(...handlers);
