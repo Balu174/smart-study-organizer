@@ -10,21 +10,21 @@ import java.util.List;
  * Shared skeleton of the rule-based planners (template method): work out the days and their capacity, then let
  * the concrete planner decide what goes into them. Sessions are always 25–50 minutes and 15% of each day stays free.
  */
-public abstract class AbstractPlanner {
+public abstract class AbstractPlanner<I> {
 
     public static final int MIN_SESSION = 25;
     public static final int MAX_SESSION = 50;
     public static final double SLACK = 0.15;
 
-    public final PlanResult plan(PlanInput input) {
+    public final PlanResult plan(I input) {
         List<LocalDate> days = days(input);
         return compose(input, days);
     }
 
-    /** The days that can be planned (for an exam: today up to the day before the exam). */
-    protected abstract List<LocalDate> days(PlanInput input);
+    /** The slots that can be planned (exam: each day up to the day before the exam; skills: each week). */
+    protected abstract List<LocalDate> days(I input);
 
-    protected abstract PlanResult compose(PlanInput input, List<LocalDate> days);
+    protected abstract PlanResult compose(I input, List<LocalDate> days);
 
     /** Usable minutes on a day: the student's minutes minus 15% slack, minus anything already done that day. */
     protected static int capacity(PlanInput input, LocalDate day) {

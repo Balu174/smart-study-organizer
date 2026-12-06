@@ -20,6 +20,7 @@ import java.util.Locale;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -47,11 +48,12 @@ public class AuthService {
     private final LoginRateLimiter rateLimiter;
     private final AppProperties props;
     private final Clock clock;
+    private final ApplicationEventPublisher events;
 
     public AuthService(UserRepository users, PreferencesRepository preferences,
                        CompanionSettingsRepository companionSettings, PasswordEncoder encoder,
                        PasswordPolicy passwordPolicy, AuthenticationManager authenticationManager,
-                       LoginRateLimiter rateLimiter, AppProperties props, Clock clock) {
+                       LoginRateLimiter rateLimiter, AppProperties props, Clock clock, ApplicationEventPublisher events) {
         this.users = users;
         this.preferences = preferences;
         this.companionSettings = companionSettings;
@@ -61,6 +63,7 @@ public class AuthService {
         this.rateLimiter = rateLimiter;
         this.props = props;
         this.clock = clock;
+        this.events = events;
     }
 
     public static String normalizeEmail(String email) {
@@ -115,7 +118,9 @@ public class AuthService {
     }
 
     public void recordLogin(UUID userId) {
+        boolean first = users.findById(userId).map(u -> u.lastLoginAt() == null).orElse(false);
         users.updateLastLogin(userId, clock.instant());
+        events.publishEvent(new UserLoggedInEvent(userId, first));
     }
 
     public UserResponse me(UUID userId) {

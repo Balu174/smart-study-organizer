@@ -14,6 +14,7 @@ public final class PlanModels {
     public static final String DEEP = "DEEP_LEARNING";
     public static final String PREP = "EXAM_PREPARATION";
     public static final String SPRINT = "EXAM_SPRINT";
+    public static final String SKILL = "SKILL";
 
     /** One topic to plan, with the student's current state for it. */
     public record PlanConcept(UUID id, String title, UUID unitId, int unitNumber, String unitTitle, int orderIndex,
@@ -31,10 +32,16 @@ public final class PlanModels {
                             boolean weightsAssumed, boolean portionsAssumed, Map<LocalDate, Integer> usedMinutesByDate) {}
 
     public record PlannedItem(UUID conceptId, String activityType, String title, LocalDate date, int minutes, int orderIndex,
-                              String priority, String status, boolean foundation, String reason) {
+                              String priority, String status, boolean foundation, String reason, UUID projectMilestoneId) {
+
+        public PlannedItem(UUID conceptId, String activityType, String title, LocalDate date, int minutes, int orderIndex,
+                           String priority, String status, boolean foundation, String reason) {
+            this(conceptId, activityType, title, date, minutes, orderIndex, priority, status, foundation, reason, null);
+        }
 
         public PlannedItem withOrder(int index) {
-            return new PlannedItem(conceptId, activityType, title, date, minutes, index, priority, status, foundation, reason);
+            return new PlannedItem(conceptId, activityType, title, date, minutes, index, priority, status, foundation, reason,
+                    projectMilestoneId);
         }
     }
 

@@ -144,11 +144,12 @@ public class RoadmapRepository {
                 .addValue("c", i.conceptId()).addValue("t", i.activityType()).addValue("title", i.title())
                 .addValue("d", i.date() == null ? null : Date.valueOf(i.date())).addValue("m", i.minutes())
                 .addValue("o", base + i.orderIndex()).addValue("p", i.priority()).addValue("s", i.status())
-                .addValue("f", i.foundation()).addValue("why", i.reason())).toArray(MapSqlParameterSource[]::new);
+                .addValue("f", i.foundation()).addValue("why", i.reason())
+                .addValue("pm", i.projectMilestoneId())).toArray(MapSqlParameterSource[]::new);
         jdbc.batchUpdate("""
                 INSERT INTO roadmap_items (roadmap_id, concept_id, activity_type, title, scheduled_date, estimated_minutes,
-                    order_index, priority, status, is_foundation, reason)
-                VALUES (:r, :c, :t, :title, :d, :m, :o, :p, :s, :f, :why)""", batch);
+                    order_index, priority, status, is_foundation, reason, project_milestone_id)
+                VALUES (:r, :c, :t, :title, :d, :m, :o, :p, :s, :f, :why, :pm)""", batch);
     }
 
     public int deleteReplaceable(UUID roadmapId) {
@@ -176,6 +177,13 @@ public class RoadmapRepository {
         return jdbc.query("""
                 SELECT i.* FROM roadmap_items i JOIN roadmaps r ON r.id = i.roadmap_id WHERE i.id = :id AND r.user_id = :u""",
                 Map.of("id", itemId, "u", userId), (rs, i) -> item(rs)).stream().findFirst();
+    }
+
+    /** Project work in a skill roadmap is done when its milestone is completed. */
+    public void completeMilestoneItems(UUID milestoneId) {
+        jdbc.update("""
+                UPDATE roadmap_items SET status = 'DONE', completed_at = coalesce(completed_at, now()), updated_at = now()
+                WHERE project_milestone_id = :m AND status <> 'DONE'""", Map.of("m", milestoneId));
     }
 
     public void updateItem(UUID itemId, String status, Integer actualMinutes) {

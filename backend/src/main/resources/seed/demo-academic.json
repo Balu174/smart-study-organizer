@@ -1,0 +1,164 @@
+{
+  "label": "SAMPLE DATA — not a real curriculum",
+  "university": "Demo University",
+  "programme": "B.Com (SAMPLE)",
+  "regulation": "SAMPLE",
+  "semester": 1,
+  "subjects": [
+    {
+      "key": "demo-fa1",
+      "code": "SAMPLE-FA1",
+      "name": "Financial Accounting I",
+      "category": "ACCOUNTING",
+      "mapMode": "PREREQUISITE_GRAPH",
+      "units": [
+        {
+          "number": 1,
+          "title": "Introduction to accounting",
+          "topics": [
+            {"key": "demo-fa-meaning", "title": "Meaning and objectives of accounting", "kind": "THEORY", "minutes": 40, "prerequisites": [],
+             "summary": "Accounting identifies, records, classifies and summarises financial transactions so that owners and other users can understand the results and position of a business."},
+            {"key": "demo-fa-concepts", "title": "Accounting concepts and conventions", "kind": "CONCEPTUAL", "minutes": 60, "prerequisites": ["demo-fa-meaning"],
+             "summary": "Basic assumptions such as business entity, money measurement, going concern, accrual and dual aspect, and conventions such as consistency and conservatism."},
+            {"key": "demo-fa-equation", "title": "Accounting equation", "kind": "PROCEDURAL", "minutes": 60, "prerequisites": ["demo-fa-concepts"],
+             "summary": "Assets = Liabilities + Capital. Every transaction changes at least two items and the equation always stays balanced."}
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Recording of transactions",
+          "topics": [
+            {"key": "demo-fa-rules", "title": "Rules of debit and credit", "kind": "PROCEDURAL", "minutes": 60, "prerequisites": ["demo-fa-equation"],
+             "summary": "Increases in assets and expenses are debited; increases in liabilities, capital and income are credited (and decreases the other way round)."},
+            {"key": "demo-fa-journal", "title": "Journal entries", "kind": "PROCEDURAL", "minutes": 90, "prerequisites": ["demo-fa-rules"],
+             "summary": "Recording each transaction in date order with the account debited, the account credited, the amounts and a short narration."},
+            {"key": "demo-fa-ledger", "title": "Ledger posting and balancing", "kind": "PROCEDURAL", "minutes": 75, "prerequisites": ["demo-fa-journal"],
+             "summary": "Transferring journal entries to individual accounts in the ledger and finding each account's closing balance."},
+            {"key": "demo-fa-trial", "title": "Trial balance", "kind": "PROCEDURAL", "minutes": 60, "prerequisites": ["demo-fa-ledger"],
+             "summary": "A statement of all ledger balances on a date; equal debit and credit totals show arithmetical accuracy, though some errors are not revealed."}
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Final accounts of a sole proprietor",
+          "topics": [
+            {"key": "demo-fa-trading", "title": "Trading account", "kind": "PROCEDURAL", "minutes": 60, "prerequisites": ["demo-fa-trial"],
+             "summary": "Shows gross profit or gross loss: net sales minus the cost of goods sold (opening stock, net purchases and direct expenses, less closing stock)."},
+            {"key": "demo-fa-pl", "title": "Profit and loss account", "kind": "PROCEDURAL", "minutes": 60, "prerequisites": ["demo-fa-trading"],
+             "summary": "Starts from gross profit, adds other income and deducts indirect expenses to find the net profit or net loss for the period."},
+            {"key": "demo-fa-bs", "title": "Balance sheet", "kind": "PROCEDURAL", "minutes": 60, "prerequisites": ["demo-fa-pl"],
+             "summary": "A statement of assets, liabilities and capital (including the net profit) on the last day of the period."}
+          ]
+        }
+      ],
+      "marks": [
+        {"component": "INTERNAL_1", "label": "Internal test 1", "maxMarks": 20, "weight": 15},
+        {"component": "INTERNAL_2", "label": "Internal test 2", "maxMarks": 20, "weight": 15},
+        {"component": "ASSIGNMENT", "label": "Assignment", "maxMarks": 10, "weight": 10},
+        {"component": "SEMESTER_END", "label": "Semester-end exam", "maxMarks": 60, "weight": 60}
+      ]
+    },
+    {
+      "key": "demo-pom",
+      "code": "SAMPLE-POM",
+      "name": "Principles of Management",
+      "category": "BUSINESS_THEORY",
+      "mapMode": "COVERAGE",
+      "units": [
+        {
+          "number": 1,
+          "title": "Nature of management",
+          "topics": [
+            {"key": "demo-pom-meaning", "title": "Meaning and nature of management", "kind": "THEORY", "minutes": 45, "prerequisites": [],
+             "summary": "Management is getting things done through and with people by planning, organising, directing and controlling resources to reach goals effectively and efficiently."},
+            {"key": "demo-pom-functions", "title": "Functions of management", "kind": "THEORY", "minutes": 45, "prerequisites": [],
+             "summary": "Planning, organising, staffing, directing and controlling, carried out as a continuous process."},
+            {"key": "demo-pom-levels", "title": "Levels of management", "kind": "THEORY", "minutes": 40, "prerequisites": [],
+             "summary": "Top level (overall policy and direction), middle level (carrying out policies through departments) and lower or supervisory level (day-to-day work)."}
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Planning and organising",
+          "topics": [
+            {"key": "demo-pom-planning", "title": "Planning: meaning and process", "kind": "THEORY", "minutes": 45, "prerequisites": [],
+             "summary": "Deciding in advance what to do: set objectives, develop premises, identify and evaluate alternatives, select one, implement it and follow up."},
+            {"key": "demo-pom-decisions", "title": "Decision making", "kind": "THEORY", "minutes": 40, "prerequisites": [],
+             "summary": "Choosing a course of action from alternatives: define the problem, analyse it, develop and evaluate alternatives, choose, act and review."},
+            {"key": "demo-pom-organising", "title": "Organising and organisation structure", "kind": "THEORY", "minutes": 45, "prerequisites": [],
+             "summary": "Identifying and grouping activities, assigning duties, delegating authority and setting up relationships; common structures are functional and divisional."}
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Directing and controlling",
+          "topics": [
+            {"key": "demo-pom-motivation", "title": "Motivation", "kind": "THEORY", "minutes": 45, "prerequisites": [],
+             "summary": "What drives people to act; Maslow's hierarchy orders needs as physiological, safety, social (belonging), esteem and self-actualisation."},
+            {"key": "demo-pom-leadership", "title": "Leadership styles", "kind": "THEORY", "minutes": 40, "prerequisites": [],
+             "summary": "Autocratic, democratic (participative) and laissez-faire (free-rein) styles, and when each tends to suit a situation."},
+            {"key": "demo-pom-controlling", "title": "Controlling: process and techniques", "kind": "THEORY", "minutes": 45, "prerequisites": [],
+             "summary": "Set standards, measure actual performance, compare it with the standards, analyse deviations and take corrective action."}
+          ]
+        }
+      ],
+      "marks": [
+        {"component": "INTERNAL_1", "label": "Internal test 1", "maxMarks": 20, "weight": 15},
+        {"component": "INTERNAL_2", "label": "Internal test 2", "maxMarks": 20, "weight": 15},
+        {"component": "ASSIGNMENT", "label": "Assignment", "maxMarks": 10, "weight": 10},
+        {"component": "SEMESTER_END", "label": "Semester-end exam", "maxMarks": 60, "weight": 60}
+      ]
+    }
+  ],
+  "events": [
+    {"type": "TERM_START", "title": "Term begins (SAMPLE)", "offsetDays": -14},
+    {"type": "ASSIGNMENT_DUE", "title": "Financial Accounting I assignment: journal entries (SAMPLE)", "offsetDays": 10, "subject": "demo-fa1"},
+    {"type": "TERM_END", "title": "Term ends (SAMPLE)", "offsetDays": 100}
+  ],
+  "exam": {
+    "name": "Internal test 1 (SAMPLE)", "kind": "INTERNAL", "subject": "demo-fa1", "offsetDaysFromFirstLogin": 20,
+    "durationMinutes": 60, "totalMarks": 20, "unitNumbers": [1, 2]
+  },
+  "questions": [
+    {"key": "demo-q01", "subject": "demo-fa1", "unit": 2, "topic": "demo-fa-journal", "type": "JOURNAL_ENTRY", "marks": 2,
+     "stem": "Journalise: Started business with cash ₹50,000.",
+     "answer": "Cash A/c Dr. ₹50,000\n    To Capital A/c ₹50,000\n(Being business started with cash)",
+     "rubric": [{"point": "Cash A/c debited with ₹50,000", "marks": 1}, {"point": "Capital A/c credited with ₹50,000, with narration", "marks": 1}]},
+    {"key": "demo-q02", "subject": "demo-fa1", "unit": 2, "topic": "demo-fa-journal", "type": "JOURNAL_ENTRY", "marks": 2,
+     "stem": "Journalise: Purchased goods from Ravi on credit for ₹12,000.",
+     "answer": "Purchases A/c Dr. ₹12,000\n    To Ravi ₹12,000\n(Being goods purchased on credit)",
+     "rubric": [{"point": "Purchases A/c debited (not Goods A/c)", "marks": 1}, {"point": "Ravi (creditor) credited with ₹12,000", "marks": 1}]},
+    {"key": "demo-q03", "subject": "demo-fa1", "unit": 2, "topic": "demo-fa-journal", "type": "JOURNAL_ENTRY", "marks": 2,
+     "stem": "Journalise: Paid rent of ₹5,000 by cheque.",
+     "answer": "Rent A/c Dr. ₹5,000\n    To Bank A/c ₹5,000\n(Being rent paid by cheque)",
+     "rubric": [{"point": "Rent A/c (expense) debited", "marks": 1}, {"point": "Bank A/c credited (payment by cheque)", "marks": 1}]},
+    {"key": "demo-q04", "subject": "demo-fa1", "unit": 1, "topic": "demo-fa-equation", "type": "SHORT_ANSWER", "marks": 4,
+     "stem": "Show the accounting equation after each transaction: (a) Started business with cash ₹1,00,000. (b) Bought furniture for cash ₹20,000.",
+     "answer": "(a) Cash ₹1,00,000 = Capital ₹1,00,000.\n(b) Cash ₹80,000 + Furniture ₹20,000 = Capital ₹1,00,000. Total assets stay ₹1,00,000; one asset replaces another.",
+     "rubric": [{"point": "Equation stated as Assets = Liabilities + Capital", "marks": 1}, {"point": "Correct position after (a)", "marks": 1}, {"point": "Correct position after (b)", "marks": 1}, {"point": "Explains that total assets are unchanged in (b)", "marks": 1}]},
+    {"key": "demo-q05", "subject": "demo-fa1", "unit": 1, "topic": "demo-fa-concepts", "type": "LONG_ANSWER", "marks": 8,
+     "stem": "Explain any four accounting concepts with an example of each.",
+     "answer": "Any four, each with an example: business entity (the owner's personal expenses are not business expenses); money measurement (only transactions measurable in money are recorded); going concern (assets are recorded at cost because the business is expected to continue); accrual (income and expenses are recorded when earned or incurred, not when cash moves); dual aspect (every transaction has a debit and a credit, e.g. capital introduced increases both cash and capital).",
+     "rubric": [{"point": "First concept explained with an example", "marks": 2}, {"point": "Second concept explained with an example", "marks": 2}, {"point": "Third concept explained with an example", "marks": 2}, {"point": "Fourth concept explained with an example", "marks": 2}]},
+    {"key": "demo-q06", "subject": "demo-fa1", "unit": 2, "topic": "demo-fa-trial", "type": "SHORT_ANSWER", "marks": 4,
+     "stem": "What is a trial balance? State any two of its objectives.",
+     "answer": "A trial balance is a statement listing the debit and credit balances of all ledger accounts on a given date. Objectives: to check the arithmetical accuracy of the ledger; to provide a summary of balances for preparing final accounts; to help locate errors.",
+     "rubric": [{"point": "Correct definition", "marks": 2}, {"point": "Two valid objectives", "marks": 2}]},
+    {"key": "demo-q07", "subject": "demo-pom", "unit": 1, "topic": "demo-pom-functions", "type": "LONG_ANSWER", "marks": 10,
+     "stem": "Explain the functions of management.",
+     "answer": "Planning (deciding objectives and how to reach them), organising (grouping activities and assigning authority), staffing (recruiting, selecting, training and placing people), directing (guiding, motivating, leading and communicating) and controlling (comparing performance with standards and correcting deviations).",
+     "rubric": [{"point": "Planning explained", "marks": 2}, {"point": "Organising explained", "marks": 2}, {"point": "Staffing explained", "marks": 2}, {"point": "Directing explained", "marks": 2}, {"point": "Controlling explained", "marks": 2}]},
+    {"key": "demo-q08", "subject": "demo-pom", "unit": 1, "topic": "demo-pom-levels", "type": "SHORT_ANSWER", "marks": 5,
+     "stem": "Distinguish between top-level and middle-level management.",
+     "answer": "Top level (e.g. board, CEO) sets objectives and policies, takes long-term decisions and is answerable to owners. Middle level (e.g. department heads) interprets those policies, organises departmental work, and links top management with supervisors.",
+     "rubric": [{"point": "Role of top level", "marks": 2}, {"point": "Role of middle level", "marks": 2}, {"point": "At least one clear point of difference (e.g. time horizon or decisions)", "marks": 1}]},
+    {"key": "demo-q09", "subject": "demo-pom", "unit": 2, "topic": "demo-pom-planning", "type": "LONG_ANSWER", "marks": 8,
+     "stem": "Explain the steps in the planning process.",
+     "answer": "Setting objectives; developing planning premises (assumptions about the future); identifying alternative courses of action; evaluating the alternatives; selecting the best alternative; implementing the plan; following up to check progress.",
+     "rubric": [{"point": "Objectives and premises", "marks": 2}, {"point": "Identifying and evaluating alternatives", "marks": 2}, {"point": "Selecting an alternative", "marks": 2}, {"point": "Implementation and follow-up", "marks": 2}]},
+    {"key": "demo-q10", "subject": "demo-pom", "unit": 3, "topic": "demo-pom-motivation", "type": "LONG_ANSWER", "marks": 8,
+     "stem": "Explain Maslow's hierarchy of needs.",
+     "answer": "Needs are arranged in order: physiological (food, shelter), safety (security of job and income), social or belonging (friendship, acceptance), esteem (status, recognition) and self-actualisation (reaching one's potential). A satisfied need stops motivating, and the next higher need becomes important.",
+     "rubric": [{"point": "Physiological and safety needs", "marks": 2}, {"point": "Social and esteem needs", "marks": 2}, {"point": "Self-actualisation", "marks": 2}, {"point": "Explains the order (a satisfied need no longer motivates)", "marks": 2}]}
+  ]
+}

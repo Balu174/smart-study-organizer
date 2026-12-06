@@ -36,7 +36,7 @@ import org.springframework.stereotype.Component;
  * </ol>
  */
 @Component
-public class ExamPlanner extends AbstractPlanner {
+public class ExamPlanner extends AbstractPlanner<PlanInput> {
 
     static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE d MMM", Locale.ENGLISH);
 

@@ -1,0 +1,165 @@
+package com.smartstudy.question;
+
+import com.smartstudy.academic.CurriculumAccess;
+import com.smartstudy.academic.SyllabusRepository;
+import com.smartstudy.common.exception.AiUnavailableException;
+import com.smartstudy.common.exception.ComingLaterException;
+import com.smartstudy.common.exception.ConflictException;
+import com.smartstudy.common.exception.ForbiddenException;
+import com.smartstudy.common.exception.NotFoundException;
+import com.smartstudy.common.exception.ValidationException;
+import com.smartstudy.common.config.AiProperties;
+import com.smartstudy.common.web.PageResult;
+import com.smartstudy.question.QuestionDtos.ConceptRef;
+import com.smartstudy.question.QuestionDtos.Patterns;
+import com.smartstudy.question.QuestionDtos.QuestionDto;
+import com.smartstudy.question.QuestionDtos.QuestionInput;
+import com.smartstudy.question.QuestionRepository.Filter;
+import com.smartstudy.question.QuestionRepository.Row;
+import com.smartstudy.user.service.UserCalendar;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** Question bank: manual entry, filtering, origin labels and past-paper patterns (descriptive only). */
+@Service
+public class QuestionService {
+
+    static final int MAX_PAGE = 100;
+
+    private final QuestionRepository questions;
+    private final CurriculumAccess access;
+    private final SyllabusRepository syllabus;
+    private final UserCalendar calendar;
+    private final AiProperties ai;
+
+    public QuestionService(QuestionRepository questions, CurriculumAccess access, SyllabusRepository syllabus, UserCalendar calendar,
+                           AiProperties ai) {
+        this.questions = questions;
+        this.access = access;
+        this.syllabus = syllabus;
+        this.calendar = calendar;
+        this.ai = ai;
+    }
+
+    public PageResult<QuestionDto> list(UUID me, Filter f, String sort, int page, int size) {
+        int s = Math.max(1, Math.min(MAX_PAGE, size));
+        int p = Math.max(0, page);
+        List<Row> rows = questions.page(me, f, toColumn(sort), p, s);
+        return PageResult.of(dtos(me, rows), p, s, questions.count(me, f));
+    }
+
+    public QuestionDto get(UUID me, UUID id) {
+        Row r = questions.visible(me, id).orElseThrow(() -> new NotFoundException("The question"));
+        return dtos(me, List.of(r)).getFirst();
+    }
+
+    @Transactional
+    public QuestionDto create(UUID me, QuestionInput in) {
+        List<UUID> concepts = validate(me, in);
+        UUID id = questions.insert(me, in, concepts.isEmpty() ? null : concepts.getFirst());
+        questions.replaceConcepts(id, concepts);
+        return get(me, id);
+    }
+
+    @Transactional
+    public QuestionDto update(UUID me, UUID id, int version, QuestionInput in) {
+        Row existing = requireOwn(me, id);
+        if ("CURATED".equals(existing.origin()) || "AI_GENERATED".equals(existing.origin())) {
+            throw new ForbiddenException("This question can't be edited.");
+        }
+        List<UUID> concepts = validate(me, in);
+        if (questions.update(me, id, version, in, concepts.isEmpty() ? null : concepts.getFirst()) == 0) {
+            throw ConflictException.versionMismatch();
+        }
+        questions.replaceConcepts(id, concepts);
+        return get(me, id);
+    }
+
+    @Transactional
+    public void delete(UUID me, UUID id) {
+        requireOwn(me, id);
+        questions.delete(me, id);
+    }
+
+    public Patterns patterns(UUID me, UUID subjectId) {
+        access.readableBySubject(me, subjectId);
+        var result = PatternCounter.count(questions.pyqs(me, subjectId), questions.unitLabels(subjectId), questions.topicLabels(subjectId));
+        return new Patterns(subjectId, result.papers().size(), result.papers(), result.units(), result.concepts(), result.withoutUnit(),
+                QuestionDtos.PATTERN_NOTE);
+    }
+
+    /** AI features: honest "not configured" (or "coming later" once a provider exists but the feature isn't built). */
+    public void requireAi(UUID me, UUID questionId) {
+        if (questionId != null) {
+            questions.visible(me, questionId).orElseThrow(() -> new NotFoundException("The question"));
+        }
+        if (!ai.isConfigured()) {
+            throw AiUnavailableException.notConfigured();
+        }
+        throw new ComingLaterException("AI help with questions arrives in a later update.");
+    }
+
+    // ------------------------------------------------------------------ helpers
+
+    private Row requireOwn(UUID me, UUID id) {
+        Row r = questions.visible(me, id).orElseThrow(() -> new NotFoundException("The question"));
+        if (!me.equals(r.ownerUserId())) {
+            throw new ForbiddenException("Only questions you added can be changed.");
+        }
+        return r;
+    }
+
+    /** The subject must be readable; the unit and topics must belong to it; a previous-year question needs its year. */
+    private List<UUID> validate(UUID me, QuestionInput in) {
+        access.readableBySubject(me, in.subjectId());
+        if (in.unitId() != null && !in.subjectId().equals(syllabus.subjectOfUnit(in.unitId()).orElse(null))) {
+            throw ValidationException.forField("unitId", "Choose a unit of this subject.");
+        }
+        List<UUID> concepts = in.conceptIds() == null ? List.of() : in.conceptIds().stream().filter(Objects::nonNull).distinct().toList();
+        for (UUID c : concepts) {
+            if (!in.subjectId().equals(syllabus.subjectOfTopic(c).orElse(null))) {
+                throw ValidationException.forField("conceptIds", "Choose topics of this subject.");
+            }
+        }
+        if ("PREVIOUS_YEAR".equals(in.origin())) {
+            if (in.examYear() == null) {
+                throw ValidationException.forField("examYear", "Enter the year of the paper this question came from.");
+            }
+            if (in.examYear() > calendar.today(me).getYear()) {
+                throw ValidationException.forField("examYear", "A previous-year question can't be from a future year.");
+            }
+        }
+        return concepts;
+    }
+
+    private List<QuestionDto> dtos(UUID me, List<Row> rows) {
+        Map<UUID, List<ConceptRef>> concepts = questions.concepts(rows.stream().map(Row::id).toList());
+        return rows.stream().map(r -> new QuestionDto(r.id(), r.origin(), originLabel(r.origin(), r.examYear(), r.sample()), r.sample(),
+                r.domain(), r.subjectId(), r.subjectName(), r.unitId(), r.unitNumber(), r.unitTitle(),
+                concepts.getOrDefault(r.id(), List.of()), r.questionType(), r.marks(), r.examYear(), r.examSession(), r.stem(),
+                r.modelAnswer(), r.difficulty(), r.sourceDocumentId(), r.sourceDocumentName(), me.equals(r.ownerUserId())
+                && ("PREVIOUS_YEAR".equals(r.origin()) || "STUDENT_ADDED".equals(r.origin())), r.version(), r.createdAt())).toList();
+    }
+
+    /** The badge text. Sample content always says so. */
+    public static String originLabel(String origin, Integer year, boolean sample) {
+        String label = switch (origin) {
+            case "PREVIOUS_YEAR" -> year == null ? "Previous-year question" : "Previous-year question (" + year + ")";
+            case "AI_GENERATED" -> "AI-generated practice question";
+            case "CURATED" -> "Curated question";
+            default -> "Added by you";
+        };
+        return sample ? "SAMPLE · " + label : label;
+    }
+
+    private static String toColumn(String sort) {
+        if (sort == null) {
+            return null;
+        }
+        return sort.replace("createdAt", "q.created_at").replace("examYear", "q.exam_year").replace("marks", "q.marks");
+    }
+}
