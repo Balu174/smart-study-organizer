@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 class NoAiIntegrationTest extends IntegrationTestBase {
 
     @Autowired MockMvc mvc;
+    @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
 
     @Test
     void companionPanelHasATemplateGreetingLinksAndAnHonestNotice() throws Exception {
@@ -41,5 +42,28 @@ class NoAiIntegrationTest extends IntegrationTestBase {
         assertThat(read(expect(c.postJson("/api/skills/goals/" + goal + "/roadmap/ai-proposal", ""), 503), "$.code")).isEqualTo("AI_NOT_CONFIGURED");
         assertThat(read(expect(c.postJson("/api/skills/goals/" + goal + "/roadmap", "{\"mode\":\"AI\"}"), 503), "$.code")).isEqualTo("AI_NOT_CONFIGURED");
         assertThat(read(expect(c.get("/api/system/status"), 200), "$.ai.status")).isEqualTo("NOT_CONFIGURED");
+    }
+
+    @Test
+    void withoutAiThereIsNoPretendLessonButCuratedLessonsAndPracticeStillWork() throws Exception {
+        ApiClient c = new ApiClient(mvc);
+        c.registerNewStudent("Learner");
+        String noLessonConcept = jdbc.queryForObject("SELECT id FROM concepts WHERE stable_key = 'py-dictionaries'", String.class);
+        var r = expect(c.get("/api/studio/concepts/" + noLessonConcept + "/lesson"), 200);
+        assertThat(read(r, "$.status")).isEqualTo("AI_SETUP_NEEDED");
+        assertThat(read(r, "$.message")).contains("AI lessons need setup");
+        assertThat(body(r)).doesNotContain("\"blocks\"");
+        assertThat(read(r, "$.hasPractice")).isIn("true", null);
+        // the curated lesson and practice for a concept work with no AI at all
+        String py = jdbc.queryForObject("SELECT id FROM concepts WHERE stable_key = 'py-loops'", String.class);
+        assertThat(read(expect(c.get("/api/studio/concepts/" + py + "/lesson"), 200), "$.status")).isEqualTo("READY");
+        var s = expect(c.postJson("/api/practice/sessions", "{\"type\":\"PRACTICE\",\"conceptId\":\"" + noLessonConcept + "\",\"count\":3}"), 201);
+        assertThat(read(s, "$.aiFeedbackAvailable")).isEqualTo("false");
+        String sid = read(s, "$.id");
+        String q = read(s, "$.questions[0].id");
+        assertThat(read(expect(c.postJson("/api/practice/sessions/" + sid + "/questions/" + q + "/explain-mistake", "{}"), 409), "$.code")).isEqualTo("NOT_ANSWERED");
+        // variants need AI
+        String lesson = jdbc.queryForObject("SELECT id FROM lessons WHERE concept_id = ?::uuid LIMIT 1", String.class, py);
+        assertThat(read(expect(c.postJson("/api/studio/lessons/" + lesson + "/variant", "{\"control\":\"SIMPLER\"}"), 503), "$.code")).isEqualTo("AI_NOT_CONFIGURED");
     }
 }

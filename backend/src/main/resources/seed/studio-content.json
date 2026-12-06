@@ -1,0 +1,4795 @@
+{
+ "questions": [
+  {
+   "key": "q:py-variables:1",
+   "concept": "py-variables",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What is the type of the value `3.0` in Python?",
+   "options": [
+    {
+     "id": "a",
+     "text": "int",
+     "misconception": "A decimal point makes it a float, even when the value looks like a whole number."
+    },
+    {
+     "id": "b",
+     "text": "float"
+    },
+    {
+     "id": "c",
+     "text": "str"
+    },
+    {
+     "id": "d",
+     "text": "bool"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "`3.0` has a decimal point, so Python stores it as a float (a number that can have a fractional part). `3` without the point is an int.",
+   "hints": [
+    "Look at the decimal point."
+   ]
+  },
+  {
+   "key": "q:py-variables:2",
+   "concept": "py-variables",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "In Python this is allowed: `x = 5` followed later by `x = \"five\"`.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "Python variables are just names. A name can later point to a value of a different type. (Doing this a lot makes programs confusing, but Python allows it.)",
+   "hints": [
+    "Think of a variable as a label you can move to another value."
+   ]
+  },
+  {
+   "key": "q:py-variables:3",
+   "concept": "py-variables",
+   "type": "FILL_BLANK",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "The built-in function `___` tells you the type of a value, for example `___(7)` shows `<class 'int'>`.",
+   "answerKey": {
+    "accepted": [
+     [
+      "type"
+     ],
+     [
+      "type"
+     ]
+    ]
+   },
+   "explanation": "`type(7)` returns `<class 'int'>`. Both blanks are the same word: `type`.",
+   "hints": [
+    "It is a short, three-to-four letter word."
+   ]
+  },
+  {
+   "key": "q:py-variables:4",
+   "concept": "py-variables",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "```python\nprice = 40\nqty = 3\ntotal = price * qty\ntotal = total + 10\n```\nWhat is the value of `total` at the end?",
+   "answerKey": {
+    "value": 130,
+    "absTol": 0
+   },
+   "explanation": "`price * qty` is 120. The next line takes the *current* total (120) and adds 10, giving 130.",
+   "hints": [
+    "Work line by line; each line uses the value from the line before."
+   ]
+  },
+  {
+   "key": "q:py-variables:5",
+   "concept": "py-variables",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Which line stores the text `Asha` in a variable called `name`?",
+   "options": [
+    {
+     "id": "a",
+     "text": "name = Asha",
+     "misconception": "Without quotes Python treats Asha as another variable name and raises a NameError."
+    },
+    {
+     "id": "b",
+     "text": "name = \"Asha\""
+    },
+    {
+     "id": "c",
+     "text": "\"Asha\" = name",
+     "misconception": "The variable name goes on the left of `=`."
+    },
+    {
+     "id": "d",
+     "text": "name == \"Asha\"",
+     "misconception": "`==` compares two values; it does not store anything."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Text must be in quotes, and the variable is on the left of the single `=`.",
+   "hints": [
+    "Text values need quotation marks."
+   ]
+  },
+  {
+   "key": "q:py-variables:6",
+   "concept": "py-variables",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Two whole numbers are given, one per line. Print their sum.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "a = int(input())\nb = int(input())\n# print the sum\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "3\n4\n",
+      "expected": "7",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "10\n-2\n",
+      "expected": "8",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "0\n0\n",
+      "expected": "0",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I convert both inputs with int()"
+     },
+     {
+      "id": "s2",
+      "text": "I print one number (the sum)"
+     },
+     {
+      "id": "s3",
+      "text": "I tried an example with a negative number"
+     }
+    ]
+   },
+   "modelAnswer": "```python\na = int(input())\nb = int(input())\nprint(a + b)\n```",
+   "explanation": "`input()` gives text, so convert with `int()` before adding; otherwise `\"3\" + \"4\"` would join the texts into `34`.",
+   "hints": [
+    "input() returns text.",
+    "Use int(...) around input()."
+   ]
+  },
+  {
+   "key": "q:py-variables:7",
+   "concept": "py-variables",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "Which of these is NOT a valid variable name?",
+   "options": [
+    {
+     "id": "a",
+     "text": "total_marks"
+    },
+    {
+     "id": "b",
+     "text": "_count"
+    },
+    {
+     "id": "c",
+     "text": "2nd_value",
+     "misconception": "A name cannot start with a digit."
+    },
+    {
+     "id": "d",
+     "text": "score2"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Variable names can contain letters, digits and underscores, but cannot start with a digit.",
+   "hints": [
+    "Check the first character of each name."
+   ]
+  },
+  {
+   "key": "q:py-operators:1",
+   "concept": "py-operators",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What is the value of `7 // 2` in Python?",
+   "answerKey": {
+    "value": 3,
+    "absTol": 0
+   },
+   "explanation": "`//` is floor division: it divides and drops the fractional part. 7 / 2 = 3.5, so `7 // 2` is 3.",
+   "hints": [
+    "It rounds down to a whole number."
+   ]
+  },
+  {
+   "key": "q:py-operators:2",
+   "concept": "py-operators",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What is the value of `7 % 3`?",
+   "answerKey": {
+    "value": 1,
+    "absTol": 0
+   },
+   "explanation": "`%` gives the remainder after division. 7 = 2 x 3 + 1, so the remainder is 1.",
+   "hints": [
+    "How much is left over after taking out as many 3s as possible?"
+   ]
+  },
+  {
+   "key": "q:py-operators:3",
+   "concept": "py-operators",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What does `2 ** 3` evaluate to?",
+   "options": [
+    {
+     "id": "a",
+     "text": "6",
+     "misconception": "`**` is not repeated multiplication of the two numbers; it raises the left number to the power of the right."
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "5",
+     "misconception": "That would be 2 + 3."
+    },
+    {
+     "id": "d",
+     "text": "9"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "`**` is the power operator: 2 to the power 3 = 2 x 2 x 2 = 8.",
+   "hints": [
+    "2 multiplied by itself three times."
+   ]
+  },
+  {
+   "key": "q:py-operators:4",
+   "concept": "py-operators",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "In Python 3, `10 / 2` gives the whole number `5` (an int).",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": false
+   },
+   "explanation": "`/` always gives a float in Python 3, so `10 / 2` is `5.0`. Use `//` for floor division that stays whole for whole inputs.",
+   "hints": [
+    "Look at the type, not just the value."
+   ]
+  },
+  {
+   "key": "q:py-operators:5",
+   "concept": "py-operators",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "A shop packs items into boxes of 12. Which expression gives the number of FULL boxes for 50 items?",
+   "options": [
+    {
+     "id": "a",
+     "text": "50 / 12",
+     "misconception": "This gives 4.1666…, a float, not a count of full boxes."
+    },
+    {
+     "id": "b",
+     "text": "50 // 12"
+    },
+    {
+     "id": "c",
+     "text": "50 % 12",
+     "misconception": "That is the number of items left over (2), not the boxes."
+    },
+    {
+     "id": "d",
+     "text": "50 * 12"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "`50 // 12` is 4 full boxes (and `50 % 12` is the 2 items left over).",
+   "hints": [
+    "You want to drop the leftover part."
+   ]
+  },
+  {
+   "key": "q:py-operators:6",
+   "concept": "py-operators",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 2,
+   "application": true,
+   "stem": "A two-digit whole number is given. Print its tens digit and its ones digit on one line, separated by a space.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "n = int(input())\n# print the tens digit and the ones digit\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "47\n",
+      "expected": "4 7",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "90\n",
+      "expected": "9 0",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "15\n",
+      "expected": "1 5",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I used // 10 for the tens digit"
+     },
+     {
+      "id": "s2",
+      "text": "I used % 10 for the ones digit"
+     },
+     {
+      "id": "s3",
+      "text": "My output has one space between the digits"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nn = int(input())\nprint(n // 10, n % 10)\n```",
+   "explanation": "`n // 10` removes the last digit; `n % 10` is the last digit. `print(a, b)` puts a space between them.",
+   "hints": [
+    "Use // and % with 10."
+   ]
+  },
+  {
+   "key": "q:py-operators:7",
+   "concept": "py-operators",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What is the value of `2 + 3 * 4`?",
+   "answerKey": {
+    "value": 14,
+    "absTol": 0
+   },
+   "explanation": "Multiplication is done before addition, so it is 2 + 12 = 14. Brackets would change that: `(2 + 3) * 4` is 20.",
+   "hints": [
+    "Which operator goes first?"
+   ]
+  },
+  {
+   "key": "q:py-input-output:1",
+   "concept": "py-input-output",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What type of value does `input()` return?",
+   "options": [
+    {
+     "id": "a",
+     "text": "int",
+     "misconception": "`input()` always returns text, even if the user types digits."
+    },
+    {
+     "id": "b",
+     "text": "float"
+    },
+    {
+     "id": "c",
+     "text": "str"
+    },
+    {
+     "id": "d",
+     "text": "bool"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "`input()` always returns a `str`. Convert with `int()` or `float()` when you need a number.",
+   "hints": [
+    "Even if the user types 5, what does Python hold?"
+   ]
+  },
+  {
+   "key": "q:py-input-output:2",
+   "concept": "py-input-output",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "`print(\"a\", \"b\")` prints `a b` (with a space between).",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "`print` separates several arguments with a space by default.",
+   "hints": []
+  },
+  {
+   "key": "q:py-input-output:3",
+   "concept": "py-input-output",
+   "type": "FILL_BLANK",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "To turn the text `'5'` into the number 5, use `___('5')`.",
+   "answerKey": {
+    "accepted": [
+     [
+      "int"
+     ]
+    ]
+   },
+   "explanation": "`int('5')` returns the whole number 5.",
+   "hints": [
+    "Three letters."
+   ]
+  },
+  {
+   "key": "q:py-input-output:4",
+   "concept": "py-input-output",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What does `print(\"Total:\", 5 + 3)` display?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Total: 5 + 3",
+     "misconception": "The expression `5 + 3` is worked out before printing."
+    },
+    {
+     "id": "b",
+     "text": "Total: 8"
+    },
+    {
+     "id": "c",
+     "text": "Total:8",
+     "misconception": "`print` puts a space between arguments."
+    },
+    {
+     "id": "d",
+     "text": "8"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "The second argument is calculated first (8), then `print` joins the two with a space.",
+   "hints": []
+  },
+  {
+   "key": "q:py-input-output:5",
+   "concept": "py-input-output",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "```python\nx = input()   # the user types 12\ny = int(x) + 1\n```\nWhat number is `y`?",
+   "answerKey": {
+    "value": 13,
+    "absTol": 0
+   },
+   "explanation": "`x` is the text `'12'`. `int(x)` is 12, plus 1 is 13.",
+   "hints": [
+    "Convert first, then add."
+   ]
+  },
+  {
+   "key": "q:py-input-output:6",
+   "concept": "py-input-output",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Read a name (line 1) and an age (line 2). Print exactly: `Hello <name>, next year you will be <age+1>.`",
+   "codeSpec": {
+    "language": "python",
+    "starter": "name = input()\nage = int(input())\n# print the greeting\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "Asha\n20\n",
+      "expected": "Hello Asha, next year you will be 21.",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "Ravi\n9\n",
+      "expected": "Hello Ravi, next year you will be 10.",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I convert the age with int()"
+     },
+     {
+      "id": "s2",
+      "text": "My message matches the format exactly, including the full stop"
+     },
+     {
+      "id": "s3",
+      "text": "I tested with a different name"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nname = input()\nage = int(input())\nprint(f\"Hello {name}, next year you will be {age + 1}.\")\n```",
+   "explanation": "An f-string (`f\"...{expression}...\"`) puts values into text. You could also use `print(\"Hello \" + name + \", next year you will be \" + str(age + 1) + \".\")`.",
+   "hints": [
+    "An f-string is the tidiest way to build the sentence."
+   ]
+  },
+  {
+   "key": "q:py-input-output:7",
+   "concept": "py-input-output",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Which line prints `Score = 90` when `score = 90`?",
+   "options": [
+    {
+     "id": "a",
+     "text": "print(\"Score = \" + score)",
+     "misconception": "You cannot add text and a number with `+`; convert with `str(score)` or use an f-string."
+    },
+    {
+     "id": "b",
+     "text": "print(f\"Score = {score}\")"
+    },
+    {
+     "id": "c",
+     "text": "print(Score = score)"
+    },
+    {
+     "id": "d",
+     "text": "print(\"Score = score\")",
+     "misconception": "Inside plain quotes `score` is just text."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "An f-string inserts the value of `score` into the text.",
+   "hints": [
+    "Which option puts the variable's value into the text?"
+   ]
+  },
+  {
+   "key": "q:py-conditionals:1",
+   "concept": "py-conditionals",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "Which keyword adds a second condition after an `if` (checked only when the first was False)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "else if",
+     "misconception": "Python writes this as one word: `elif`."
+    },
+    {
+     "id": "b",
+     "text": "elif"
+    },
+    {
+     "id": "c",
+     "text": "elseif"
+    },
+    {
+     "id": "d",
+     "text": "then"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "`elif` (short for else-if) is checked only if the previous conditions were False.",
+   "hints": []
+  },
+  {
+   "key": "q:py-conditionals:2",
+   "concept": "py-conditionals",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "`if x = 5:` is a valid way to test whether x equals 5.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": false
+   },
+   "explanation": "`=` assigns; `==` compares. `if x = 5:` is a SyntaxError. Write `if x == 5:`.",
+   "hints": [
+    "Which symbol compares?"
+   ]
+  },
+  {
+   "key": "q:py-conditionals:3",
+   "concept": "py-conditionals",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "```python\nx = 15\nif x > 10:\n    y = 1\nelif x > 5:\n    y = 2\nelse:\n    y = 3\n```\nWhat is `y`?",
+   "answerKey": {
+    "value": 1,
+    "absTol": 0
+   },
+   "explanation": "`x > 10` is True, so the first branch runs and sets y = 1. The `elif` and `else` are skipped once a branch has run.",
+   "hints": [
+    "Only the first True branch runs."
+   ]
+  },
+  {
+   "key": "q:py-conditionals:4",
+   "concept": "py-conditionals",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "A student passes with 40 marks or more. Which condition is right for `marks`?",
+   "options": [
+    {
+     "id": "a",
+     "text": "marks > 40",
+     "misconception": "This leaves out a student with exactly 40 — an off-by-one mistake."
+    },
+    {
+     "id": "b",
+     "text": "marks >= 40"
+    },
+    {
+     "id": "c",
+     "text": "marks == 40"
+    },
+    {
+     "id": "d",
+     "text": "marks < 40"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "\"40 or more\" means `>=`. `>` would fail a student who scored exactly 40.",
+   "hints": [
+    "Is exactly 40 a pass?"
+   ]
+  },
+  {
+   "key": "q:py-conditionals:5",
+   "concept": "py-conditionals",
+   "type": "FILL_BLANK",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "A person may enter if `age >= 18 ___ has_id` (both must be True).",
+   "answerKey": {
+    "accepted": [
+     [
+      "and"
+     ]
+    ]
+   },
+   "explanation": "`and` is True only when both sides are True.",
+   "hints": []
+  },
+  {
+   "key": "q:py-conditionals:6",
+   "concept": "py-conditionals",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 3,
+   "application": true,
+   "stem": "Read marks (a whole number). Print `Distinction` if marks >= 75, otherwise `Pass` if marks >= 40, otherwise `Fail`.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "marks = int(input())\n# decide and print\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "80\n",
+      "expected": "Distinction",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "75\n",
+      "expected": "Distinction",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "40\n",
+      "expected": "Pass",
+      "hidden": false
+     },
+     {
+      "id": "t4",
+      "input": "39\n",
+      "expected": "Fail",
+      "hidden": false
+     },
+     {
+      "id": "t5",
+      "input": "0\n",
+      "expected": "Fail",
+      "hidden": true
+     },
+     {
+      "id": "t6",
+      "input": "60\n",
+      "expected": "Pass",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I check the highest limit first"
+     },
+     {
+      "id": "s2",
+      "text": "I used >= so the boundary marks 75 and 40 are included"
+     },
+     {
+      "id": "s3",
+      "text": "I tested 75, 40 and 39"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nmarks = int(input())\nif marks >= 75:\n    print(\"Distinction\")\nelif marks >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")\n```",
+   "explanation": "Order matters: check the highest threshold first. Once a branch is chosen, the others are skipped.",
+   "hints": [
+    "Start with the biggest threshold."
+   ]
+  },
+  {
+   "key": "q:py-conditionals:7",
+   "concept": "py-conditionals",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What does Python use to decide which lines belong to an `if` block?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Curly braces { }"
+    },
+    {
+     "id": "b",
+     "text": "Indentation"
+    },
+    {
+     "id": "c",
+     "text": "The word `end`"
+    },
+    {
+     "id": "d",
+     "text": "Semicolons"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Python uses indentation (usually 4 spaces). Lines indented under the `if` belong to it.",
+   "hints": []
+  },
+  {
+   "key": "q:py-loops:1",
+   "concept": "py-loops",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "How many times does the body of `for i in range(5):` run?",
+   "answerKey": {
+    "value": 5,
+    "absTol": 0
+   },
+   "explanation": "`range(5)` produces 0, 1, 2, 3, 4 — five values, so five repeats.",
+   "hints": [
+    "Count the values 0, 1, 2…"
+   ]
+  },
+  {
+   "key": "q:py-loops:2",
+   "concept": "py-loops",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "What does `list(range(2, 6))` give?",
+   "options": [
+    {
+     "id": "a",
+     "text": "[2, 3, 4, 5]"
+    },
+    {
+     "id": "b",
+     "text": "[2, 3, 4, 5, 6]",
+     "misconception": "The stop value is excluded: `range(2, 6)` stops before 6."
+    },
+    {
+     "id": "c",
+     "text": "[3, 4, 5, 6]"
+    },
+    {
+     "id": "d",
+     "text": "[2, 6]"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "`range(start, stop)` includes `start` and stops *before* `stop`.",
+   "hints": [
+    "The end value is not included."
+   ]
+  },
+  {
+   "key": "q:py-loops:3",
+   "concept": "py-loops",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "```python\ntotal = 0\nfor i in range(1, 4):\n    total += i\n```\nWhat is `total` after the loop?",
+   "answerKey": {
+    "value": 6,
+    "absTol": 0
+   },
+   "explanation": "i takes 1, 2, 3, so total is 0+1+2+3 = 6.",
+   "hints": [
+    "List the values of i."
+   ]
+  },
+  {
+   "key": "q:py-loops:4",
+   "concept": "py-loops",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "A `while` loop whose condition never becomes False runs forever.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "A loop keeps repeating while its condition is True. If nothing inside the loop changes the condition, it never stops (an infinite loop).",
+   "hints": []
+  },
+  {
+   "key": "q:py-loops:5",
+   "concept": "py-loops",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "You must print the 10 times table for a number `n` (n x 1 up to n x 10). Which loop header fits best?",
+   "options": [
+    {
+     "id": "a",
+     "text": "for i in range(10):",
+     "misconception": "This gives i = 0…9, so you would print n x 0 to n x 9 and miss n x 10."
+    },
+    {
+     "id": "b",
+     "text": "for i in range(1, 11):"
+    },
+    {
+     "id": "c",
+     "text": "while n < 10:"
+    },
+    {
+     "id": "d",
+     "text": "for i in range(1, 10):",
+     "misconception": "This stops at 9 — the 10th row is missing."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "`range(1, 11)` gives 1 to 10 inclusive.",
+   "hints": [
+    "The stop value is excluded."
+   ]
+  },
+  {
+   "key": "q:py-loops:6",
+   "concept": "py-loops",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Read a whole number n (n >= 1). Print the sum of 1 + 2 + … + n.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "n = int(input())\n# add up 1..n and print the total\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "5\n",
+      "expected": "15",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "1\n",
+      "expected": "1",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "10\n",
+      "expected": "55",
+      "hidden": false
+     },
+     {
+      "id": "t4",
+      "input": "100\n",
+      "expected": "5050",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "My loop includes n itself"
+     },
+     {
+      "id": "s2",
+      "text": "I start the total at 0"
+     },
+     {
+      "id": "s3",
+      "text": "I checked n = 1"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nn = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n```",
+   "explanation": "Accumulator pattern: start a total at 0 and add to it in each repeat. `range(1, n + 1)` includes n.",
+   "hints": [
+    "Use range(1, n + 1)."
+   ]
+  },
+  {
+   "key": "q:py-loops:7",
+   "concept": "py-loops",
+   "type": "FILL_BLANK",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "Use the keyword `___` to leave a loop immediately.",
+   "answerKey": {
+    "accepted": [
+     [
+      "break"
+     ]
+    ]
+   },
+   "explanation": "`break` exits the nearest loop at once; `continue` skips to its next repeat.",
+   "hints": []
+  },
+  {
+   "key": "q:py-nested-loops:1",
+   "concept": "py-nested-loops",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "```python\ncount = 0\nfor i in range(3):\n    for j in range(4):\n        count += 1\n```\nWhat is `count` at the end?",
+   "answerKey": {
+    "value": 12,
+    "absTol": 0
+   },
+   "explanation": "The inner loop runs 4 times for each of the 3 outer repeats: 3 x 4 = 12.",
+   "hints": [
+    "Multiply the two repeat counts."
+   ]
+  },
+  {
+   "key": "q:py-nested-loops:2",
+   "concept": "py-nested-loops",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "In a nested loop, what happens each time the OUTER loop moves to its next value?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The inner loop does one step",
+     "misconception": "The inner loop completes all of its repeats, then the outer loop advances."
+    },
+    {
+     "id": "b",
+     "text": "The inner loop starts again and runs completely"
+    },
+    {
+     "id": "c",
+     "text": "The inner loop is skipped"
+    },
+    {
+     "id": "d",
+     "text": "Both loops stop"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "The inner loop restarts and finishes all its repeats for every single outer value.",
+   "hints": [
+    "Think of hours and minutes on a clock."
+   ]
+  },
+  {
+   "key": "q:py-nested-loops:3",
+   "concept": "py-nested-loops",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 3,
+   "application": false,
+   "stem": "```python\nfor i in range(1, 4):\n    for j in range(i):\n        print(\"*\")\n```\nHow many `*` lines are printed in total?",
+   "answerKey": {
+    "value": 6,
+    "absTol": 0
+   },
+   "explanation": "i = 1 prints 1, i = 2 prints 2, i = 3 prints 3: 1 + 2 + 3 = 6.",
+   "hints": [
+    "`range(i)` repeats i times."
+   ]
+  },
+  {
+   "key": "q:py-nested-loops:4",
+   "concept": "py-nested-loops",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "A `break` inside the inner loop also stops the outer loop.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": false
+   },
+   "explanation": "`break` only leaves the loop it is directly inside. The outer loop carries on with its next value.",
+   "hints": []
+  },
+  {
+   "key": "q:py-nested-loops:5",
+   "concept": "py-nested-loops",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "You want to print a multiplication table with rows 1–9 and columns 1–9. What structure fits?",
+   "options": [
+    {
+     "id": "a",
+     "text": "One loop",
+     "misconception": "One loop gives only one dimension."
+    },
+    {
+     "id": "b",
+     "text": "Two nested loops: rows outside, columns inside"
+    },
+    {
+     "id": "c",
+     "text": "A while loop with no condition"
+    },
+    {
+     "id": "d",
+     "text": "Two loops one after the other (not nested)",
+     "misconception": "Sequential loops do not combine every row with every column."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Nested loops combine every row value with every column value.",
+   "hints": []
+  },
+  {
+   "key": "q:py-nested-loops:6",
+   "concept": "py-nested-loops",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 3,
+   "application": true,
+   "stem": "Read n. Print a right-angled triangle of `*` with n rows: row 1 has one star, row 2 has two, and so on.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "n = int(input())\n# print the triangle\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "3\n",
+      "expected": "*\n**\n***",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "1\n",
+      "expected": "*",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "5\n",
+      "expected": "*\n**\n***\n****\n*****",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "Row i prints i stars"
+     },
+     {
+      "id": "s2",
+      "text": "I print a new line after each row"
+     },
+     {
+      "id": "s3",
+      "text": "I tested n = 1"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nn = int(input())\nfor i in range(1, n + 1):\n    print(\"*\" * i)\n```",
+   "explanation": "You can also use a nested loop (`for j in range(i): print(\"*\", end=\"\")`, then `print()`), but `\"*\" * i` repeats text i times.",
+   "hints": [
+    "Row i needs i stars."
+   ]
+  },
+  {
+   "key": "q:py-nested-loops:7",
+   "concept": "py-nested-loops",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 4,
+   "application": true,
+   "stem": "Read n. Print the multiplication table for 1..n as n lines; line i holds i x 1, i x 2, … i x n separated by spaces.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "n = int(input())\n# print n lines\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "3\n",
+      "expected": "1 2 3\n2 4 6\n3 6 9",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "1\n",
+      "expected": "1",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "4\n",
+      "expected": "1 2 3 4\n2 4 6 8\n3 6 9 12\n4 8 12 16",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "Outer loop is the row"
+     },
+     {
+      "id": "s2",
+      "text": "Inner loop is the column"
+     },
+     {
+      "id": "s3",
+      "text": "Values on a line are separated by one space"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nn = int(input())\nfor i in range(1, n + 1):\n    row = []\n    for j in range(1, n + 1):\n        row.append(str(i * j))\n    print(\" \".join(row))\n```",
+   "explanation": "The outer loop picks the row; the inner loop builds that row's values; `\" \".join(...)` puts spaces between them.",
+   "hints": [
+    "Build each row in a list, then join."
+   ]
+  },
+  {
+   "key": "q:py-lists:1",
+   "concept": "py-lists",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What is `len([4, 8, 15, 16])`?",
+   "answerKey": {
+    "value": 4,
+    "absTol": 0
+   },
+   "explanation": "`len` counts the items: 4, 8, 15, 16 — four.",
+   "hints": []
+  },
+  {
+   "key": "q:py-lists:2",
+   "concept": "py-lists",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "With `fruits = [\"apple\", \"banana\", \"cherry\"]`, what is `fruits[1]`?",
+   "options": [
+    {
+     "id": "a",
+     "text": "\"apple\"",
+     "misconception": "Indexes start at 0, so `fruits[0]` is \"apple\"."
+    },
+    {
+     "id": "b",
+     "text": "\"banana\""
+    },
+    {
+     "id": "c",
+     "text": "\"cherry\""
+    },
+    {
+     "id": "d",
+     "text": "an error"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Indexing starts at 0: index 0 is apple, index 1 is banana.",
+   "hints": [
+    "Count from 0."
+   ]
+  },
+  {
+   "key": "q:py-lists:3",
+   "concept": "py-lists",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "`numbers[-1]` is the last item of the list `numbers`.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "Negative indexes count from the end: `-1` is the last item, `-2` the one before.",
+   "hints": []
+  },
+  {
+   "key": "q:py-lists:4",
+   "concept": "py-lists",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "After `nums = [1, 2]` and `nums.append(3)`, what is `nums`?",
+   "options": [
+    {
+     "id": "a",
+     "text": "[1, 2, 3]"
+    },
+    {
+     "id": "b",
+     "text": "[3, 1, 2]",
+     "misconception": "`append` adds to the END of the list."
+    },
+    {
+     "id": "c",
+     "text": "[1, 2]"
+    },
+    {
+     "id": "d",
+     "text": "[4]"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "`append` adds one item at the end and changes the list itself.",
+   "hints": []
+  },
+  {
+   "key": "q:py-lists:5",
+   "concept": "py-lists",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "```python\nmarks = [60, 70, 80]\navg = sum(marks) / len(marks)\n```\nWhat is `avg`?",
+   "answerKey": {
+    "value": 70,
+    "absTol": 0
+   },
+   "explanation": "`sum` is 210 and `len` is 3, so 210 / 3 = 70 (shown as `70.0`).",
+   "hints": [
+    "Add them, divide by how many."
+   ]
+  },
+  {
+   "key": "q:py-lists:6",
+   "concept": "py-lists",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 2,
+   "application": true,
+   "stem": "One line of whole numbers separated by spaces is given. Print the largest one.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "numbers = [int(x) for x in input().split()]\n# print the largest\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "3 9 4\n",
+      "expected": "9",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "-5 -2 -9\n",
+      "expected": "-2",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "7\n",
+      "expected": "7",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I converted the pieces to int"
+     },
+     {
+      "id": "s2",
+      "text": "I handled negative numbers"
+     },
+     {
+      "id": "s3",
+      "text": "I tested a list with one number"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nnumbers = [int(x) for x in input().split()]\nprint(max(numbers))\n```",
+   "explanation": "`input().split()` breaks the line into pieces; the list comprehension converts each to an int; `max` returns the largest.",
+   "hints": [
+    "There is a built-in for the largest value."
+   ]
+  },
+  {
+   "key": "q:py-lists:7",
+   "concept": "py-lists",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 3,
+   "application": true,
+   "stem": "One line of whole numbers separated by spaces is given. Print only the even numbers, in the same order, separated by spaces. If there are none, print `none`.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "numbers = [int(x) for x in input().split()]\n# print the even ones\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "1 2 3 4 5 6\n",
+      "expected": "2 4 6",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "1 3 5\n",
+      "expected": "none",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "8\n",
+      "expected": "8",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I loop over the list"
+     },
+     {
+      "id": "s2",
+      "text": "I use % 2 == 0 to test even"
+     },
+     {
+      "id": "s3",
+      "text": "I print `none` when nothing matched"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nnumbers = [int(x) for x in input().split()]\nevens = [str(n) for n in numbers if n % 2 == 0]\nprint(\" \".join(evens) if evens else \"none\")\n```",
+   "explanation": "Filter with a condition, collect matches in a new list, and handle the empty case separately.",
+   "hints": [
+    "Build a new list inside the loop."
+   ]
+  },
+  {
+   "key": "q:py-strings:1",
+   "concept": "py-strings",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What is `\"python\"[0]`?",
+   "options": [
+    {
+     "id": "a",
+     "text": "\"p\""
+    },
+    {
+     "id": "b",
+     "text": "\"y\"",
+     "misconception": "Indexes start at 0, so index 1 would be \"y\"."
+    },
+    {
+     "id": "c",
+     "text": "\"n\""
+    },
+    {
+     "id": "d",
+     "text": "an error"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Index 0 is the first character: `p`.",
+   "hints": []
+  },
+  {
+   "key": "q:py-strings:2",
+   "concept": "py-strings",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What is `len(\"hello world\")`? (The space counts as a character.)",
+   "answerKey": {
+    "value": 11,
+    "absTol": 0
+   },
+   "explanation": "hello = 5, space = 1, world = 5, total 11.",
+   "hints": [
+    "Count the space too."
+   ]
+  },
+  {
+   "key": "q:py-strings:3",
+   "concept": "py-strings",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "You can change one character of a string in place: `s[0] = \"J\"`.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": false
+   },
+   "explanation": "Strings are immutable. To change one, build a new string: `s = \"J\" + s[1:]`.",
+   "hints": []
+  },
+  {
+   "key": "q:py-strings:4",
+   "concept": "py-strings",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "What does `\"abc\".upper()` return?",
+   "options": [
+    {
+     "id": "a",
+     "text": "\"ABC\""
+    },
+    {
+     "id": "b",
+     "text": "\"abc\"",
+     "misconception": "`upper()` does not change the original text, but what it returns is the upper-case copy — not `abc`."
+    },
+    {
+     "id": "c",
+     "text": "\"Abc\""
+    },
+    {
+     "id": "d",
+     "text": "nothing (it prints)"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "`upper()` returns an upper-case copy.",
+   "hints": []
+  },
+  {
+   "key": "q:py-strings:5",
+   "concept": "py-strings",
+   "type": "FILL_BLANK",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "`\"abcdef\"[1:4]` gives the text `___`.",
+   "answerKey": {
+    "accepted": [
+     [
+      "bcd"
+     ]
+    ]
+   },
+   "explanation": "A slice `[1:4]` takes indexes 1, 2, 3 (the stop index is excluded): b, c, d.",
+   "hints": [
+    "Start at index 1, stop before 4."
+   ]
+  },
+  {
+   "key": "q:py-strings:6",
+   "concept": "py-strings",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Which expression is True when the text in `email` contains an `@`?",
+   "options": [
+    {
+     "id": "a",
+     "text": "email == \"@\"",
+     "misconception": "That checks whether the whole text equals `@`."
+    },
+    {
+     "id": "b",
+     "text": "\"@\" in email"
+    },
+    {
+     "id": "c",
+     "text": "email.at(\"@\")"
+    },
+    {
+     "id": "d",
+     "text": "email[\"@\"]"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "The `in` operator tests whether one string appears inside another.",
+   "hints": []
+  },
+  {
+   "key": "q:py-strings:7",
+   "concept": "py-strings",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Read one word. Print it reversed.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "word = input()\n# print it reversed\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "python\n",
+      "expected": "nohtyp",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "a\n",
+      "expected": "a",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "stressed\n",
+      "expected": "desserts",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I used a slice or a loop to reverse"
+     },
+     {
+      "id": "s2",
+      "text": "I tested a one-letter word"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nword = input()\nprint(word[::-1])\n```",
+   "explanation": "`word[::-1]` is a slice that walks backwards with step -1.",
+   "hints": [
+    "A slice can have a step."
+   ]
+  },
+  {
+   "key": "q:py-strings:8",
+   "concept": "py-strings",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 3,
+   "application": true,
+   "stem": "Read one line of text. Print how many vowels (a, e, i, o, u — upper or lower case) it contains.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "text = input()\n# count the vowels\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "Hello World\n",
+      "expected": "3",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "rhythm\n",
+      "expected": "0",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "AEIOU aeiou\n",
+      "expected": "10",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I made the text lower case first (or checked both cases)"
+     },
+     {
+      "id": "s2",
+      "text": "I counted with a loop or sum"
+     },
+     {
+      "id": "s3",
+      "text": "I tested a word with no vowels"
+     }
+    ]
+   },
+   "modelAnswer": "```python\ntext = input().lower()\nprint(sum(1 for ch in text if ch in \"aeiou\"))\n```",
+   "explanation": "Lower-case the text once, then count characters that are in `\"aeiou\"`.",
+   "hints": [
+    "Convert to lower case first."
+   ]
+  },
+  {
+   "key": "q:py-functions:1",
+   "concept": "py-functions",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "Which keyword starts a function definition in Python?",
+   "options": [
+    {
+     "id": "a",
+     "text": "function"
+    },
+    {
+     "id": "b",
+     "text": "def"
+    },
+    {
+     "id": "c",
+     "text": "fun"
+    },
+    {
+     "id": "d",
+     "text": "define"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "`def name(parameters):` defines a function.",
+   "hints": []
+  },
+  {
+   "key": "q:py-functions:2",
+   "concept": "py-functions",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "A function with no `return` statement returns `None`.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "If a function ends without `return`, Python gives back the special value `None`.",
+   "hints": []
+  },
+  {
+   "key": "q:py-functions:3",
+   "concept": "py-functions",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "```python\ndef f(x):\n    return x * 2 + 1\n```\nWhat is `f(4)`?",
+   "answerKey": {
+    "value": 9,
+    "absTol": 0
+   },
+   "explanation": "4 * 2 + 1 = 9.",
+   "hints": []
+  },
+  {
+   "key": "q:py-functions:4",
+   "concept": "py-functions",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "You want to use the result of `area(3, 4)` in a later calculation. What must `area` do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "print the result",
+     "misconception": "`print` only shows a value on screen; the caller cannot use it afterwards."
+    },
+    {
+     "id": "b",
+     "text": "return the result"
+    },
+    {
+     "id": "c",
+     "text": "both are the same"
+    },
+    {
+     "id": "d",
+     "text": "assign it to a global"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "`return` hands the value back to the caller so it can be stored or used in more calculations.",
+   "hints": []
+  },
+  {
+   "key": "q:py-functions:5",
+   "concept": "py-functions",
+   "type": "FILL_BLANK",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "The values you pass in when you call a function are called ___ (the names in its definition are parameters).",
+   "answerKey": {
+    "accepted": [
+     [
+      "arguments",
+      "argument",
+      "args"
+     ]
+    ]
+   },
+   "explanation": "Parameters are in the definition; arguments are the values in the call.",
+   "hints": []
+  },
+  {
+   "key": "q:py-functions:6",
+   "concept": "py-functions",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "```python\ndef area(l, w):\n    return l * w\n\nresult = area(3, 4) + area(2, 5)\n```\nWhat is `result`?",
+   "answerKey": {
+    "value": 22,
+    "absTol": 0
+   },
+   "explanation": "area(3, 4) = 12 and area(2, 5) = 10; 12 + 10 = 22.",
+   "hints": []
+  },
+  {
+   "key": "q:py-functions:7",
+   "concept": "py-functions",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Define a function `is_even(n)` that returns True when n is even. Read a whole number and print `True` or `False`.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "def is_even(n):\n    # return True or False\n    pass\n\nn = int(input())\nprint(is_even(n))\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "4\n",
+      "expected": "True",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "7\n",
+      "expected": "False",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "0\n",
+      "expected": "True",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "My function uses return, not print"
+     },
+     {
+      "id": "s2",
+      "text": "I tested an odd and an even number"
+     },
+     {
+      "id": "s3",
+      "text": "I tested 0"
+     }
+    ]
+   },
+   "modelAnswer": "```python\ndef is_even(n):\n    return n % 2 == 0\n\nn = int(input())\nprint(is_even(n))\n```",
+   "explanation": "`n % 2 == 0` is already True or False, so you can return it directly.",
+   "hints": [
+    "A comparison gives a boolean."
+   ]
+  },
+  {
+   "key": "q:py-functions:8",
+   "concept": "py-functions",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 3,
+   "application": true,
+   "stem": "Define `grade(marks)` that returns `A` for 75+, `B` for 60-74, `C` for 40-59, otherwise `F`. Read marks and print the grade.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "def grade(marks):\n    pass\n\nprint(grade(int(input())))\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "80\n",
+      "expected": "A",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "60\n",
+      "expected": "B",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "40\n",
+      "expected": "C",
+      "hidden": false
+     },
+     {
+      "id": "t4",
+      "input": "39\n",
+      "expected": "F",
+      "hidden": false
+     },
+     {
+      "id": "t5",
+      "input": "75\n",
+      "expected": "A",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "My function returns a value"
+     },
+     {
+      "id": "s2",
+      "text": "The boundaries 75, 60 and 40 are included in the higher grade"
+     },
+     {
+      "id": "s3",
+      "text": "I tested 39"
+     }
+    ]
+   },
+   "modelAnswer": "```python\ndef grade(marks):\n    if marks >= 75:\n        return \"A\"\n    if marks >= 60:\n        return \"B\"\n    if marks >= 40:\n        return \"C\"\n    return \"F\"\n\nprint(grade(int(input())))\n```",
+   "explanation": "Check the highest limit first; `return` leaves the function immediately.",
+   "hints": []
+  },
+  {
+   "key": "q:py-dictionaries:1",
+   "concept": "py-dictionaries",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "With `d = {\"a\": 1, \"b\": 2}`, what is `d[\"b\"]`?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1"
+    },
+    {
+     "id": "b",
+     "text": "2"
+    },
+    {
+     "id": "c",
+     "text": "\"b\"",
+     "misconception": "That is the key; `d[\"b\"]` gives the value stored under it."
+    },
+    {
+     "id": "d",
+     "text": "an error"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A dictionary maps keys to values; `d[\"b\"]` returns the value for the key `\"b\"`.",
+   "hints": []
+  },
+  {
+   "key": "q:py-dictionaries:2",
+   "concept": "py-dictionaries",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "Keys in a dictionary must be unique.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "If you assign to an existing key, the old value is replaced — a dictionary holds one value per key.",
+   "hints": []
+  },
+  {
+   "key": "q:py-dictionaries:3",
+   "concept": "py-dictionaries",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "```python\nstock = {\"pen\": 10, \"book\": 4}\nstock[\"pen\"] = stock[\"pen\"] - 3\nstock[\"bag\"] = 2\n```\nWhat is `len(stock)` at the end?",
+   "answerKey": {
+    "value": 3,
+    "absTol": 0
+   },
+   "explanation": "The dictionary has the keys pen, book and bag — three entries. (Changing `pen` did not add a key.)",
+   "hints": []
+  },
+  {
+   "key": "q:py-dictionaries:4",
+   "concept": "py-dictionaries",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 3,
+   "application": true,
+   "stem": "Read one line of words separated by spaces. Print how many times the most frequent word appears.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "words = input().split()\n# count each word\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "a b a c a b\n",
+      "expected": "3",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "x\n",
+      "expected": "1",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "to be or not to be\n",
+      "expected": "2",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I count each word with a dictionary"
+     },
+     {
+      "id": "s2",
+      "text": "I print only the largest count"
+     }
+    ]
+   },
+   "modelAnswer": "```python\nwords = input().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nprint(max(counts.values()))\n```",
+   "explanation": "`counts.get(w, 0)` returns 0 for a new word; then you add 1.",
+   "hints": [
+    "Use dict.get with a default."
+   ]
+  },
+  {
+   "key": "q:py-error-handling:1",
+   "concept": "py-error-handling",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "Which exception does `int(\"abc\")` raise?",
+   "options": [
+    {
+     "id": "a",
+     "text": "TypeError"
+    },
+    {
+     "id": "b",
+     "text": "ValueError"
+    },
+    {
+     "id": "c",
+     "text": "NameError"
+    },
+    {
+     "id": "d",
+     "text": "KeyError"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "The value is the right type (text) but cannot be converted, so Python raises `ValueError`.",
+   "hints": []
+  },
+  {
+   "key": "q:py-error-handling:2",
+   "concept": "py-error-handling",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "Code in a `finally` block runs whether or not an exception happened.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "`finally` is for clean-up that must always run, such as closing a file.",
+   "hints": []
+  },
+  {
+   "key": "q:py-error-handling:3",
+   "concept": "py-error-handling",
+   "type": "FILL_BLANK",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "Code that might fail goes inside a `___:` block, followed by `except`.",
+   "answerKey": {
+    "accepted": [
+     [
+      "try"
+     ]
+    ]
+   },
+   "explanation": "`try` runs the risky code; `except` handles the error.",
+   "hints": []
+  },
+  {
+   "key": "q:py-error-handling:4",
+   "concept": "py-error-handling",
+   "type": "CODE",
+   "marks": 3,
+   "difficulty": 3,
+   "application": true,
+   "stem": "Read a line. If it is a whole number print that number doubled; otherwise print `not a number`.",
+   "codeSpec": {
+    "language": "python",
+    "starter": "text = input()\n# try to convert\n",
+    "tests": [
+     {
+      "id": "t1",
+      "input": "21\n",
+      "expected": "42",
+      "hidden": false
+     },
+     {
+      "id": "t2",
+      "input": "abc\n",
+      "expected": "not a number",
+      "hidden": false
+     },
+     {
+      "id": "t3",
+      "input": "-3\n",
+      "expected": "-6",
+      "hidden": true
+     }
+    ],
+    "selfCheck": [
+     {
+      "id": "s1",
+      "text": "I use try and except ValueError"
+     },
+     {
+      "id": "s2",
+      "text": "I tested text that is not a number"
+     }
+    ]
+   },
+   "modelAnswer": "```python\ntext = input()\ntry:\n    print(int(text) * 2)\nexcept ValueError:\n    print(\"not a number\")\n```",
+   "explanation": "Catch the specific exception (`ValueError`), not every error.",
+   "hints": []
+  },
+  {
+   "key": "q:py-file-handling:1",
+   "concept": "py-file-handling",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "Which mode of `open(name, mode)` ERASES the existing content of the file when you open it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "\"r\""
+    },
+    {
+     "id": "b",
+     "text": "\"w\""
+    },
+    {
+     "id": "c",
+     "text": "\"a\"",
+     "misconception": "Append mode adds to the end and keeps what was there."
+    },
+    {
+     "id": "d",
+     "text": "\"x\""
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "`\"w\"` creates or empties the file. Use `\"a\"` to add at the end.",
+   "hints": []
+  },
+  {
+   "key": "q:py-file-handling:2",
+   "concept": "py-file-handling",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "Using `with open(...) as f:` closes the file automatically at the end of the block.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "The `with` statement closes the file even if an error happens inside the block.",
+   "hints": []
+  },
+  {
+   "key": "q:py-file-handling:3",
+   "concept": "py-file-handling",
+   "type": "FILL_BLANK",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "To read a whole file as one string you call `f.___()`.",
+   "answerKey": {
+    "accepted": [
+     [
+      "read"
+     ]
+    ]
+   },
+   "explanation": "`f.read()` returns the whole file; `f.readlines()` returns a list of lines.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-references:1",
+   "concept": "xl-references",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Cell E2 contains `=B2*$D$1`. You copy it down to E3. What does E3 contain?",
+   "options": [
+    {
+     "id": "a",
+     "text": "=B3*$D$1"
+    },
+    {
+     "id": "b",
+     "text": "=B3*D2",
+     "misconception": "The `$` signs lock D1 in place; it does not move when copied."
+    },
+    {
+     "id": "c",
+     "text": "=B2*$D$2",
+     "misconception": "The first reference B2 is relative, so it moves down; the locked one stays."
+    },
+    {
+     "id": "d",
+     "text": "=B2*$D$1"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "The relative `B2` becomes `B3` (one row down). The absolute `$D$1` stays exactly `$D$1`.",
+   "hints": [
+    "Which parts have a dollar sign?"
+   ]
+  },
+  {
+   "key": "q:xl-references:2",
+   "concept": "xl-references",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "In `A$1`, the row is locked but the column can change when the formula is copied.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "`$` before the row number locks the row; without a `$` before the column letter, the column is relative.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-references:3",
+   "concept": "xl-references",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "Which reference never changes when you copy a formula anywhere?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A1"
+    },
+    {
+     "id": "b",
+     "text": "$A1"
+    },
+    {
+     "id": "c",
+     "text": "A$1"
+    },
+    {
+     "id": "d",
+     "text": "$A$1"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "`$A$1` locks both the column and the row (an absolute reference).",
+   "hints": []
+  },
+  {
+   "key": "q:xl-references:4",
+   "concept": "xl-references",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 3,
+   "application": true,
+   "stem": "A tax rate is in cell $B$1. Product prices are in column D. Which formula in E4 gives the tax and works when copied down?",
+   "options": [
+    {
+     "id": "a",
+     "text": "=D4*B1",
+     "misconception": "When copied down, B1 becomes B2, B3… and the tax rate reference breaks."
+    },
+    {
+     "id": "b",
+     "text": "=D4*$B$1"
+    },
+    {
+     "id": "c",
+     "text": "=$D$4*$B$1",
+     "misconception": "Locking D4 means every row would use the first price."
+    },
+    {
+     "id": "d",
+     "text": "=D4*B$1"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "The price should move with each row (relative), the rate must stay fixed (absolute).",
+   "hints": [
+    "What must stay fixed? What must move?"
+   ]
+  },
+  {
+   "key": "q:xl-references:5",
+   "concept": "xl-references",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 1,
+   "application": true,
+   "stem": "A1 = 5, B1 = 3. Cell C1 holds `=A1+B1`. You copy C1 to C2, where A2 = 10 and B2 = 7. What number does C2 show?",
+   "answerKey": {
+    "value": 17,
+    "absTol": 0
+   },
+   "explanation": "C2 becomes `=A2+B2` = 10 + 7 = 17.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-formulas:1",
+   "concept": "xl-formulas",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "A1:A4 contain 10, 20, 30, 40. What does `=AVERAGE(A1:A4)` show?",
+   "answerKey": {
+    "value": 25,
+    "absTol": 0
+   },
+   "explanation": "The sum is 100; divide by the count of numbers (4) to get 25.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-formulas:2",
+   "concept": "xl-formulas",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "A1 = 10, A2 = 20, A3 = 30, A4 = 40. What does `=SUM(A1:A3)*2` show?",
+   "answerKey": {
+    "value": 120,
+    "absTol": 0
+   },
+   "explanation": "SUM(A1:A3) = 60, and 60 * 2 = 120.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-formulas:3",
+   "concept": "xl-formulas",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 3,
+   "application": false,
+   "stem": "Range A1:A5 holds 7, 9, the text \"n/a\", 4 and an empty cell. What does `=COUNT(A1:A5)` return?",
+   "options": [
+    {
+     "id": "a",
+     "text": "5"
+    },
+    {
+     "id": "b",
+     "text": "4",
+     "misconception": "COUNT ignores text and blanks; only the three numbers are counted."
+    },
+    {
+     "id": "c",
+     "text": "3"
+    },
+    {
+     "id": "d",
+     "text": "2"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "`COUNT` counts only numeric cells: 7, 9 and 4 give 3.",
+   "hints": [
+    "Which cells hold numbers?"
+   ]
+  },
+  {
+   "key": "q:xl-formulas:4",
+   "concept": "xl-formulas",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 3,
+   "application": false,
+   "stem": "With the same range (7, 9, \"n/a\", 4, empty), what does `=COUNTA(A1:A5)` return?",
+   "answerKey": {
+    "value": 4,
+    "absTol": 0
+   },
+   "explanation": "`COUNTA` counts every non-empty cell: 7, 9, \"n/a\" and 4 — four.",
+   "hints": [
+    "COUNTA counts anything that is not empty."
+   ]
+  },
+  {
+   "key": "q:xl-formulas:5",
+   "concept": "xl-formulas",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "Every Excel formula must begin with which character?",
+   "options": [
+    {
+     "id": "a",
+     "text": "+"
+    },
+    {
+     "id": "b",
+     "text": "="
+    },
+    {
+     "id": "c",
+     "text": "@"
+    },
+    {
+     "id": "d",
+     "text": "("
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A formula starts with `=` so Excel knows to calculate rather than show text.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-percentages:1",
+   "concept": "xl-percentages",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "Sales were 250 last year and 300 this year. What is the percentage growth? (Give the percentage number, e.g. 12 for 12%.)",
+   "answerKey": {
+    "value": 20,
+    "absTol": 0
+   },
+   "explanation": "Growth = (new − old) / old = (300 − 250) / 250 = 0.20, i.e. 20%.",
+   "hints": [
+    "Divide the change by the OLD value."
+   ]
+  },
+  {
+   "key": "q:xl-percentages:2",
+   "concept": "xl-percentages",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "A product costs 800. It is discounted by 15%. What is the new price?",
+   "answerKey": {
+    "value": 680,
+    "absTol": 0
+   },
+   "explanation": "Discount = 800 x 15% = 120; new price = 800 − 120 = 680 (or 800 x (1 − 15%)).",
+   "hints": []
+  },
+  {
+   "key": "q:xl-percentages:3",
+   "concept": "xl-percentages",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 3,
+   "application": false,
+   "stem": "Old value in A2, new value in B2. Which formula gives the percentage change?",
+   "options": [
+    {
+     "id": "a",
+     "text": "=(B2-A2)/B2",
+     "misconception": "Divide by the OLD value (A2), not the new one."
+    },
+    {
+     "id": "b",
+     "text": "=(B2-A2)/A2"
+    },
+    {
+     "id": "c",
+     "text": "=B2/A2+1"
+    },
+    {
+     "id": "d",
+     "text": "=A2/B2-1",
+     "misconception": "This inverts old and new."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Percentage change = (new − old) / old.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-percentages:4",
+   "concept": "xl-percentages",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "A salary of 1,200 is raised by 12.5%. What is the new salary?",
+   "answerKey": {
+    "value": 1350,
+    "absTol": 0
+   },
+   "explanation": "1,200 x 12.5% = 150; 1,200 + 150 = 1,350 (or `=1200*(1+12.5%)`).",
+   "hints": []
+  },
+  {
+   "key": "q:xl-percentages:5",
+   "concept": "xl-percentages",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "In Excel, typing `15%` in a cell stores the number 0.15 (shown with a percent format).",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "Percent is a display format: 15% is the number 0.15.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-if:1",
+   "concept": "xl-if",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 1,
+   "application": false,
+   "stem": "A1 contains 39. What does `=IF(A1>=40, \"Pass\", \"Fail\")` show?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pass"
+    },
+    {
+     "id": "b",
+     "text": "Fail"
+    },
+    {
+     "id": "c",
+     "text": "39"
+    },
+    {
+     "id": "d",
+     "text": "#VALUE!"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "39 is not >= 40, so IF returns the third argument, \"Fail\".",
+   "hints": []
+  },
+  {
+   "key": "q:xl-if:2",
+   "concept": "xl-if",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "B1 = 7. What number does `=IF(AND(B1>5, B1<10), 1, 0)` return?",
+   "answerKey": {
+    "value": 1,
+    "absTol": 0
+   },
+   "explanation": "Both tests (7 > 5 and 7 < 10) are TRUE, so AND is TRUE and IF returns 1.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-if:3",
+   "concept": "xl-if",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "`=OR(1>2, 3>2)` returns TRUE.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "OR is TRUE when at least one test is TRUE; 3 > 2 is TRUE.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-if:4",
+   "concept": "xl-if",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "What is `IFERROR(value, alternative)` mainly used for?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Counting errors"
+    },
+    {
+     "id": "b",
+     "text": "Showing a friendly alternative when a formula produces an error"
+    },
+    {
+     "id": "c",
+     "text": "Fixing the error automatically in the source cell",
+     "misconception": "It does not repair anything; it only substitutes a result when an error occurs."
+    },
+    {
+     "id": "d",
+     "text": "Turning off all calculation"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "`IFERROR` returns the alternative when the first argument is an error (e.g. a divide-by-zero or a lookup that finds nothing).",
+   "hints": []
+  },
+  {
+   "key": "q:xl-if:5",
+   "concept": "xl-if",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 3,
+   "application": true,
+   "stem": "Sales are in B2. Staff earn a 10% bonus when sales exceed 50,000; otherwise 0. Which formula is right?",
+   "options": [
+    {
+     "id": "a",
+     "text": "=IF(B2>50000, B2*10%, 0)"
+    },
+    {
+     "id": "b",
+     "text": "=IF(B2>50000, 0, B2*10%)",
+     "misconception": "The two outcomes are swapped."
+    },
+    {
+     "id": "c",
+     "text": "=IF(B2*10%>50000, B2, 0)"
+    },
+    {
+     "id": "d",
+     "text": "=B2>50000*10%"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "IF(test, value-if-true, value-if-false). When B2 > 50,000 the bonus is B2 x 10%.",
+   "hints": [
+    "Which outcome goes with TRUE?"
+   ]
+  },
+  {
+   "key": "q:xl-lookups:1",
+   "concept": "xl-lookups",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 2,
+   "application": false,
+   "stem": "`VLOOKUP` needs `FALSE` (or 0) as its last argument to find an exact match.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "With TRUE (or omitted) VLOOKUP does an approximate match on a sorted first column, which gives wrong results for IDs and names.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-lookups:2",
+   "concept": "xl-lookups",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "A price table is in A2:C10 (ID, Name, Price). To return the Price with VLOOKUP, what `col_index_num` do you use?",
+   "answerKey": {
+    "value": 3,
+    "absTol": 0
+   },
+   "explanation": "The index counts columns from the first column of the table: ID = 1, Name = 2, Price = 3.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-lookups:3",
+   "concept": "xl-lookups",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "A VLOOKUP for an employee ID shows `#N/A`. What is the most likely meaning?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The ID was not found in the first column of the table"
+    },
+    {
+     "id": "b",
+     "text": "The sheet is protected"
+    },
+    {
+     "id": "c",
+     "text": "The table is too long"
+    },
+    {
+     "id": "d",
+     "text": "The formula is correct but Excel is slow"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "`#N/A` means \"not available\": the lookup value was not found.",
+   "hints": [
+    "Is the ID present in the first column? Any extra spaces?"
+   ]
+  },
+  {
+   "key": "q:xl-lookups:4",
+   "concept": "xl-lookups",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 3,
+   "application": false,
+   "stem": "Which is an advantage of `XLOOKUP` over `VLOOKUP`?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It can look to the left of the lookup column and defaults to an exact match"
+    },
+    {
+     "id": "b",
+     "text": "It works only on text"
+    },
+    {
+     "id": "c",
+     "text": "It never returns errors",
+     "misconception": "It can still return `#N/A` unless you give an if-not-found value."
+    },
+    {
+     "id": "d",
+     "text": "It needs the table sorted"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "XLOOKUP separates the lookup and return columns, can return a value from a column on the left, and matches exactly by default.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-lookups:5",
+   "concept": "xl-lookups",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 3,
+   "application": true,
+   "stem": "Which formula finds the price (column C) for the product ID in F2, using exact match, from the table A2:C10 whose IDs are in column A?",
+   "options": [
+    {
+     "id": "a",
+     "text": "=VLOOKUP(F2, A2:C10, 3, FALSE)"
+    },
+    {
+     "id": "b",
+     "text": "=VLOOKUP(A2:C10, F2, 3, FALSE)",
+     "misconception": "The lookup value comes first, then the table."
+    },
+    {
+     "id": "c",
+     "text": "=VLOOKUP(F2, A2:C10, 3)",
+     "misconception": "Leaving out the last argument means an approximate match."
+    },
+    {
+     "id": "d",
+     "text": "=VLOOKUP(F2, A2:C10, 1, FALSE)",
+     "misconception": "Index 1 returns the ID itself."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "`VLOOKUP(lookup_value, table, col_index, FALSE)`.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-time-value:1",
+   "concept": "xl-time-value",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 2,
+   "application": true,
+   "stem": "You invest 10,000 once at 8% a year, compounded yearly. What is it worth after 2 years?",
+   "answerKey": {
+    "value": 11664,
+    "absTol": 0.5
+   },
+   "explanation": "10,000 x 1.08 x 1.08 = 11,664. In Excel: `=FV(8%, 2, 0, -10000)`.",
+   "hints": [
+    "Multiply by 1.08 twice."
+   ]
+  },
+  {
+   "key": "q:xl-time-value:2",
+   "concept": "xl-time-value",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 3,
+   "application": true,
+   "stem": "A loan of 100,000 is repaid in 12 equal monthly payments at 12% a year (1% a month). What is the monthly payment? (Give the positive amount, to the nearest rupee or unit.)",
+   "answerKey": {
+    "value": 8884.88,
+    "absTol": 1
+   },
+   "explanation": "Using the annuity formula, the payment is about 8,884.88. In Excel: `=PMT(1%, 12, -100000)`.",
+   "hints": [
+    "Rate per period is 12% / 12 = 1%."
+   ]
+  },
+  {
+   "key": "q:xl-time-value:3",
+   "concept": "xl-time-value",
+   "type": "NUMERICAL",
+   "marks": 1,
+   "difficulty": 3,
+   "application": true,
+   "stem": "You save 5,000 at the end of each year for 3 years at 10% a year. What is the balance at the end of year 3?",
+   "answerKey": {
+    "value": 16550.0,
+    "absTol": 0.5
+   },
+   "explanation": "5,000 x ((1.1^3 − 1) / 0.1) = 16,550.00. In Excel: `=FV(10%, 3, -5000)`.",
+   "hints": [
+    "Each deposit earns interest for a different number of years."
+   ]
+  },
+  {
+   "key": "q:xl-time-value:4",
+   "concept": "xl-time-value",
+   "type": "MCQ",
+   "marks": 1,
+   "difficulty": 3,
+   "application": false,
+   "stem": "Why does `=PMT(1%, 12, 100000)` show a NEGATIVE number?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Excel has a bug"
+    },
+    {
+     "id": "b",
+     "text": "Excel's cash-flow convention: money you receive (the loan) is positive, money you pay out is negative"
+    },
+    {
+     "id": "c",
+     "text": "The rate is too low"
+    },
+    {
+     "id": "d",
+     "text": "PMT can only return negatives",
+     "misconception": "It returns a positive number if you enter the loan as negative."
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Excel treats cash coming in as positive and cash going out as negative. A positive loan amount gives a negative payment.",
+   "hints": []
+  },
+  {
+   "key": "q:xl-time-value:5",
+   "concept": "xl-time-value",
+   "type": "TRUE_FALSE",
+   "marks": 1,
+   "difficulty": 3,
+   "application": true,
+   "stem": "When the interest rate is yearly but payments are monthly, you should divide the rate by 12 and use the number of months as `nper`.",
+   "options": [
+    {
+     "id": "true",
+     "text": "True"
+    },
+    {
+     "id": "false",
+     "text": "False"
+    }
+   ],
+   "answerKey": {
+    "correct": true
+   },
+   "explanation": "`rate` and `nper` must use the same period. 12% a year with monthly payments is 1% per month, and 3 years is 36 periods.",
+   "hints": []
+  }
+ ],
+ "lessons": [
+  {
+   "key": "lesson:py-variables",
+   "concept": "py-variables",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "Your phone stores your contacts, your alarm times and your steps today. Where does a program keep things like that while it runs?",
+     "short": "Where does a program keep values while it runs?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A **variable** is a name that points to a value stored in memory. You create one with `=`:\n\n```python\nname = \"Asha\"\nage = 19\nheight = 1.62\nis_student = True\n```\n\nThe `=` sign here means **assign** (\"let this name point to this value\"), not \"equals\" as in maths.\n\nEvery value has a **type**:\n\n- `int` — whole numbers: `19`, `-4`\n- `float` — numbers with a fractional part: `1.62`\n- `str` — text, written in quotes: `\"Asha\"`\n- `bool` — `True` or `False`\n\nUse `type(x)` to see the type of a value."
+    },
+    {
+     "type": "ANALOGY",
+     "text": "Think of a variable as a labelled box. The label is the name; the value is what is inside. Re-assigning moves the label to a different box — the old value is simply no longer labelled."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "Value",
+      "Type",
+      "Why"
+     ],
+     "rows": [
+      [
+       "19",
+       "int",
+       "whole number"
+      ],
+      [
+       "1.62",
+       "float",
+       "has a decimal point"
+      ],
+      [
+       "\"19\"",
+       "str",
+       "it is in quotes, so it is text"
+      ],
+      [
+       "True",
+       "bool",
+       "one of two truth values"
+      ]
+     ],
+     "caption": "The same digits can be different types."
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Following a variable through some lines",
+     "steps": [
+      {
+       "text": "Start with the price and the quantity.",
+       "code": "price = 40\nqty = 3"
+      },
+      {
+       "text": "Multiply them and store the result.",
+       "code": "total = price * qty   # total is 120"
+      },
+      {
+       "text": "Re-assign: the right-hand side is worked out first, using the old value of total.",
+       "code": "total = total + 10   # 120 + 10 -> 130"
+      },
+      {
+       "text": "Print the final value.",
+       "code": "print(total)   # 130"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-variables:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-variables:5"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Create variables for your name, your age and your height (as a float). Print each one, then print the type of each with `type(...)`."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Writing text without quotes: `name = Asha` is a NameError.",
+      "Starting a name with a digit (`2nd = 5`).",
+      "Reading `=` as \"equals\": `x = x + 1` is fine in code — it means \"take x, add 1, store it back in x\".",
+      "Adding numbers typed with quotes: `\"3\" + \"4\"` is `\"34\"`, not `7`."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "A shopping app keeps `cart_total`, `item_count` and `is_logged_in` as variables; every button you press changes one of them."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "A variable is a name pointing to a value.",
+      "`=` assigns; the right side is worked out first.",
+      "Basic types: int, float, str, bool.",
+      "Use `type()` to inspect a value.",
+      "Names: letters, digits, underscores; not starting with a digit."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Why does Python call it a name, not a box?",
+       "text": "Two names can point to the same value. That matters later with lists, where changing the value through one name shows through the other."
+      },
+      {
+       "title": "Floats are not always exact",
+       "text": "Try `0.1 + 0.2` in Python. The answer is `0.30000000000000004`, because computers store decimals in binary."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:py-operators",
+   "concept": "py-operators",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "A ticket machine knows how many full buses you need for 130 students when each bus carries 40. It does that with two small symbols. Which ones?",
+     "short": "Which two symbols count full buses and leftovers?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "Python's **arithmetic operators**:\n\n| Operator | Meaning | Example | Result |\n|---|---|---|---|\n| `+` `-` `*` | add, subtract, multiply | `6 * 7` | `42` |\n| `/` | true division (always a float) | `7 / 2` | `3.5` |\n| `//` | floor division | `7 // 2` | `3` |\n| `%` | remainder | `7 % 2` | `1` |\n| `**` | power | `2 ** 3` | `8` |\n\n**Precedence** (what happens first): brackets, then `**`, then `* / // %`, then `+ -`. When unsure, use brackets.\n\n**Comparison operators** (`==  !=  <  >  <=  >=`) give `True` or `False`."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "Expression",
+      "Steps",
+      "Result"
+     ],
+     "rows": [
+      [
+       "2 + 3 * 4",
+       "3 * 4 = 12, then 2 + 12",
+       "14"
+      ],
+      [
+       "(2 + 3) * 4",
+       "brackets first: 5 * 4",
+       "20"
+      ],
+      [
+       "2 ** 3 * 2",
+       "2 ** 3 = 8, then 8 * 2",
+       "16"
+      ],
+      [
+       "17 // 5 and 17 % 5",
+       "3 full fives, 2 left over",
+       "3 and 2"
+      ]
+     ],
+     "caption": "Precedence in action"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Buses for 130 students, 40 seats each",
+     "steps": [
+      {
+       "text": "Full buses with a floor division.",
+       "code": "full = 130 // 40      # 3"
+      },
+      {
+       "text": "Students left over.",
+       "code": "left = 130 % 40       # 10"
+      },
+      {
+       "text": "Anyone left over needs one more bus.",
+       "code": "buses = full + (1 if left > 0 else 0)   # 4"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-operators:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-operators:5"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Write a program that stores a number of minutes (e.g. 135) and prints how many hours and how many minutes that is (2 hours 15 minutes) using `//` and `%`."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Expecting `7 / 2` to be `3` — it is `3.5`.",
+      "Confusing `=` (assign) with `==` (compare).",
+      "Forgetting precedence: `a + b * c` multiplies first.",
+      "Using `^` for power — in Python `^` is something else; use `**`."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Clock arithmetic (minutes to hours), splitting a bill, and finding even or odd numbers (`n % 2 == 0`) all use `//` and `%`."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "`/` always gives a float; `//` floors; `%` is the remainder; `**` is power.",
+      "Brackets, then `**`, then `* / // %`, then `+ -`.",
+      "Comparisons give True or False."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Even or odd in one line",
+       "text": "`n % 2 == 0` is True for every even n. It works because even numbers leave no remainder when divided by 2."
+      },
+      {
+       "title": "Negative numbers",
+       "text": "Try `-7 // 2` — it is `-4`, because floor division rounds toward minus infinity, not toward zero."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:py-input-output",
+   "concept": "py-input-output",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "Every program you use talks to you and listens to you. Which two Python words do almost all of that talking and listening for beginners?",
+     "short": "Which two words do the talking and listening?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "**Output** uses `print()`:\n\n```python\nprint(\"Hello\")\nprint(\"Total:\", 5 + 3)   # Total: 8\n```\n\n**Input** uses `input()`, which waits for the user to type and press Enter. It **always returns text**:\n\n```python\nage = input(\"Your age? \")   # '19' (text!)\nage = int(age)               # 19 (number)\n```\n\nBuild readable messages with an **f-string**:\n\n```python\nname = \"Asha\"\nprint(f\"Hello {name}, you are {age + 1} next year.\")\n```"
+    },
+    {
+     "type": "VISUAL",
+     "kind": "MERMAID",
+     "source": "flowchart LR\n  A[User types] --> B[\"input() returns text\"]\n  B --> C[\"int() or float() converts\"]\n  C --> D[Calculate]\n  D --> E[\"print() shows the result\"]",
+     "caption": "Typical flow of a small program"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "A bill splitter",
+     "steps": [
+      {
+       "text": "Read the total and the number of people. Convert the text to numbers.",
+       "code": "total = float(input())\npeople = int(input())"
+      },
+      {
+       "text": "Divide.",
+       "code": "share = total / people"
+      },
+      {
+       "text": "Show it with two decimals.",
+       "code": "print(f\"Each pays {share:.2f}\")"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-input-output:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-input-output:5"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Ask the user for two numbers and print their sum, difference, product and quotient, each on its own line with a label."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Forgetting to convert: `input()` gives text, so `\"3\" + \"4\"` is `\"34\"`.",
+      "Using `+` to join text and a number: `\"Age: \" + 19` is an error — use an f-string or `str(19)`.",
+      "Converting a non-number (`int(\"abc\")`) crashes with a ValueError — you will learn to handle that in *Error handling*."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "A login form, a calculator app and a quiz game all read input, convert it, calculate and print (or show) a result."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "`print()` shows values; several arguments are separated by a space.",
+      "`input()` always returns text.",
+      "Convert with `int()` / `float()`.",
+      "f-strings build messages: `f\"Hi {name}\"`."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Formatting numbers",
+       "text": "`f\"{x:.2f}\"` shows two decimals; `f\"{x:,}\"` adds thousands separators."
+      },
+      {
+       "title": "Where does the text go?",
+       "text": "`print` writes to *standard output*. Programs can be chained so one program's output becomes another's input — the idea behind many tools."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:py-conditionals",
+   "concept": "py-conditionals",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "Your phone unlocks only if the face matches — and if not, it asks for a PIN. That choice between paths is the most basic kind of decision in any program. How is it written?",
+     "short": "How does a program choose between paths?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A **conditional** runs code only when a condition is True:\n\n```python\nif marks >= 75:\n    print(\"Distinction\")\nelif marks >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")\n```\n\n- The condition ends with a colon `:`; the block is **indented**.\n- Conditions use comparison operators (`== != < > <= >=`) and can be joined with `and`, `or`, `not`.\n- Python checks from the top and runs **only the first** branch whose condition is True."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "MERMAID",
+     "source": "flowchart TD\n  A[marks] --> B{marks >= 75?}\n  B -- yes --> C[Distinction]\n  B -- no --> D{marks >= 40?}\n  D -- yes --> E[Pass]\n  D -- no --> F[Fail]",
+     "caption": "The decision path for the marks example"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Trace marks = 60",
+     "steps": [
+      {
+       "text": "`60 >= 75` is False, so skip the first branch."
+      },
+      {
+       "text": "`60 >= 40` is True, so run the second branch.",
+       "code": "print(\"Pass\")"
+      },
+      {
+       "text": "The `else` branch is skipped because a branch already ran."
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-conditionals:3"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-conditionals:4"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Write a program that reads a temperature and prints `Cold` below 15, `Warm` from 15 to 29, and `Hot` from 30 up."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Using `=` instead of `==` inside the condition.",
+      "Off-by-one at the boundary: `>` vs `>=`.",
+      "Wrong order of branches: checking `>= 40` before `>= 75` makes `Distinction` unreachable.",
+      "Forgetting the colon or the indentation."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Shipping rules (free delivery above a limit), age checks, grading and traffic-light logic are all conditionals."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "`if`/`elif`/`else` choose one path.",
+      "Conditions use comparisons and `and`/`or`/`not`.",
+      "Indentation shows which lines belong to a branch.",
+      "Check the most specific or highest condition first."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "One-line if",
+       "text": "`label = \"Pass\" if marks >= 40 else \"Fail\"` — a conditional expression."
+      },
+      {
+       "title": "Truthiness",
+       "text": "In Python, `0`, `\"\"` and `[]` count as False in a condition; most other values count as True."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:py-loops",
+   "concept": "py-loops",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "A song with 99 verses, an email to 500 people, a table of 12 times tables — nobody types these by hand. What lets a computer repeat work without getting bored?",
+     "short": "What lets a computer repeat work for us?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "**`for` loops** repeat for each item in a sequence — usually a `range`:\n\n```python\nfor i in range(1, 4):      # i = 1, 2, 3\n    print(i)\n```\n\n`range(stop)` → 0 … stop-1;  `range(start, stop)` → start … stop-1;  `range(start, stop, step)` counts in steps.\n\n**`while` loops** repeat as long as a condition is True:\n\n```python\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1\n```\n\nInside a loop, `break` leaves it and `continue` jumps to the next repeat.\n\nThe **accumulator pattern**: start with `total = 0`, then `total += value` inside the loop."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "i",
+      "total before",
+      "total after"
+     ],
+     "rows": [
+      [
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "2",
+       "1",
+       "3"
+      ],
+      [
+       "3",
+       "3",
+       "6"
+      ]
+     ],
+     "caption": "Trace of `total` for range(1, 4)"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Sum of 1 to n for n = 4",
+     "steps": [
+      {
+       "text": "Start the total.",
+       "code": "total = 0"
+      },
+      {
+       "text": "Repeat for i = 1, 2, 3, 4.",
+       "code": "for i in range(1, 5):\n    total += i"
+      },
+      {
+       "text": "After the loop the total is 1+2+3+4.",
+       "code": "print(total)   # 10"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-loops:2"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-loops:3"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Print the 7 times table (7 x 1 = 7 … 7 x 10 = 70) using a `for` loop."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Off-by-one with `range`: the stop value is not included.",
+      "A `while` loop that never changes its condition runs forever.",
+      "Forgetting to start the accumulator (`total = 0`) before the loop.",
+      "Indenting the `print` so it prints at every repeat instead of once at the end."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Processing every row in a spreadsheet, sending reminders to every student, or checking every file in a folder are all loops."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "`for` repeats over a sequence; `range` makes number sequences (stop excluded).",
+      "`while` repeats while a condition is True — make sure it can become False.",
+      "`break` exits; `continue` skips ahead.",
+      "Accumulator: start at 0, add inside the loop."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Looping over text",
+       "text": "`for ch in \"hello\":` visits each character in turn."
+      },
+      {
+       "title": "Why 0-based?",
+       "text": "Counting from 0 makes many formulas simpler: the offset of the i-th item from the start is just i."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:py-nested-loops",
+   "concept": "py-nested-loops",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "A clock's minute hand goes round 60 times for every one turn of the hour hand. Which kind of loop does that look like?",
+     "short": "A loop inside a loop — why?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A **nested loop** is a loop inside another loop. For every value of the **outer** loop, the **inner** loop runs completely:\n\n```python\nfor row in range(1, 4):\n    for col in range(1, 4):\n        print(row * col, end=\" \")\n    print()   # new line after each row\n```\n\nIf the outer loop runs *a* times and the inner runs *b* times, the inner body runs *a x b* times.\n\n`print(..., end=\" \")` stops `print` from starting a new line."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "row",
+      "col values",
+      "printed line"
+     ],
+     "rows": [
+      [
+       "1",
+       "1, 2, 3",
+       "1 2 3"
+      ],
+      [
+       "2",
+       "1, 2, 3",
+       "2 4 6"
+      ],
+      [
+       "3",
+       "1, 2, 3",
+       "3 6 9"
+      ]
+     ],
+     "caption": "The inner loop restarts for each row"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "A triangle of stars with 3 rows",
+     "steps": [
+      {
+       "text": "The outer loop picks the row number.",
+       "code": "for i in range(1, 4):"
+      },
+      {
+       "text": "The inner loop prints i stars on one line.",
+       "code": "    for j in range(i):\n        print(\"*\", end=\"\")"
+      },
+      {
+       "text": "Then start a new line.",
+       "code": "    print()"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-nested-loops:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-nested-loops:3"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Print a 4 x 4 square of `#` characters using two nested loops."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Using the same variable name (`i`) for both loops.",
+      "Forgetting the `print()` that ends each row, so everything lands on one line.",
+      "Thinking `break` stops both loops.",
+      "Mis-indenting the inner loop so it is not actually inside the outer one."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Pixels in an image (rows and columns), seats in a theatre, and every pair of players in a tournament are nested-loop problems."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "The inner loop completes for each outer value.",
+      "Total inner repeats = outer repeats x inner repeats.",
+      "Use different variable names.",
+      "`end=\"\"` keeps printing on the same line."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Cost grows fast",
+       "text": "Two nested loops over n items do about n x n steps. For 1,000 items that is a million steps — one reason programmers care about efficiency."
+      },
+      {
+       "title": "Loops over loops over loops",
+       "text": "You can nest three or more; pattern problems often do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:py-lists",
+   "concept": "py-lists",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "A playlist, a to-do list, your marks in five subjects — how does one variable hold many values?",
+     "short": "One name, many values — how?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A **list** holds an ordered collection in square brackets:\n\n```python\nmarks = [60, 70, 80]\nmarks[0]        # 60 (first item — index starts at 0)\nmarks[-1]       # 80 (last item)\nlen(marks)      # 3\nmarks.append(90)   # add at the end\nsum(marks)      # total of the numbers\nfor m in marks:  # visit every item\n    print(m)\n```\n\nLists are **mutable** — you can change them after creating them (`marks[0] = 65`). A **slice** `marks[1:3]` gives a new list of items 1 and 2."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "",
+      "first",
+      "second",
+      "third"
+     ],
+     "rows": [
+      [
+       "value",
+       "60",
+       "70",
+       "80"
+      ],
+      [
+       "index",
+       "0",
+       "1",
+       "2"
+      ],
+      [
+       "negative index",
+       "-3",
+       "-2",
+       "-1"
+      ]
+     ],
+     "caption": "Indexes of [60, 70, 80]"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Average and highest mark",
+     "steps": [
+      {
+       "text": "Make the list.",
+       "code": "marks = [60, 70, 80]"
+      },
+      {
+       "text": "Average = total / count.",
+       "code": "avg = sum(marks) / len(marks)   # 70.0"
+      },
+      {
+       "text": "Highest with max.",
+       "code": "best = max(marks)   # 80"
+      },
+      {
+       "text": "Add a new result.",
+       "code": "marks.append(90)"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-lists:2"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-lists:4"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Make a list of five numbers. Print the biggest, the smallest and the average."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Starting at index 1 — the first item is index 0.",
+      "Going past the end: `marks[3]` on a 3-item list is an IndexError.",
+      "Expecting `append` to return a new list — it changes the list in place and returns `None`.",
+      "Two names for the same list: `b = a` does not copy it."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Student marks, product prices in a cart, and sensor readings are all lists of values you loop over."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "Lists are ordered and mutable: `[1, 2, 3]`.",
+      "Index from 0; negative indexes count from the end.",
+      "`len`, `sum`, `max`, `min`, `append`.",
+      "Loop with `for item in list`."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Copying",
+       "text": "`b = a[:]` or `b = list(a)` makes a copy; `b = a` makes a second name for the same list."
+      },
+      {
+       "title": "List comprehensions",
+       "text": "`[x * 2 for x in nums]` builds a new list in one line."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:py-strings",
+   "concept": "py-strings",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "Every message you send, every password you type and every web address is a string. What can a program actually do with text?",
+     "short": "What can a program do with text?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A **string** is a sequence of characters in quotes. Many list ideas work on strings:\n\n```python\ns = \"python\"\nlen(s)        # 6\ns[0]          # 'p'\ns[-1]        # 'n'\ns[1:4]        # 'yth' (index 1, 2, 3)\ns[::-1]       # 'nohtyp' (reversed)\n\"th\" in s     # True\n```\n\nUseful methods (each returns a **new** string — strings never change in place): `s.upper()`, `s.lower()`, `s.strip()` (remove spaces at both ends), `s.replace(\"p\", \"P\")`, `s.split()` (a list of words), `\" \".join(words)`.\n\nUse an f-string to build text: `f\"{name} scored {marks}\"`."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "Expression",
+      "Result"
+     ],
+     "rows": [
+      [
+       "\"Python\".lower()",
+       "\"python\""
+      ],
+      [
+       "\" hi \".strip()",
+       "\"hi\""
+      ],
+      [
+       "\"a b c\".split()",
+       "[\"a\", \"b\", \"c\"]"
+      ],
+      [
+       "\"-\".join([\"a\", \"b\"])",
+       "\"a-b\""
+      ]
+     ],
+     "caption": "Common string methods"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Check an email-like text",
+     "steps": [
+      {
+       "text": "Remove accidental spaces and lower-case it.",
+       "code": "email = input().strip().lower()"
+      },
+      {
+       "text": "Check for an @ and a dot after it.",
+       "code": "ok = \"@\" in email and \".\" in email.split(\"@\")[-1]"
+      },
+      {
+       "text": "Report the result.",
+       "code": "print(\"looks ok\" if ok else \"check it\")"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-strings:3"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-strings:5"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Read a sentence and print how many words it has (hint: `split`)."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Trying to change a character in place (`s[0] = \"J\"`).",
+      "Forgetting that methods return a new string — `s.upper()` alone does nothing to `s`.",
+      "Off-by-one in slices: the stop index is excluded.",
+      "Comparing `\"Yes\"` with `\"yes\"` — they differ; use `.lower()` first."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Usernames, search boxes, file names and messages — validation and cleaning of text is everywhere."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "Strings are immutable sequences of characters.",
+      "Index and slice like lists; `[::-1]` reverses.",
+      "Methods return new strings.",
+      "`in` tests for a substring."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Unicode",
+       "text": "Python strings can hold any language and emoji: `len(\"नमस्ते\")` counts characters (code points), not bytes."
+      },
+      {
+       "title": "Raw vs escaped",
+       "text": "`\"\\n\"` is a new-line character; `r\"\\n\"` is a backslash followed by n."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:py-functions",
+   "concept": "py-functions",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "Imagine writing the grade-calculating code again every time you need it — 40 times. What if you could write it once and call it by name?",
+     "short": "Write once, use many times — how?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A **function** is a named, reusable block of code:\n\n```python\ndef area(length, width):      # parameters\n    return length * width      # the result goes back to the caller\n\nbig = area(3, 4)               # arguments: 3 and 4\nprint(big)                     # 12\n```\n\n- **Parameters** are the names in the definition; **arguments** are the values you pass when calling.\n- `return` sends a value back and ends the function. Without `return`, the function gives back `None`.\n- Variables created inside a function are **local** — they do not exist outside it.\n- Parameters can have **defaults**: `def greet(name=\"friend\")`.\n\n`print` shows something on screen; `return` gives a value back for further use."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "MERMAID",
+     "source": "flowchart LR\n  A[\"area(3, 4)\"] --> B[\"length=3, width=4\"]\n  B --> C[\"return 3 * 4\"]\n  C --> D[\"12 goes back to the caller\"]",
+     "caption": "What a function call does"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "A grade function",
+     "steps": [
+      {
+       "text": "Define it with a parameter.",
+       "code": "def grade(marks):"
+      },
+      {
+       "text": "Check from the highest limit down; return as soon as one matches.",
+       "code": "    if marks >= 75:\n        return \"A\"\n    if marks >= 40:\n        return \"B\""
+      },
+      {
+       "text": "Fallback when nothing matched.",
+       "code": "    return \"F\""
+      },
+      {
+       "text": "Call it as often as you like.",
+       "code": "print(grade(80), grade(50), grade(10))   # A B F"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-functions:3"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:py-functions:4"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Write `average(a, b, c)` that returns the average of three numbers. Call it with three different sets of numbers."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Printing inside the function when you needed to `return` a value.",
+      "Forgetting to call the function — defining it does not run it.",
+      "Using a variable that only exists inside the function.",
+      "Wrong argument count: `area(3)` when two are needed is a TypeError."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Every calculator button, every library you import and every step in a data pipeline is a function."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "`def name(params):` defines; `name(args)` calls.",
+      "`return` sends a value back; no return gives `None`.",
+      "Variables inside a function are local.",
+      "Small functions that do one thing are easiest to reuse and test."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Functions are values",
+       "text": "In Python you can pass a function to another function — `sorted(words, key=len)` sorts by length."
+      },
+      {
+       "title": "Docstrings",
+       "text": "A string right after `def` documents the function; `help(area)` shows it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:xl-references",
+   "concept": "xl-references",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "One formula, written once, can fill 5,000 rows correctly — if you tell Excel which parts should move and which should stay put. How?",
+     "short": "How does one formula fill 5,000 rows?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A **cell reference** names a cell (column letter + row number, e.g. `B2`). When you copy a formula, Excel adjusts references:\n\n| Style | Example | When copied one row down |\n|---|---|---|\n| Relative | `B2` | becomes `B3` |\n| Absolute | `$B$2` | stays `$B$2` |\n| Mixed (row locked) | `B$2` | column moves, row stays |\n| Mixed (column locked) | `$B2` | row moves, column stays |\n\nPress **F4** while editing a formula to cycle through the styles. Rule of thumb: lock the cells that hold **one fixed input** (a tax rate, an interest rate, an exchange rate)."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "Row",
+      "Price (D)",
+      "Formula in E (tax)",
+      "Tax rate cell"
+     ],
+     "rows": [
+      [
+       "2",
+       "200",
+       "=D2*$B$1",
+       "B1 = 18%"
+      ],
+      [
+       "3",
+       "350",
+       "=D3*$B$1",
+       "same B1"
+      ],
+      [
+       "4",
+       "90",
+       "=D4*$B$1",
+       "same B1"
+      ]
+     ],
+     "caption": "Only the price reference moves"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Add 18% GST to a column of prices",
+     "steps": [
+      {
+       "text": "Put the rate in one cell, B1 = 18%."
+      },
+      {
+       "text": "In E2 write the formula; lock the rate.",
+       "code": "=D2*$B$1"
+      },
+      {
+       "text": "Copy it down: each row uses its own price and the same rate.",
+       "code": "E3: =D3*$B$1\nE4: =D4*$B$1"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-references:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-references:4"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "In a new sheet, put a rate in one cell and five amounts in a column. Write one formula for the first amount, then copy it down and look at each formula to see what changed."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Forgetting the `$` on a fixed input, so the reference slides down and points at an empty cell.",
+      "Locking everything (`$D$4`) so every row repeats the first value.",
+      "Typing the rate into every formula instead of one input cell — then changing it means editing every formula."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Finance models keep assumptions (growth rate, tax rate) in single cells and lock them in every formula, so one change updates the whole model."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "Relative references move when copied; absolute (`$`) ones do not.",
+      "F4 cycles through the styles.",
+      "Lock fixed inputs; leave row-by-row values relative."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Named cells",
+       "text": "You can name a cell (e.g. `TaxRate`) so the formula reads `=D2*TaxRate` and never needs dollar signs."
+      },
+      {
+       "title": "Why models are built this way",
+       "text": "Putting assumptions in one place is a core habit of good financial modelling."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:xl-formulas",
+   "concept": "xl-formulas",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "A finance analyst's day is mostly totals, averages and counts over ranges of numbers. Which handful of functions covers most of it?",
+     "short": "Which few functions cover most of the work?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A **formula** starts with `=` and can use operators (`+ - * / ^`), cell references and **functions**.\n\nCore functions on a **range** (`A1:A10`):\n\n- `SUM(range)` — total\n- `AVERAGE(range)` — mean of the numbers\n- `MIN(range)`, `MAX(range)`\n- `COUNT(range)` — how many **numbers**; `COUNTA(range)` — how many **non-empty** cells\n- `ROUND(value, digits)`\n\nOrder of operations is the same as in maths: brackets, powers, `* /`, then `+ -`."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "Cell",
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "rows": [
+      [
+       "Value",
+       "10",
+       "20",
+       "30",
+       "40"
+      ],
+      [
+       "=SUM(A1:A4)",
+       "100",
+       "",
+       "",
+       ""
+      ],
+      [
+       "=AVERAGE(A1:A4)",
+       "25",
+       "",
+       "",
+       ""
+      ],
+      [
+       "=MAX(A1:A4)",
+       "40",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "caption": "A small range and what the functions return"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Total and average of monthly sales",
+     "steps": [
+      {
+       "text": "Sales for Jan–Mar are in B2:B4."
+      },
+      {
+       "text": "Total:",
+       "code": "=SUM(B2:B4)"
+      },
+      {
+       "text": "Average per month, rounded to whole units:",
+       "code": "=ROUND(AVERAGE(B2:B4), 0)"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-formulas:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-formulas:3"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Type five numbers in a column, then use five different functions below them: SUM, AVERAGE, MIN, MAX, COUNT."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Forgetting the `=` — Excel just shows the text.",
+      "Typing numbers as text (e.g. with an apostrophe or a stray space) so `SUM` ignores them.",
+      "Mixing up COUNT (numbers only) and COUNTA (anything non-empty)."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Quarter totals, average order value and the number of invoices are SUM, AVERAGE and COUNT in every finance team's sheet."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "Formulas start with `=`.",
+      "SUM, AVERAGE, MIN, MAX work on ranges.",
+      "COUNT counts numbers; COUNTA counts non-empty cells."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "AutoSum",
+       "text": "Alt + = inserts a SUM for the cells above or to the left."
+      },
+      {
+       "title": "Ranges across sheets",
+       "text": "`=SUM(Jan:Mar!B2)` adds the same cell across several sheets."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:xl-percentages",
+   "concept": "xl-percentages",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "A shop says \"20% off\", a salary says \"+8%\", a company says \"revenue grew 12%\". Is there one idea behind all three?",
+     "short": "One idea behind discounts, raises and growth?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A percentage is a number out of 100: **15% = 0.15**. In Excel, percent is just a *format* applied to a decimal.\n\nThe three formulas you will use constantly:\n\n- **Part of a whole:** `=amount * 15%`\n- **Increase / decrease by a percent:** `=old * (1 + rate)` (use `1 - rate` for a discount)\n- **Percentage change:** `=(new - old) / old`\n\nAlways divide the *change* by the **old** value."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "Old",
+      "New",
+      "Change",
+      "% change"
+     ],
+     "rows": [
+      [
+       "250",
+       "300",
+       "=B2-A2 → 50",
+       "=(B2-A2)/A2 → 20%"
+      ],
+      [
+       "800",
+       "680",
+       "-120",
+       "-15%"
+      ]
+     ],
+     "caption": "Same formula, growth or fall"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Price after a 15% discount",
+     "steps": [
+      {
+       "text": "Original price in A2 = 800, discount in B2 = 15%."
+      },
+      {
+       "text": "New price:",
+       "code": "=A2*(1-B2)   → 680"
+      },
+      {
+       "text": "Check the discount amount:",
+       "code": "=A2*B2   → 120"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-percentages:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-percentages:2"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Put revenue for five years in a column. In the next column, compute the year-on-year percentage growth and format it as a percentage."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Dividing by the new value instead of the old one.",
+      "Typing 15 instead of 15% (the formula multiplies by 15, not 0.15).",
+      "Adding the percent: `=A2+15%` adds 0.15 — it does not add 15% *of A2*."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Budget reviews, price lists, interest rates and KPI dashboards are all percentage maths."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "15% is 0.15.",
+      "Change by a percent: `old * (1 ± rate)`.",
+      "Percentage change: `(new − old) / old`."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Compound growth",
+       "text": "Growing 10% a year for 3 years multiplies by 1.1 three times (1.331), not by 1.3."
+      },
+      {
+       "title": "Percentage points",
+       "text": "Going from 10% to 12% is +2 percentage points, but +20% in relative terms."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:xl-if",
+   "concept": "xl-if",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "Pass or fail, bonus or no bonus, late fee or no late fee: spreadsheets make decisions. With which function?",
+     "short": "How does a spreadsheet make a decision?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "`=IF(test, value_if_true, value_if_false)` chooses between two results.\n\nJoin tests with:\n\n- `AND(test1, test2)` — TRUE only if all are TRUE\n- `OR(test1, test2)` — TRUE if at least one is TRUE\n- `NOT(test)` — flips TRUE/FALSE\n\nFor several outcomes, nest IFs: `=IF(A1>=75,\"A\",IF(A1>=40,\"B\",\"F\"))` — check the strictest limit first.\n\n`=IFERROR(formula, \"fallback\")` replaces an error result with something readable."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "A1",
+      "Formula",
+      "Result"
+     ],
+     "rows": [
+      [
+       "80",
+       "=IF(A1>=75,\"A\",IF(A1>=40,\"B\",\"F\"))",
+       "A"
+      ],
+      [
+       "50",
+       "same",
+       "B"
+      ],
+      [
+       "10",
+       "same",
+       "F"
+      ]
+     ],
+     "caption": "A nested IF"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Bonus rule",
+     "steps": [
+      {
+       "text": "Rule: 10% bonus if sales exceed 50,000."
+      },
+      {
+       "text": "Formula:",
+       "code": "=IF(B2>50000, B2*10%, 0)"
+      },
+      {
+       "text": "With B2 = 60,000 the result is 6,000; with 40,000 it is 0."
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-if:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-if:5"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "List five marks. Add a column that shows `Pass` for 40 or more and `Fail` otherwise, then a second column that gives a grade with nested IFs."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Swapping the true and false results.",
+      "Checking nested limits in the wrong order.",
+      "Forgetting quotes around text results (`Pass` instead of `\"Pass\"`)."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Late-payment penalties, approval limits and discount tiers are IF logic in finance sheets."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "IF(test, true-result, false-result).",
+      "AND / OR combine tests.",
+      "Nest IFs from the strictest limit.",
+      "IFERROR provides a clean fallback."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "IFS",
+       "text": "Newer Excel has `IFS(test1, result1, test2, result2, …)` which avoids deep nesting."
+      },
+      {
+       "title": "Conditional totals",
+       "text": "`SUMIF` and `COUNTIF` add or count only the rows that meet a condition."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:xl-lookups",
+   "concept": "xl-lookups",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "You type a product code and the price, name and stock level appear by themselves. Which function reaches into a table and fetches the right row?",
+     "short": "How does a sheet fetch the right row?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "A **lookup** finds a value in one column and returns a value from another column in the same row.\n\n**VLOOKUP** (works in all versions):\n\n`=VLOOKUP(lookup_value, table, col_index, FALSE)`\n\n- the lookup value must be in the **first column** of the table\n- `col_index` counts columns from the table's first column\n- `FALSE` = exact match (almost always what you want)\n\n**XLOOKUP** (newer Excel):\n\n`=XLOOKUP(lookup_value, lookup_range, return_range, \"not found\")`\n\n- separate lookup and return ranges, so it can look left\n- exact match by default; you can give a friendly not-found result\n\nLock the table with `$` so it does not slide when you copy the formula: `$A$2:$C$10`."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "ID",
+      "Name",
+      "Price"
+     ],
+     "rows": [
+      [
+       "101",
+       "Notebook",
+       "60"
+      ],
+      [
+       "102",
+       "Pen",
+       "10"
+      ],
+      [
+       "103",
+       "Bag",
+       "450"
+      ]
+     ],
+     "caption": "VLOOKUP(102, A2:C4, 3, FALSE) returns 10"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Price for the ID in F2",
+     "steps": [
+      {
+       "text": "Table in A2:C10 (ID, Name, Price). Lock it."
+      },
+      {
+       "text": "Formula:",
+       "code": "=VLOOKUP(F2, $A$2:$C$10, 3, FALSE)"
+      },
+      {
+       "text": "XLOOKUP equivalent:",
+       "code": "=XLOOKUP(F2, $A$2:$A$10, $C$2:$C$10, \"not found\")"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-lookups:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-lookups:5"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Make a small table of five product IDs, names and prices. Write a lookup that returns the price when you type an ID in a separate cell."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Leaving out `FALSE` and getting a wrong, approximate match.",
+      "Counting `col_index` from column A of the sheet instead of the first column of the table.",
+      "Not locking the table range before copying down.",
+      "IDs stored as text in one place and numbers in another, so nothing matches."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Looking up salary bands, tax slabs, exchange rates and customer details are daily lookup tasks."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "A lookup matches in the first column and returns from another column.",
+      "Use `FALSE` / exact match with VLOOKUP.",
+      "XLOOKUP is easier and can look left.",
+      "`#N/A` means no match was found."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "INDEX and MATCH",
+       "text": "`INDEX` and `MATCH` together do what VLOOKUP does and are a classic alternative."
+      },
+      {
+       "title": "Approximate match on purpose",
+       "text": "Tax slabs use an approximate match on a sorted table — one of the few good uses of TRUE."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lesson:xl-time-value",
+   "concept": "xl-time-value",
+   "level": "BEGINNER",
+   "style": "BALANCED",
+   "blocks": [
+    {
+     "type": "HOOK",
+     "text": "Is 10,000 today worth the same as 10,000 in two years? Banks and finance teams say no — and Excel has functions that put a number on the difference.",
+     "short": "Is 10,000 today the same as 10,000 in two years?"
+    },
+    {
+     "type": "EXPLANATION",
+     "markdown": "**Time value of money:** money now can earn interest, so it is worth more than the same amount later.\n\nExcel's core functions share the same inputs:\n\n- `rate` — interest rate **per period**\n- `nper` — number of periods\n- `pmt` — payment each period\n- `pv` — present value (what it is worth now)\n- `fv` — future value (what it will be worth)\n\n`=FV(rate, nper, pmt, pv)`, `=PV(rate, nper, pmt, fv)`, `=PMT(rate, nper, pv)`.\n\n**Sign convention:** cash you pay out is negative, cash you receive is positive — so `=PMT(1%, 12, 100000)` is negative (you pay).\n\n**Match the periods:** a yearly rate with monthly payments means `rate/12` and `years*12`."
+    },
+    {
+     "type": "VISUAL",
+     "kind": "TABLE",
+     "headers": [
+      "Question",
+      "Excel",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Worth in 2 years?",
+       "=FV(8%, 2, 0, -10000)",
+       "11,664"
+      ],
+      [
+       "Monthly loan payment?",
+       "=PMT(1%, 12, -100000)",
+       "≈ 8,884.88"
+      ],
+      [
+       "Savings after 3 years?",
+       "=FV(10%, 3, -5000)",
+       "16,550"
+      ]
+     ],
+     "caption": "Three questions, three functions"
+    },
+    {
+     "type": "WORKED_EXAMPLE",
+     "title": "Monthly payment on a 100,000 loan at 12% for 1 year",
+     "steps": [
+      {
+       "text": "Convert the yearly rate to a monthly one.",
+       "code": "rate = 12% / 12 = 1%"
+      },
+      {
+       "text": "12 monthly payments.",
+       "code": "nper = 12"
+      },
+      {
+       "text": "Write the function.",
+       "code": "=PMT(1%, 12, -100000)   → about 8,884.88"
+      }
+     ]
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-time-value:1"
+    },
+    {
+     "type": "CHECK_QUESTION",
+     "questionKey": "q:xl-time-value:5"
+    },
+    {
+     "type": "TRY_IT",
+     "prompt": "Use `FV` to see what 2,000 saved at the end of each year grows to after 5 years at 6%. Then change the rate to 8% and compare."
+    },
+    {
+     "type": "COMMON_MISTAKES",
+     "items": [
+      "Using the yearly rate with monthly periods.",
+      "Getting a negative result and not realising it is the sign convention.",
+      "Mixing the order of arguments (`PMT(rate, nper, pv)`)."
+     ]
+    },
+    {
+     "type": "REAL_WORLD",
+     "text": "Loan EMIs, retirement planning and comparing investments all rest on these functions."
+    },
+    {
+     "type": "SUMMARY",
+     "points": [
+      "rate and nper must be in the same period.",
+      "Cash out is negative, cash in is positive.",
+      "FV, PV and PMT answer 'later', 'now' and 'each time'."
+     ]
+    },
+    {
+     "type": "EXPLORE_MORE",
+     "items": [
+      {
+       "title": "Why 72?",
+       "text": "The rule of 72 estimates doubling time: years ≈ 72 / interest rate."
+      },
+      {
+       "title": "RATE and NPER",
+       "text": "Excel can also solve for the unknown rate (`RATE`) or the number of periods (`NPER`)."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

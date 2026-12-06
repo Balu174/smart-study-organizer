@@ -85,10 +85,15 @@ public class AiGateway {
 
     /** {@code validate=false} skips Bean Validation (used when the student reviews and fixes the result anyway). */
     public <T> T completeJson(AiRequest request, Class<T> type, boolean validate) {
+        return completeJson(request, type, validate, v -> { });
+    }
+
+    /** {@code check} may throw IllegalArgumentException for meaning-level problems; that also earns the one repair attempt. */
+    public <T> T completeJson(AiRequest request, Class<T> type, boolean validate, java.util.function.Consumer<T> check) {
         AiResponse first = complete(request);
         String problem;
         try {
-            return parse(first.text(), type, validate);
+            return parse(first.text(), type, validate, check);
         } catch (JacksonException | IllegalArgumentException e) {
             problem = e.getMessage() == null ? "invalid JSON" : e.getMessage().split("\n")[0];
         }
@@ -99,14 +104,14 @@ public class AiGateway {
         AiResponse second = complete(new AiRequest(request.feature(), request.userId(), request.tier(), request.system(),
                 turns, request.maxTokens(), true));
         try {
-            return parse(second.text(), type, validate);
+            return parse(second.text(), type, validate, check);
         } catch (JacksonException | IllegalArgumentException e) {
             throw new AiUnavailableException("AI_OUTPUT_INVALID",
                     "The AI answer could not be understood. You can continue without it.");
         }
     }
 
-    <T> T parse(String text, Class<T> type, boolean validate) {
+    <T> T parse(String text, Class<T> type, boolean validate, java.util.function.Consumer<T> check) {
         String json = stripFences(text);
         T value = mapper.readValue(json, type);
         if (value == null) {
@@ -117,6 +122,7 @@ public class AiGateway {
             ConstraintViolation<T> v = violations.iterator().next();
             throw new IllegalArgumentException(v.getPropertyPath() + " " + v.getMessage());
         }
+        check.accept(value);
         return value;
     }
 
