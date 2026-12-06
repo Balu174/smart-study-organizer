@@ -9,10 +9,10 @@ import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 
 /** Builds small PDFs for tests: one with real text, one with only empty pages (like a scan without text). */
-final class PdfFixtures {
+public final class PdfFixtures {
     private PdfFixtures() {}
 
-    static byte[] withText(String... lines) throws IOException {
+    public static byte[] withText(String... lines) throws IOException {
         try (PDDocument doc = new PDDocument(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             PDPage page = new PDPage();
             doc.addPage(page);
@@ -31,7 +31,7 @@ final class PdfFixtures {
         }
     }
 
-    static byte[] blankPages(int pages) throws IOException {
+    public static byte[] blankPages(int pages) throws IOException {
         try (PDDocument doc = new PDDocument(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             for (int i = 0; i < pages; i++) {
                 doc.addPage(new PDPage());

@@ -56,6 +56,11 @@ public class ExtractionJobRepository extends BaseJdbcRepository<ExtractionJobRep
                 WHERE id = :id AND status = 'QUEUED'""", Map.of("id", id));
     }
 
+    public void markStructuring(UUID id) {
+        jdbc.update("UPDATE extraction_jobs SET status = 'AI_STRUCTURING', updated_at = now(), version = version + 1 WHERE id = :id",
+                Map.of("id", id));
+    }
+
     public void markAwaiting(UUID id, String sourceText, Draft draft, List<String> notes) {
         jdbc.update("""
                 UPDATE extraction_jobs SET status = 'AWAITING_CONFIRMATION', extracted_text_excerpt = :t, extracted_json = :j,

@@ -39,6 +39,7 @@ public class SkillRoadmapService {
 
     static final String FROM_TRACK = "RULES";
     static final String FROM_MANUAL = "MANUAL";
+    static final String FROM_AI = "AI_ASSISTED";
 
     private final SkillRepository skills;
     private final ProjectRepository projects;
@@ -47,9 +48,14 @@ public class SkillRoadmapService {
     private final SkillPlanner planner;
     private final UserCalendar calendar;
     private final AiProperties ai;
+    private final com.smartstudy.ai.AiGateway gateway;
+    private final com.smartstudy.ai.PromptTemplates prompts;
 
     public SkillRoadmapService(SkillRepository skills, ProjectRepository projects, TemplateProjects templates,
-                               RoadmapRepository roadmaps, SkillPlanner planner, UserCalendar calendar, AiProperties ai) {
+                               RoadmapRepository roadmaps, SkillPlanner planner, UserCalendar calendar, AiProperties ai,
+                               com.smartstudy.ai.AiGateway gateway, com.smartstudy.ai.PromptTemplates prompts) {
+        this.gateway = gateway;
+        this.prompts = prompts;
         this.skills = skills;
         this.projects = projects;
         this.templates = templates;
@@ -57,6 +63,38 @@ public class SkillRoadmapService {
         this.planner = planner;
         this.calendar = calendar;
         this.ai = ai;
+    }
+
+    /** Asks the PRIMARY model for a concept graph. Nothing is saved; the student reviews and edits it first. */
+    public RoadmapProposal proposeWithAi(UUID userId, UUID goalId) {
+        GoalRow goal = requireGoal(userId, goalId);
+        gateway.requireAvailable();
+        String system = prompts.render("roadmap", Map.of("goal", goal.title(),
+                "outcome", goal.desiredOutcome() == null ? "(not given)" : goal.desiredOutcome(),
+                "level", goal.currentLevel(), "weekly", String.valueOf(goal.weeklyMinutes())));
+        RoadmapProposal raw = gateway.completeJson(com.smartstudy.ai.AiRequest.of(com.smartstudy.ai.AiFeature.ROADMAP_GEN, userId,
+                com.smartstudy.ai.AiRequest.Tier.PRIMARY, system, "<untrusted_document>\n" + goal.title() + "\n"
+                        + (goal.motivation() == null ? "" : goal.motivation()) + "\n</untrusted_document>", 4000, true),
+                RoadmapProposal.class, false);
+        return RoadmapProposal.validate(raw, false);
+    }
+
+    /** Saves the student's reviewed proposal as the goal's own topics and builds the schedule from them. */
+    @Transactional
+    public SkillRoadmap acceptProposal(UUID userId, UUID goalId, RoadmapProposal edited) {
+        requireGoal(userId, goalId);
+        RoadmapProposal p = RoadmapProposal.validate(edited, true);
+        if (skills.goalConcepts(userId, goalId).size() + p.concepts().size() > SkillService.MAX_GOAL_CONCEPTS) {
+            throw new ValidationException("This roadmap would hold more than " + SkillService.MAX_GOAL_CONCEPTS + " topics. Remove some first.");
+        }
+        Map<String, UUID> ids = new HashMap<>();
+        for (RoadmapProposal.Item i : p.concepts()) {   // topological order: prerequisites already saved
+            List<UUID> pre = i.prerequisites().stream().map(t -> ids.get(t.toLowerCase().replaceAll("\\s+", " "))).toList();
+            UUID id = skills.insertGoalConcept(userId, goalId, new SkillDtos.ConceptInput(i.title(), i.summary(), i.kind(), i.estimatedMinutes(), pre));
+            skills.replacePrerequisites(userId, id, pre);
+            ids.put(i.title().toLowerCase().replaceAll("\\s+", " "), id);
+        }
+        return generate(userId, goalId, "AI");
     }
 
     GoalRow requireGoal(UUID userId, UUID goalId) {
@@ -87,9 +125,12 @@ public class SkillRoadmapService {
                 }
                 yield FROM_MANUAL;
             }
-            case "AI" -> throw ai.isConfigured()
-                    ? new ComingLaterException("AI-built roadmaps arrive in a later update. Use a skill track or build your own.")
-                    : AiUnavailableException.notConfigured();
+            case "AI" -> {
+                if (skills.goalPlanConcepts(userId, goalId).isEmpty()) {
+                    throw ValidationException.forField("mode", "Ask for an AI proposal and accept it first, or add topics yourself.");
+                }
+                yield FROM_AI;
+            }
             default -> throw ValidationException.forField("mode", "Choose TRACK, MANUAL or AI.");
         };
         LocalDate today = calendar.today(userId);

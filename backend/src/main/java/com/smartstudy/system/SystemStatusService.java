@@ -25,21 +25,23 @@ public class SystemStatusService {
     private final DataSource dataSource;
     private final AppProperties app;
     private final AiProperties ai;
+    private final com.smartstudy.ai.AiGateway gateway;
     private final CodeRunnerProperties codeRunner;
 
-    public SystemStatusService(JdbcTemplate jdbc, DataSource dataSource, AppProperties app, AiProperties ai,
+    public SystemStatusService(JdbcTemplate jdbc, DataSource dataSource, AppProperties app, AiProperties ai, com.smartstudy.ai.AiGateway gateway,
                                CodeRunnerProperties codeRunner) {
         this.jdbc = jdbc;
         this.dataSource = dataSource;
         this.app = app;
         this.ai = ai;
+        this.gateway = gateway;
         this.codeRunner = codeRunner;
     }
 
     public SystemStatus status(boolean includeDetails) {
         SystemStatus.Database db = database(includeDetails);
-        SystemStatus.Ai aiStatus = ai.isConfigured()
-                ? new SystemStatus.Ai("CONFIGURED", includeDetails ? ai.providerName() : null,
+        SystemStatus.Ai aiStatus = gateway.available()
+                ? new SystemStatus.Ai("CONFIGURED", includeDetails ? gateway.providerName() : null,
                         includeDetails ? ai.modelPrimary() : null, includeDetails ? ai.modelFast() : null)
                 : new SystemStatus.Ai("NOT_CONFIGURED", null, null, null);
         SystemStatus.CodeRunner runner = new SystemStatus.CodeRunner(

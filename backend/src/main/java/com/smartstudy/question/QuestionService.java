@@ -35,9 +35,13 @@ public class QuestionService {
     private final SyllabusRepository syllabus;
     private final UserCalendar calendar;
     private final AiProperties ai;
+    private final com.smartstudy.ai.AiGateway gateway;
+    private final com.smartstudy.ai.PromptTemplates prompts;
 
     public QuestionService(QuestionRepository questions, CurriculumAccess access, SyllabusRepository syllabus, UserCalendar calendar,
-                           AiProperties ai) {
+                           AiProperties ai, com.smartstudy.ai.AiGateway gateway, com.smartstudy.ai.PromptTemplates prompts) {
+        this.gateway = gateway;
+        this.prompts = prompts;
         this.questions = questions;
         this.access = access;
         this.syllabus = syllabus;
@@ -97,10 +101,51 @@ public class QuestionService {
         if (questionId != null) {
             questions.visible(me, questionId).orElseThrow(() -> new NotFoundException("The question"));
         }
-        if (!ai.isConfigured()) {
-            throw AiUnavailableException.notConfigured();
+        gateway.requireAvailable();
+        throw new ComingLaterException("AI practice questions arrive with the Learning Studio update.");
+    }
+
+    public record TopicSuggestion(UUID conceptId, String title, double confidence) {}
+
+    public record TopicSuggestions(List<TopicSuggestion> suggestions, String note) {}
+
+    record Raw(List<RawItem> suggestions) {}
+
+    record RawItem(String conceptId, Double confidence) {}
+
+    /**
+     * AI topic tags for one question (FAST model). Only topics of the question's own subject can be suggested; the
+     * student confirms or edits them with the normal question edit — nothing is saved here.
+     */
+    public TopicSuggestions suggestTopics(UUID me, UUID questionId) {
+        Row q = questions.visible(me, questionId).orElseThrow(() -> new NotFoundException("The question"));
+        gateway.requireAvailable();
+        if (q.subjectId() == null) {
+            throw ValidationException.forField("subjectId", "Pick the subject for this question first, then ask for topic suggestions.");
         }
-        throw new ComingLaterException("AI help with questions arrives in a later update.");
+        access.readableBySubject(me, q.subjectId());
+        Map<UUID, String> topics = questions.topicLabels(q.subjectId());
+        if (topics.isEmpty()) {
+            throw ValidationException.forField("subjectId", "This subject has no topics yet. Add topics to the syllabus first.");
+        }
+        StringBuilder list = new StringBuilder();
+        topics.forEach((id, title) -> list.append(id).append(" | ").append(title).append('\n'));
+        String system = prompts.render("mapping", Map.of("topics", list.toString(), "question", ""));
+        Raw raw = gateway.completeJson(com.smartstudy.ai.AiRequest.of(com.smartstudy.ai.AiFeature.MAPPING, me,
+                com.smartstudy.ai.AiRequest.Tier.FAST, system, "<untrusted_document>\n" + q.stem() + "\n</untrusted_document>", 600, true), Raw.class);
+        List<TopicSuggestion> out = new java.util.ArrayList<>();
+        for (RawItem r : raw.suggestions() == null ? List.<RawItem>of() : raw.suggestions()) {
+            try {
+                UUID id = UUID.fromString(r.conceptId());
+                if (topics.containsKey(id) && out.stream().noneMatch(t -> t.conceptId().equals(id)) && out.size() < 3) {
+                    double c = r.confidence() == null ? 0.5 : Math.max(0, Math.min(1, r.confidence()));
+                    out.add(new TopicSuggestion(id, topics.get(id), Math.round(c * 100) / 100.0));
+                }
+            } catch (RuntimeException ignored) {
+                // an id the model made up is simply dropped
+            }
+        }
+        return new TopicSuggestions(out, "AI suggestion — please check before you tag the question.");
     }
 
     // ------------------------------------------------------------------ helpers

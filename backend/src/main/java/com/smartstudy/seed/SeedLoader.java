@@ -33,7 +33,9 @@ public class SeedLoader implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(SeedLoader.class);
 
-    public record SeedFile(List<Track> tracks) {}
+    public record SeedFile(List<Track> tracks, List<Connection> connections) {}
+
+    public record Connection(String key, String subjectCategory, String trackKey, String relation, String rationale) {}
 
     public record Track(String key, String title, String category, String level, boolean curated, String description,
                         List<Concept> concepts, List<Project> projects) {}
@@ -106,6 +108,13 @@ public class SeedLoader implements ApplicationRunner {
                         new MapSqlParameterSource("k", p.key()).addValue("track", trackId).addValue("t", p.title())
                                 .addValue("d", p.description()).addValue("m", json.toJsonb(p.milestones())));
             }
+        }
+        for (Connection c : file.connections() == null ? List.<Connection>of() : file.connections()) {
+            jdbc.update("""
+                    INSERT INTO concept_connections (academic_subject_category, skill_track_id, relation, rationale, source, stable_key)
+                    SELECT :cat, t.id, :rel, :why, 'CURATED', :k FROM skill_tracks t WHERE t.stable_key = :track
+                    ON CONFLICT (stable_key) DO UPDATE SET rationale = EXCLUDED.rationale, relation = EXCLUDED.relation""",
+                    Map.of("cat", c.subjectCategory(), "rel", c.relation(), "why", c.rationale(), "k", c.key(), "track", c.trackKey()));
         }
         log.info("Seed content loaded: {} skill tracks, {} concepts", file.tracks().size(), concepts);
     }

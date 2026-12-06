@@ -87,8 +87,8 @@ public class QuestionController {
 
     @PostMapping("/{id}/concept-suggestions")
     @Operation(summary = "AI topic suggestions (needs AI configured); without AI, tag topics yourself")
-    public void conceptSuggestions(@PathVariable UUID id) {
-        questions.requireAi(currentUser.id(), id);
+    public QuestionService.TopicSuggestions conceptSuggestions(@PathVariable UUID id) {
+        return questions.suggestTopics(currentUser.id(), id);
     }
 
     private static String blank(String s) {

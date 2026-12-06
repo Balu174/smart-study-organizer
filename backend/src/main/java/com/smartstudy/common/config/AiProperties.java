@@ -12,7 +12,10 @@ public record AiProperties(
         String modelFast,
         int timeoutSeconds,
         long dailyTokenLimitPerUser,
-        long globalDailyTokenLimit) {
+        long globalDailyTokenLimit,
+        int requestsPerMinute,
+        double costPerMillionInputUsd,
+        double costPerMillionOutputUsd) {
 
     /** AI counts as configured only when a real provider is chosen, a key is present and models are set. */
     public boolean isConfigured() {

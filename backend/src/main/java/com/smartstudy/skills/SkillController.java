@@ -135,6 +135,18 @@ public class SkillController {
         return roadmaps.generate(currentUser.id(), id, body.mode());
     }
 
+    @PostMapping("/goals/{id}/roadmap/ai-proposal")
+    @Operation(summary = "AI proposes topics for a custom goal (nothing is saved; needs AI configured)")
+    public RoadmapProposal proposal(@PathVariable UUID id) {
+        return roadmaps.proposeWithAi(currentUser.id(), id);
+    }
+
+    @PostMapping("/goals/{id}/roadmap/ai-proposal/accept")
+    @Operation(summary = "Save the reviewed proposal as the goal's topics and build the roadmap")
+    public SkillRoadmap acceptProposal(@PathVariable UUID id, @Valid @RequestBody RoadmapProposal body) {
+        return roadmaps.acceptProposal(currentUser.id(), id, body);
+    }
+
     @GetMapping("/goals/{id}/roadmap")
     public SkillRoadmap roadmap(@PathVariable UUID id) {
         return roadmaps.get(currentUser.id(), id);

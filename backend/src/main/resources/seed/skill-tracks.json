@@ -1,114 +1,480 @@
 {
-  "tracks": [
+ "tracks": [
+  {
+   "key": "python-fundamentals",
+   "title": "Python Fundamentals",
+   "category": "PROGRAMMING",
+   "level": "Beginner",
+   "curated": true,
+   "description": "Learn to write small, working Python programs: values and variables, decisions, loops, lists, strings, functions, dictionaries, errors and files. Ends with a practical expense tracker.",
+   "concepts": [
     {
-      "key": "python-fundamentals",
-      "title": "Python Fundamentals",
-      "category": "PROGRAMMING",
-      "level": "Beginner",
-      "curated": true,
-      "description": "Learn to write small, working Python programs: values and variables, decisions, loops, lists, strings, functions, dictionaries, errors and files. Ends with a practical expense tracker.",
-      "concepts": [
-        {"key": "py-variables", "title": "Variables & data types", "kind": "PROCEDURAL", "minutes": 40, "difficulty": 1, "prerequisites": [],
-         "summary": "A variable is a name that refers to a value. Python's basic types are int (whole numbers), float (decimals), str (text) and bool (True/False); type() shows a value's type and int(), float() and str() convert between them."},
-        {"key": "py-operators", "title": "Operators & expressions", "kind": "PROCEDURAL", "minutes": 40, "difficulty": 1, "prerequisites": ["py-variables"],
-         "summary": "Arithmetic operators (+ - * / // % **), comparison operators (== != < <= > >=) and logical operators (and, or, not) combine values into expressions. / always gives a float; // is floor division and % gives the remainder."},
-        {"key": "py-input-output", "title": "Input & output", "kind": "PROCEDURAL", "minutes": 30, "difficulty": 1, "prerequisites": ["py-variables"],
-         "summary": "print() shows values; f-strings such as f\"Total: {total:.2f}\" format them. input() always returns a string, so numbers typed by the user must be converted with int() or float()."},
-        {"key": "py-conditionals", "title": "Conditional statements", "kind": "PROCEDURAL", "minutes": 45, "difficulty": 2, "prerequisites": ["py-operators"],
-         "summary": "if, elif and else run different blocks depending on conditions. Python checks the conditions from top to bottom and runs only the first block whose condition is True; indentation marks which lines belong to each block."},
-        {"key": "py-loops", "title": "Loops (for and while)", "kind": "PROCEDURAL", "minutes": 50, "difficulty": 2, "prerequisites": ["py-conditionals"],
-         "summary": "A for loop repeats once for each item of a sequence, for example range(5) gives 0 to 4. A while loop repeats as long as its condition is True, so something inside it must eventually make the condition False. break leaves a loop; continue skips to the next round."},
-        {"key": "py-nested-loops", "title": "Nested loops", "kind": "PROCEDURAL", "minutes": 45, "difficulty": 3, "prerequisites": ["py-loops"],
-         "summary": "A loop inside another loop: the inner loop runs completely for every single round of the outer loop, so 3 outer rounds × 4 inner rounds = 12 runs of the inner body. Used for tables, grids and comparing every pair of items."},
-        {"key": "py-lists", "title": "Lists", "kind": "PROCEDURAL", "minutes": 45, "difficulty": 2, "prerequisites": ["py-loops"],
-         "summary": "A list holds an ordered, changeable sequence of items, e.g. marks = [72, 85, 64]. Items are indexed from 0 (marks[0] is 72, marks[-1] is the last). append() adds an item, len() counts items, and slicing like marks[0:2] gives a new list."},
-        {"key": "py-strings", "title": "Strings", "kind": "PROCEDURAL", "minutes": 40, "difficulty": 2, "prerequisites": ["py-loops"],
-         "summary": "A string is an immutable sequence of characters: it can be indexed and sliced like a list but not changed in place. Methods such as lower(), strip(), split() and replace() return new strings; in checks whether text contains a substring."},
-        {"key": "py-functions", "title": "Functions", "kind": "PROCEDURAL", "minutes": 50, "difficulty": 3, "prerequisites": ["py-conditionals", "py-loops"],
-         "summary": "def defines a reusable block with parameters; return sends a value back to the caller (without return a function gives None). Variables created inside a function are local to it. Small functions with clear names make programs easier to test and change."},
-        {"key": "py-dictionaries", "title": "Dictionaries", "kind": "PROCEDURAL", "minutes": 45, "difficulty": 3, "prerequisites": ["py-lists"],
-         "summary": "A dictionary maps unique keys to values, e.g. {\"food\": 1200, \"travel\": 300}. d[key] reads a value (KeyError if missing), d.get(key, 0) reads with a default, and for key, value in d.items() loops over pairs."},
-        {"key": "py-error-handling", "title": "Error handling", "kind": "PROCEDURAL", "minutes": 40, "difficulty": 3, "prerequisites": ["py-functions"],
-         "summary": "try/except catches errors (exceptions) such as ValueError when int(\"abc\") fails, so the program can recover instead of crashing. Catch specific exceptions, not everything; finally runs whether or not an error happened."},
-        {"key": "py-file-handling", "title": "File handling", "kind": "PROCEDURAL", "minutes": 45, "difficulty": 3, "prerequisites": ["py-error-handling", "py-strings"],
-         "summary": "open() with a mode ('r' read, 'w' write and replace, 'a' append) gives a file object; with open(...) as f: closes the file automatically. Reading gives strings, so numbers must be converted; FileNotFoundError is raised when a file to read does not exist."}
-      ],
-      "projects": [
-        {"key": "python-expense-tracker", "title": "Build a student expense tracker",
-         "description": "A small command-line program that records your expenses, summarises them by category and keeps them in a file between runs.",
-         "milestones": [
-           {"title": "Record expenses", "minutes": 90,
-            "description": "Ask for an amount and a category in a loop and store each expense as a dictionary in a list.",
-            "checklist": ["Amounts are converted to numbers, and invalid input asks again instead of crashing", "Each expense is stored as a dictionary with amount and category", "Typing 'done' ends the loop and prints how many expenses were recorded"],
-            "concepts": ["py-input-output", "py-conditionals", "py-loops", "py-lists", "py-dictionaries"]},
-           {"title": "Summarise by category", "minutes": 90,
-            "description": "Write functions that total the expenses per category and print a neat report.",
-            "checklist": ["A function returns a dictionary of category totals", "The report shows each category and the overall total with 2 decimal places", "The function is tested with at least two example lists"],
-            "concepts": ["py-functions", "py-dictionaries", "py-strings"]},
-           {"title": "Save and load from a file", "minutes": 90,
-            "description": "Save expenses to a text (CSV-style) file and load them again when the program starts.",
-            "checklist": ["Expenses are written one per line", "A missing file on the first run is handled without crashing", "Loaded amounts are converted back to numbers"],
-            "concepts": ["py-file-handling", "py-error-handling", "py-strings"]}
-         ]}
-      ]
+     "key": "py-variables",
+     "title": "Variables & data types",
+     "kind": "PROCEDURAL",
+     "minutes": 40,
+     "difficulty": 1,
+     "prerequisites": [],
+     "summary": "A variable is a name that refers to a value. Python's basic types are int (whole numbers), float (decimals), str (text) and bool (True/False); type() shows a value's type and int(), float() and str() convert between them."
     },
     {
-      "key": "excel-for-finance",
-      "title": "Excel for Finance (starter)",
-      "category": "EXCEL",
-      "level": "Beginner",
-      "curated": true,
-      "description": "Spreadsheet skills that B.Com and finance students use every week: references, core formulas, percentages, IF, lookups and loan/savings calculations.",
-      "concepts": [
-        {"key": "xl-references", "title": "Cell references (relative and absolute)", "kind": "PROCEDURAL", "minutes": 30, "difficulty": 1, "prerequisites": [],
-         "summary": "A relative reference such as A2 changes when a formula is copied; an absolute reference such as $B$1 stays fixed. Mixed references ($A2 or A$2) fix only the column or only the row. F4 cycles through the options."},
-        {"key": "xl-formulas", "title": "Formulas and core functions", "kind": "PROCEDURAL", "minutes": 40, "difficulty": 1, "prerequisites": ["xl-references"],
-         "summary": "Every formula starts with =. SUM, AVERAGE, MIN, MAX and COUNT work on ranges like B2:B13; ROUND(value, 2) rounds to two decimal places. Arithmetic follows the usual order: brackets, powers, multiply/divide, then add/subtract."},
-        {"key": "xl-percentages", "title": "Percentages and growth", "kind": "PROCEDURAL", "minutes": 35, "difficulty": 2, "prerequisites": ["xl-formulas"],
-         "summary": "A share is part/total; percentage change is (new − old) / old. Format the cell as a percentage instead of multiplying by 100. Example: sales rising from 80,000 to 92,000 is (92,000 − 80,000) / 80,000 = 15%."},
-        {"key": "xl-if", "title": "IF and logical functions", "kind": "PROCEDURAL", "minutes": 40, "difficulty": 2, "prerequisites": ["xl-formulas"],
-         "summary": "IF(condition, value_if_true, value_if_false) chooses between two results, e.g. =IF(C2>B2, \"Over budget\", \"OK\"). AND and OR combine conditions; SUMIF adds only the rows that meet a condition."},
-        {"key": "xl-lookups", "title": "Lookups (XLOOKUP and VLOOKUP)", "kind": "PROCEDURAL", "minutes": 45, "difficulty": 3, "prerequisites": ["xl-references", "xl-formulas"],
-         "summary": "Lookup functions find a value in a table. XLOOKUP(lookup_value, lookup_array, return_array) works in either direction; VLOOKUP(value, table, column_number, FALSE) searches the first column and needs FALSE for an exact match. Use absolute references for the table range."},
-        {"key": "xl-time-value", "title": "Loans and savings (PMT, FV, PV)", "kind": "PROCEDURAL", "minutes": 50, "difficulty": 3, "prerequisites": ["xl-percentages"],
-         "summary": "PMT(rate, nper, pv) gives the regular payment for a loan, FV gives what savings grow to, and PV gives today's value of future amounts. Use the rate and number of periods per payment period: for monthly payments at 12% a year, rate = 12%/12 and nper = years × 12. Money paid out is shown as a negative number."}
-      ],
-      "projects": [
-        {"key": "excel-budget-planner", "title": "Personal budget and loan planner",
-         "description": "A workbook that tracks a monthly budget and compares loan options.",
-         "milestones": [
-           {"title": "Monthly budget sheet", "minutes": 60,
-            "description": "List income and expense categories with planned and actual amounts for a month.",
-            "checklist": ["Totals use SUM over ranges", "Each category's share of total spending uses an absolute reference to the total", "Numbers are formatted as currency and percentages"],
-            "concepts": ["xl-references", "xl-formulas", "xl-percentages"]},
-           {"title": "Flags and category analysis", "minutes": 60,
-            "description": "Mark categories that went over budget and total spending by type.",
-            "checklist": ["An IF formula shows \"Over budget\" where actual exceeds planned", "SUMIF totals the spending per type", "Month-on-month change is shown as a percentage"],
-            "concepts": ["xl-if", "xl-percentages"]},
-           {"title": "Loan comparison", "minutes": 75,
-            "description": "Compare monthly payments for two or three loan options and look up the rate for a chosen bank.",
-            "checklist": ["PMT uses the monthly rate and number of months", "A lookup returns the interest rate for the bank chosen in a cell", "The sheet shows the total amount repaid for each option"],
-            "concepts": ["xl-time-value", "xl-lookups"]}
-         ]}
-      ]
+     "key": "py-operators",
+     "title": "Operators & expressions",
+     "kind": "PROCEDURAL",
+     "minutes": 40,
+     "difficulty": 1,
+     "prerequisites": [
+      "py-variables"
+     ],
+     "summary": "Arithmetic operators (+ - * / // % **), comparison operators (== != < <= > >=) and logical operators (and, or, not) combine values into expressions. / always gives a float; // is floor division and % gives the remainder."
     },
-    {"key": "ml-foundations", "title": "Machine learning foundations", "category": "AI_ML", "level": "Beginner to intermediate", "curated": false,
-     "description": "How machines learn from data: datasets, features, training and testing, common models and how to judge them. Build your roadmap with the manual builder (or with AI once it is connected)."},
-    {"key": "data-analytics-basics", "title": "Data analytics basics", "category": "DATA_ANALYTICS", "level": "Beginner", "curated": false,
-     "description": "Cleaning, summarising and charting data to answer real questions. Build your roadmap with the manual builder (or with AI once it is connected)."},
-    {"key": "financial-modelling", "title": "Financial modelling", "category": "FINANCE", "level": "Intermediate", "curated": false,
-     "description": "Building spreadsheet models of a business: assumptions, three statements and simple valuation. Build your roadmap with the manual builder (or with AI once it is connected)."},
-    {"key": "business-fundamentals", "title": "Business fundamentals", "category": "BUSINESS", "level": "Beginner", "curated": false,
-     "description": "How businesses create value, compete and make decisions. Build your roadmap with the manual builder (or with AI once it is connected)."},
-    {"key": "digital-marketing", "title": "Digital marketing", "category": "BUSINESS", "level": "Beginner", "curated": false,
-     "description": "Reaching customers online: audiences, content, search, social media and measuring results. Build your roadmap with the manual builder (or with AI once it is connected)."},
-    {"key": "communication-skills", "title": "Communication skills", "category": "COMMUNICATION", "level": "All levels", "curated": false,
-     "description": "Clear writing, presenting and conversations at college and work. Build your roadmap with the manual builder (or with AI once it is connected)."},
-    {"key": "entrepreneurship-basics", "title": "Entrepreneurship basics", "category": "ENTREPRENEURSHIP", "level": "Beginner", "curated": false,
-     "description": "Turning an idea into a small venture: problems, customers, simple plans and first experiments. Build your roadmap with the manual builder (or with AI once it is connected)."},
-    {"key": "technology-essentials", "title": "Technology essentials", "category": "TECHNOLOGY", "level": "Beginner", "curated": false,
-     "description": "How computers, the internet and everyday software work, and how to stay safe online. Build your roadmap with the manual builder (or with AI once it is connected)."},
-    {"key": "creative-interests", "title": "Creative & personal interests", "category": "CREATIVE", "level": "All levels", "curated": false,
-     "description": "Anything you want to get better at for yourself: design, music, writing, photography and more. Build your roadmap with the manual builder (or with AI once it is connected)."}
-  ]
+    {
+     "key": "py-input-output",
+     "title": "Input & output",
+     "kind": "PROCEDURAL",
+     "minutes": 30,
+     "difficulty": 1,
+     "prerequisites": [
+      "py-variables"
+     ],
+     "summary": "print() shows values; f-strings such as f\"Total: {total:.2f}\" format them. input() always returns a string, so numbers typed by the user must be converted with int() or float()."
+    },
+    {
+     "key": "py-conditionals",
+     "title": "Conditional statements",
+     "kind": "PROCEDURAL",
+     "minutes": 45,
+     "difficulty": 2,
+     "prerequisites": [
+      "py-operators"
+     ],
+     "summary": "if, elif and else run different blocks depending on conditions. Python checks the conditions from top to bottom and runs only the first block whose condition is True; indentation marks which lines belong to each block."
+    },
+    {
+     "key": "py-loops",
+     "title": "Loops (for and while)",
+     "kind": "PROCEDURAL",
+     "minutes": 50,
+     "difficulty": 2,
+     "prerequisites": [
+      "py-conditionals"
+     ],
+     "summary": "A for loop repeats once for each item of a sequence, for example range(5) gives 0 to 4. A while loop repeats as long as its condition is True, so something inside it must eventually make the condition False. break leaves a loop; continue skips to the next round."
+    },
+    {
+     "key": "py-nested-loops",
+     "title": "Nested loops",
+     "kind": "PROCEDURAL",
+     "minutes": 45,
+     "difficulty": 3,
+     "prerequisites": [
+      "py-loops"
+     ],
+     "summary": "A loop inside another loop: the inner loop runs completely for every single round of the outer loop, so 3 outer rounds × 4 inner rounds = 12 runs of the inner body. Used for tables, grids and comparing every pair of items."
+    },
+    {
+     "key": "py-lists",
+     "title": "Lists",
+     "kind": "PROCEDURAL",
+     "minutes": 45,
+     "difficulty": 2,
+     "prerequisites": [
+      "py-loops"
+     ],
+     "summary": "A list holds an ordered, changeable sequence of items, e.g. marks = [72, 85, 64]. Items are indexed from 0 (marks[0] is 72, marks[-1] is the last). append() adds an item, len() counts items, and slicing like marks[0:2] gives a new list."
+    },
+    {
+     "key": "py-strings",
+     "title": "Strings",
+     "kind": "PROCEDURAL",
+     "minutes": 40,
+     "difficulty": 2,
+     "prerequisites": [
+      "py-loops"
+     ],
+     "summary": "A string is an immutable sequence of characters: it can be indexed and sliced like a list but not changed in place. Methods such as lower(), strip(), split() and replace() return new strings; in checks whether text contains a substring."
+    },
+    {
+     "key": "py-functions",
+     "title": "Functions",
+     "kind": "PROCEDURAL",
+     "minutes": 50,
+     "difficulty": 3,
+     "prerequisites": [
+      "py-conditionals",
+      "py-loops"
+     ],
+     "summary": "def defines a reusable block with parameters; return sends a value back to the caller (without return a function gives None). Variables created inside a function are local to it. Small functions with clear names make programs easier to test and change."
+    },
+    {
+     "key": "py-dictionaries",
+     "title": "Dictionaries",
+     "kind": "PROCEDURAL",
+     "minutes": 45,
+     "difficulty": 3,
+     "prerequisites": [
+      "py-lists"
+     ],
+     "summary": "A dictionary maps unique keys to values, e.g. {\"food\": 1200, \"travel\": 300}. d[key] reads a value (KeyError if missing), d.get(key, 0) reads with a default, and for key, value in d.items() loops over pairs."
+    },
+    {
+     "key": "py-error-handling",
+     "title": "Error handling",
+     "kind": "PROCEDURAL",
+     "minutes": 40,
+     "difficulty": 3,
+     "prerequisites": [
+      "py-functions"
+     ],
+     "summary": "try/except catches errors (exceptions) such as ValueError when int(\"abc\") fails, so the program can recover instead of crashing. Catch specific exceptions, not everything; finally runs whether or not an error happened."
+    },
+    {
+     "key": "py-file-handling",
+     "title": "File handling",
+     "kind": "PROCEDURAL",
+     "minutes": 45,
+     "difficulty": 3,
+     "prerequisites": [
+      "py-error-handling",
+      "py-strings"
+     ],
+     "summary": "open() with a mode ('r' read, 'w' write and replace, 'a' append) gives a file object; with open(...) as f: closes the file automatically. Reading gives strings, so numbers must be converted; FileNotFoundError is raised when a file to read does not exist."
+    }
+   ],
+   "projects": [
+    {
+     "key": "python-expense-tracker",
+     "title": "Build a student expense tracker",
+     "description": "A small command-line program that records your expenses, summarises them by category and keeps them in a file between runs.",
+     "milestones": [
+      {
+       "title": "Record expenses",
+       "minutes": 90,
+       "description": "Ask for an amount and a category in a loop and store each expense as a dictionary in a list.",
+       "checklist": [
+        "Amounts are converted to numbers, and invalid input asks again instead of crashing",
+        "Each expense is stored as a dictionary with amount and category",
+        "Typing 'done' ends the loop and prints how many expenses were recorded"
+       ],
+       "concepts": [
+        "py-input-output",
+        "py-conditionals",
+        "py-loops",
+        "py-lists",
+        "py-dictionaries"
+       ]
+      },
+      {
+       "title": "Summarise by category",
+       "minutes": 90,
+       "description": "Write functions that total the expenses per category and print a neat report.",
+       "checklist": [
+        "A function returns a dictionary of category totals",
+        "The report shows each category and the overall total with 2 decimal places",
+        "The function is tested with at least two example lists"
+       ],
+       "concepts": [
+        "py-functions",
+        "py-dictionaries",
+        "py-strings"
+       ]
+      },
+      {
+       "title": "Save and load from a file",
+       "minutes": 90,
+       "description": "Save expenses to a text (CSV-style) file and load them again when the program starts.",
+       "checklist": [
+        "Expenses are written one per line",
+        "A missing file on the first run is handled without crashing",
+        "Loaded amounts are converted back to numbers"
+       ],
+       "concepts": [
+        "py-file-handling",
+        "py-error-handling",
+        "py-strings"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "excel-for-finance",
+   "title": "Excel for Finance (starter)",
+   "category": "EXCEL",
+   "level": "Beginner",
+   "curated": true,
+   "description": "Spreadsheet skills that B.Com and finance students use every week: references, core formulas, percentages, IF, lookups and loan/savings calculations.",
+   "concepts": [
+    {
+     "key": "xl-references",
+     "title": "Cell references (relative and absolute)",
+     "kind": "PROCEDURAL",
+     "minutes": 30,
+     "difficulty": 1,
+     "prerequisites": [],
+     "summary": "A relative reference such as A2 changes when a formula is copied; an absolute reference such as $B$1 stays fixed. Mixed references ($A2 or A$2) fix only the column or only the row. F4 cycles through the options."
+    },
+    {
+     "key": "xl-formulas",
+     "title": "Formulas and core functions",
+     "kind": "PROCEDURAL",
+     "minutes": 40,
+     "difficulty": 1,
+     "prerequisites": [
+      "xl-references"
+     ],
+     "summary": "Every formula starts with =. SUM, AVERAGE, MIN, MAX and COUNT work on ranges like B2:B13; ROUND(value, 2) rounds to two decimal places. Arithmetic follows the usual order: brackets, powers, multiply/divide, then add/subtract."
+    },
+    {
+     "key": "xl-percentages",
+     "title": "Percentages and growth",
+     "kind": "PROCEDURAL",
+     "minutes": 35,
+     "difficulty": 2,
+     "prerequisites": [
+      "xl-formulas"
+     ],
+     "summary": "A share is part/total; percentage change is (new − old) / old. Format the cell as a percentage instead of multiplying by 100. Example: sales rising from 80,000 to 92,000 is (92,000 − 80,000) / 80,000 = 15%."
+    },
+    {
+     "key": "xl-if",
+     "title": "IF and logical functions",
+     "kind": "PROCEDURAL",
+     "minutes": 40,
+     "difficulty": 2,
+     "prerequisites": [
+      "xl-formulas"
+     ],
+     "summary": "IF(condition, value_if_true, value_if_false) chooses between two results, e.g. =IF(C2>B2, \"Over budget\", \"OK\"). AND and OR combine conditions; SUMIF adds only the rows that meet a condition."
+    },
+    {
+     "key": "xl-lookups",
+     "title": "Lookups (XLOOKUP and VLOOKUP)",
+     "kind": "PROCEDURAL",
+     "minutes": 45,
+     "difficulty": 3,
+     "prerequisites": [
+      "xl-references",
+      "xl-formulas"
+     ],
+     "summary": "Lookup functions find a value in a table. XLOOKUP(lookup_value, lookup_array, return_array) works in either direction; VLOOKUP(value, table, column_number, FALSE) searches the first column and needs FALSE for an exact match. Use absolute references for the table range."
+    },
+    {
+     "key": "xl-time-value",
+     "title": "Loans and savings (PMT, FV, PV)",
+     "kind": "PROCEDURAL",
+     "minutes": 50,
+     "difficulty": 3,
+     "prerequisites": [
+      "xl-percentages"
+     ],
+     "summary": "PMT(rate, nper, pv) gives the regular payment for a loan, FV gives what savings grow to, and PV gives today's value of future amounts. Use the rate and number of periods per payment period: for monthly payments at 12% a year, rate = 12%/12 and nper = years × 12. Money paid out is shown as a negative number."
+    }
+   ],
+   "projects": [
+    {
+     "key": "excel-budget-planner",
+     "title": "Personal budget and loan planner",
+     "description": "A workbook that tracks a monthly budget and compares loan options.",
+     "milestones": [
+      {
+       "title": "Monthly budget sheet",
+       "minutes": 60,
+       "description": "List income and expense categories with planned and actual amounts for a month.",
+       "checklist": [
+        "Totals use SUM over ranges",
+        "Each category's share of total spending uses an absolute reference to the total",
+        "Numbers are formatted as currency and percentages"
+       ],
+       "concepts": [
+        "xl-references",
+        "xl-formulas",
+        "xl-percentages"
+       ]
+      },
+      {
+       "title": "Flags and category analysis",
+       "minutes": 60,
+       "description": "Mark categories that went over budget and total spending by type.",
+       "checklist": [
+        "An IF formula shows \"Over budget\" where actual exceeds planned",
+        "SUMIF totals the spending per type",
+        "Month-on-month change is shown as a percentage"
+       ],
+       "concepts": [
+        "xl-if",
+        "xl-percentages"
+       ]
+      },
+      {
+       "title": "Loan comparison",
+       "minutes": 75,
+       "description": "Compare monthly payments for two or three loan options and look up the rate for a chosen bank.",
+       "checklist": [
+        "PMT uses the monthly rate and number of months",
+        "A lookup returns the interest rate for the bank chosen in a cell",
+        "The sheet shows the total amount repaid for each option"
+       ],
+       "concepts": [
+        "xl-time-value",
+        "xl-lookups"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ml-foundations",
+   "title": "Machine learning foundations",
+   "category": "AI_ML",
+   "level": "Beginner to intermediate",
+   "curated": false,
+   "description": "How machines learn from data: datasets, features, training and testing, common models and how to judge them. Build your roadmap with the manual builder (or with AI once it is connected)."
+  },
+  {
+   "key": "data-analytics-basics",
+   "title": "Data analytics basics",
+   "category": "DATA_ANALYTICS",
+   "level": "Beginner",
+   "curated": false,
+   "description": "Cleaning, summarising and charting data to answer real questions. Build your roadmap with the manual builder (or with AI once it is connected)."
+  },
+  {
+   "key": "financial-modelling",
+   "title": "Financial modelling",
+   "category": "FINANCE",
+   "level": "Intermediate",
+   "curated": false,
+   "description": "Building spreadsheet models of a business: assumptions, three statements and simple valuation. Build your roadmap with the manual builder (or with AI once it is connected)."
+  },
+  {
+   "key": "business-fundamentals",
+   "title": "Business fundamentals",
+   "category": "BUSINESS",
+   "level": "Beginner",
+   "curated": false,
+   "description": "How businesses create value, compete and make decisions. Build your roadmap with the manual builder (or with AI once it is connected)."
+  },
+  {
+   "key": "digital-marketing",
+   "title": "Digital marketing",
+   "category": "BUSINESS",
+   "level": "Beginner",
+   "curated": false,
+   "description": "Reaching customers online: audiences, content, search, social media and measuring results. Build your roadmap with the manual builder (or with AI once it is connected)."
+  },
+  {
+   "key": "communication-skills",
+   "title": "Communication skills",
+   "category": "COMMUNICATION",
+   "level": "All levels",
+   "curated": false,
+   "description": "Clear writing, presenting and conversations at college and work. Build your roadmap with the manual builder (or with AI once it is connected)."
+  },
+  {
+   "key": "entrepreneurship-basics",
+   "title": "Entrepreneurship basics",
+   "category": "ENTREPRENEURSHIP",
+   "level": "Beginner",
+   "curated": false,
+   "description": "Turning an idea into a small venture: problems, customers, simple plans and first experiments. Build your roadmap with the manual builder (or with AI once it is connected)."
+  },
+  {
+   "key": "technology-essentials",
+   "title": "Technology essentials",
+   "category": "TECHNOLOGY",
+   "level": "Beginner",
+   "curated": false,
+   "description": "How computers, the internet and everyday software work, and how to stay safe online. Build your roadmap with the manual builder (or with AI once it is connected)."
+  },
+  {
+   "key": "creative-interests",
+   "title": "Creative & personal interests",
+   "category": "CREATIVE",
+   "level": "All levels",
+   "curated": false,
+   "description": "Anything you want to get better at for yourself: design, music, writing, photography and more. Build your roadmap with the manual builder (or with AI once it is connected)."
+  }
+ ],
+ "connections": [
+  {
+   "key": "conn-accounting-excel",
+   "subjectCategory": "ACCOUNTING",
+   "trackKey": "excel-for-finance",
+   "relation": "APPLIES",
+   "rationale": "Accounting records, ledgers and statements are routinely built and checked in spreadsheets."
+  },
+  {
+   "key": "conn-accounting-modelling",
+   "subjectCategory": "ACCOUNTING",
+   "trackKey": "financial-modelling",
+   "relation": "BUILDS_ON",
+   "rationale": "Financial models start from the statements and ratios you study in accounting."
+  },
+  {
+   "key": "conn-accounting-analytics",
+   "subjectCategory": "ACCOUNTING",
+   "trackKey": "data-analytics-basics",
+   "relation": "RELATED",
+   "rationale": "Analysing financial data uses the accounting concepts behind the numbers."
+  },
+  {
+   "key": "conn-economics-analytics",
+   "subjectCategory": "ECONOMICS",
+   "trackKey": "data-analytics-basics",
+   "relation": "APPLIES",
+   "rationale": "Economic data is usually explored with the data-analysis methods in this track."
+  },
+  {
+   "key": "conn-economics-modelling",
+   "subjectCategory": "ECONOMICS",
+   "trackKey": "financial-modelling",
+   "relation": "RELATED",
+   "rationale": "Demand, cost and growth ideas feed into financial models."
+  },
+  {
+   "key": "conn-math-analytics",
+   "subjectCategory": "MATHEMATICS",
+   "trackKey": "data-analytics-basics",
+   "relation": "BUILDS_ON",
+   "rationale": "Statistics and algebra are the foundation of data analysis."
+  },
+  {
+   "key": "conn-math-ml",
+   "subjectCategory": "MATHEMATICS",
+   "trackKey": "ml-foundations",
+   "relation": "BUILDS_ON",
+   "rationale": "Machine learning relies on the algebra, probability and statistics you learn here."
+  },
+  {
+   "key": "conn-programming-python",
+   "subjectCategory": "PROGRAMMING",
+   "trackKey": "python-fundamentals",
+   "relation": "BUILDS_ON",
+   "rationale": "Programming concepts such as variables, loops and functions carry over to Python."
+  },
+  {
+   "key": "conn-business-bizfund",
+   "subjectCategory": "BUSINESS_THEORY",
+   "trackKey": "business-fundamentals",
+   "relation": "RELATED",
+   "rationale": "Business theory is the classroom side of the practical business track."
+  },
+  {
+   "key": "conn-business-entrepreneurship",
+   "subjectCategory": "BUSINESS_THEORY",
+   "trackKey": "entrepreneurship-basics",
+   "relation": "APPLIES",
+   "rationale": "Management and marketing ideas are what a new venture puts into practice."
+  },
+  {
+   "key": "conn-language-communication",
+   "subjectCategory": "LANGUAGE",
+   "trackKey": "communication-skills",
+   "relation": "BUILDS_ON",
+   "rationale": "Language courses support writing and speaking skills used in the communication track."
+  }
+ ]
 }

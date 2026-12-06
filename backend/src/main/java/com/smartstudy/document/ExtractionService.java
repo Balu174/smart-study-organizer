@@ -76,7 +76,8 @@ public class ExtractionService {
             throw new ConflictException("ALREADY_CONFIRMED",
                     "This document's details were already confirmed. Upload a newer version to change them.");
         }
-        String method = structurer.getIfAvailable() != null ? "AI" : "MANUAL";
+        DraftStructurer s = structurer.getIfAvailable();
+        String method = s != null && s.available() ? "AI" : "MANUAL";
         UUID jobId = jobs.insert(userId, documentId, method);
         try {
             executor.execute(() -> run(jobId));
@@ -104,13 +105,22 @@ public class ExtractionService {
             List<String> notes = new ArrayList<>();
             Draft draft = Draft.empty();
             DraftStructurer ai = structurer.getIfAvailable();
+            if (ai != null && !ai.available()) {
+                ai = null;
+            }
             if (!text.extractable()) {
                 notes.add(doc.mimeType().startsWith("application/pdf") ? SCANNED_NOTE : NO_TEXT_NOTE);
             } else if (ai == null) {
                 notes.add(MANUAL_NOTE);
             } else {
-                draft = ai.structure(doc.docType(), text.text());
-                notes.add("Read by AI — please check every item, especially dates, marks and portions.");
+                try {
+                    jobs.markStructuring(jobId);
+                    draft = ai.structure(job.userId(), doc.docType(), text.text());
+                    notes.add("Read by AI (" + ai.modelName() + ") — please check every item, especially dates, marks and portions.");
+                } catch (AppException e) {
+                    notes.add("AI reading was not available (" + e.getMessage() + ") so please enter the details yourself. "
+                            + "The text we could read from your file is shown beside the form.");
+                }
             }
             String source = text.text().length() > SOURCE_TEXT_LIMIT ? text.text().substring(0, SOURCE_TEXT_LIMIT) : text.text();
             jobs.markAwaiting(jobId, source, draft, notes);

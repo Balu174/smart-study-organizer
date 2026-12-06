@@ -26,7 +26,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 /** Upload → extract (manual path, no AI) → review → confirm, plus file checks, privacy, versions and sharing. */
 @RecordApplicationEvents
-class DocumentIntegrationTest extends IntegrationTestBase {
+public class DocumentIntegrationTest extends IntegrationTestBase {
 
     @Autowired
     MockMvc mvc;
@@ -45,7 +45,7 @@ class DocumentIntegrationTest extends IntegrationTestBase {
             Unit 1: Basics — Journal entries, Ledger posting
             Unit 2: Final accounts — Trial balance""";
 
-    static String upload(ApiClient c, String name, byte[] content, String type, String... extra) throws Exception {
+    public static String upload(ApiClient c, String name, byte[] content, String type, String... extra) throws Exception {
         String[] fields = new String[extra.length + 2];
         fields[0] = "docType";
         fields[1] = type;
@@ -54,7 +54,7 @@ class DocumentIntegrationTest extends IntegrationTestBase {
     }
 
     /** Starts extraction and waits (max ~10 s) until the background job leaves the queue. */
-    static MvcResult extractAndWait(ApiClient c, String docId) throws Exception {
+    public static MvcResult extractAndWait(ApiClient c, String docId) throws Exception {
         expect(c.postJson("/api/academic/documents/" + docId + "/extract", ""), 202);
         for (int i = 0; i < 100; i++) {
             MvcResult r = expect(c.get("/api/academic/documents/" + docId + "/extraction"), 200);

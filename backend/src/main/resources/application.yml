@@ -107,6 +107,9 @@ ai:
   timeout-seconds: ${AI_TIMEOUT_SECONDS:45}
   daily-token-limit-per-user: ${AI_DAILY_TOKEN_LIMIT_PER_USER:60000}
   global-daily-token-limit: ${AI_GLOBAL_DAILY_TOKEN_LIMIT:2000000}
+  requests-per-minute: ${AI_REQUESTS_PER_MINUTE:20}
+  cost-per-million-input-usd: ${AI_COST_INPUT_PER_MILLION:3.0}
+  cost-per-million-output-usd: ${AI_COST_OUTPUT_PER_MILLION:15.0}   # estimates for the admin overview only
 
 code-runner:
   type: ${CODE_RUNNER:none}
