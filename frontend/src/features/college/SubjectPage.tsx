@@ -11,6 +11,7 @@ import {
 } from '@/lib/api/college';
 import { Crumb, Loadable, SourceBadge } from '../shared/ui';
 import { humanize } from '../shared/format';
+import { ConnectionsCard } from './ConnectionsCard';
 import '../shared/pages.css';
 
 function TopicRow({ topic, all, subject, onChanged }: { topic: Topic; all: Topic[]; subject: SubjectDetail; onChanged: (s: SubjectDetail) => void }) {
@@ -218,6 +219,7 @@ export default function SubjectPage() {
               </Card>
             )}
             <MarksCard subjectId={s.id} />
+            <ConnectionsCard subjectId={s.id} />
             {s.editable && <div><Button variant="danger" onClick={remove}>Delete subject</Button></div>}
           </>
         )}

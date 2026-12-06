@@ -13,6 +13,7 @@ import {
 import { Crumb, Loadable } from '../shared/ui';
 import { formatDate, formatDay, humanize, minutesLabel } from '../shared/format';
 import { GoalFields } from './NewGoalPage';
+import { AiProposalDialog } from './AiProposalDialog';
 import '../shared/pages.css';
 
 function useInvalidate(goalId: string) {
@@ -116,6 +117,7 @@ function useTrackHasTopics(goal: Goal) {
 
 function BuildOptions({ goal, rebuild, onBuilt }: { goal: Goal; rebuild: boolean; onBuilt: () => void }) {
   const [busy, setBusy] = useState<string | null>(null);
+  const [aiOpen, setAiOpen] = useState(false);
   const fromTrack = useTrackHasTopics(goal);
   const build = async (mode: 'TRACK' | 'MANUAL') => {
     setBusy(mode);
@@ -147,9 +149,10 @@ function BuildOptions({ goal, rebuild, onBuilt }: { goal: Goal; rebuild: boolean
           </Button>
         </div>
         <div className="row-between">
-          <span>Built by AI for your goal</span>
-          <ComingLaterBadge />
+          <span>Let AI propose topics for your goal (you review them first)</span>
+          <Button variant="secondary" onClick={() => setAiOpen(true)} disabled={busy !== null}>Ask AI</Button>
         </div>
+        {aiOpen && <AiProposalDialog goalId={goal.id} onClose={() => setAiOpen(false)} onAccepted={() => { setAiOpen(false); onBuilt(); }} />}
         <div className="row-between">
           <span>A short placement check to skip what you already know</span>
           <ComingLaterBadge />

@@ -39,7 +39,7 @@ class NoAiIntegrationTest extends IntegrationTestBase {
         c.registerNewStudent("Learner");
         String goal = read(expect(c.postJson("/api/skills/goals", "{\"title\":\"Excel\",\"currentLevel\":\"NONE\",\"weeklyMinutes\":120}"), 201), "$.id");
         assertThat(read(expect(c.postJson("/api/skills/goals/" + goal + "/roadmap/ai-proposal", ""), 503), "$.code")).isEqualTo("AI_NOT_CONFIGURED");
-        assertThat(read(expect(c.postJson("/api/skills/goals/" + goal + "/roadmap", "{\"mode\":\"AI\"}"), 400), "$.code")).isEqualTo("VALIDATION_FAILED");
+        assertThat(read(expect(c.postJson("/api/skills/goals/" + goal + "/roadmap", "{\"mode\":\"AI\"}"), 503), "$.code")).isEqualTo("AI_NOT_CONFIGURED");
         assertThat(read(expect(c.get("/api/system/status"), 200), "$.ai.status")).isEqualTo("NOT_CONFIGURED");
     }
 }

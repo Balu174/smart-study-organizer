@@ -126,6 +126,7 @@ public class SkillRoadmapService {
                 yield FROM_MANUAL;
             }
             case "AI" -> {
+                gateway.requireAvailable();
                 if (skills.goalPlanConcepts(userId, goalId).isEmpty()) {
                     throw ValidationException.forField("mode", "Ask for an AI proposal and accept it first, or add topics yourself.");
                 }

@@ -49,8 +49,8 @@ describe('My Skill Development', () => {
     const user = userEvent.setup();
     renderApp('/app/skills/goals/g1');
     expect(await screen.findByRole('heading', { name: 'Build your roadmap' })).toBeInTheDocument();
-    // AI roadmaps and the placement check are not available yet and say so.
-    expect(screen.getAllByLabelText('Coming later — not available yet')).toHaveLength(2);
+    // The placement check is not available yet and says so (AI proposals are available).
+    expect(screen.getAllByLabelText('Coming later — not available yet')).toHaveLength(1);
 
     await user.click(await screen.findByRole('button', { name: 'Use the learning path' }));
     expect(await screen.findByText(/takes about 8 weeks/)).toBeInTheDocument();

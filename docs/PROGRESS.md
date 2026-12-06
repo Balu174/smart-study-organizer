@@ -3,9 +3,9 @@
 > Next session: read `docs/MASTER_PROMPT.md`, this file, and `docs/DECISIONS.md` first, then continue.
 
 ## Current phase
-**Phase 2 — Academic intelligence + skill-development foundations: COMPLETE (2026-12-06).**
-Next: **Phase 3 — Personal AI Companion and AI tutor** (built and tested with `AI_PROVIDER=none` and the test-profile stub;
-live-AI tests will be reported as not executed because no key is used during the build).
+**Phase 3 — Personal AI Companion and AI tutor: COMPLETE (2026-12-06).**
+Next: **Phase 4 — AI Learning Studio** (built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI tests are
+reported as not executed because no key is used during the build).
 
 ## Toolchain (checked 2026-12-05, cloud session)
 | Tool | Version | Notes |
@@ -17,6 +17,42 @@ live-AI tests will be reported as not executed because no key is used during the
 | Docker / Compose | 29.9.3 / v5.7.1 | ✅ daemon must be started manually in this environment (`dockerd`) |
 | Playwright Chromium | pre-installed (`/opt/pw-browsers`), `@playwright/test` pinned to 1.63.0 | ✅ no browser download needed |
 | Network | Maven Central ✅, npm ✅, Docker Hub ✅ · `start.spring.io` ❌ blocked (HTTP 403 from the proxy) — not needed, the pom was written by hand | |
+
+## Phase 3 deliverables
+| Item | Status | Where |
+|---|---|---|
+| Migrations V7 (conversations, messages, ai_usage_log, ai_daily_usage), V8 (connection subject) | ✅ | `db/migration/` |
+| AI layer: providers (Anthropic, OpenAI-compatible, Disabled), gateway (rate limit, budgets, retry, usage log, JSON repair), prompt templates | ✅ | `ai/`, `resources/prompts/` (E-44) |
+| Companion: conversations, tutor policy, scoped context builder, SSE streaming + `?stream=false`, validated action buttons, graded-attempt hints-only flag | ✅ | `companion/` (E-45, E-46) |
+| Companion UI: launcher, panel (side panel / bottom sheet), history, quick-action chips, safe Markdown, Alt+K, disabled-AI mode | ✅ | `frontend/src/features/companion` |
+| AI extraction drafts with manual fallback | ✅ | `document/AiDraftStructurer` (E-47) |
+| PYQ topic suggestions (student confirms) | ✅ | `QuestionService.suggestTopics` + "Suggest topics (AI)" (E-50) |
+| Custom-goal AI roadmap: propose → review/edit → accept | ✅ | `RoadmapProposal`, `AiProposalDialog` (E-48) |
+| College ↔ skill connections: 11 curated + AI suggestions, dismiss | ✅ | `connections/`, `ConnectionsCard` (E-49) |
+| Live AI smoke test | ⏭️ not executed (no key during the build) | — |
+
+## Acceptance criteria (Phase 3)
+| Criterion | Result | Evidence |
+|---|---|---|
+| App fully usable with `AI_PROVIDER=none`; honest notices, no fake output | ✅ | `NoAiIntegrationTest` (2), Vitest + e2e "companion without AI" |
+| Chat streams in the browser | ✅ client + server | `AiIntegrationTest.streamingSendsTextPiecesThenTheSavedMessage` (server SSE); e2e "streams an answer" uses a **mocked event stream** (no live model) |
+| Context contains only the requesting user's data | ✅ | `contextHoldsOnlyTheRequestingStudentsData`, `documentExcerptsAreDelimitedAsUntrustedAndPrivate` |
+| Budget exhaustion → friendly message, non-AI features keep working | ✅ | `theDailyBudgetStopsAiCallsWithAFriendlyMessageButNothingElse` |
+| Hints-only flag set during a graded attempt | ✅ | `theServerTellsTheModelWhenAGradedAttemptIsRunning` |
+| Extraction draft appears for review, nothing saved until confirm | ✅ (stub) | `aiExtractionProducesAReviewableDraft…`, `whenTheAiFailsExtractionFallsBackToTheManualPath` |
+| Cycle in an AI graph rejected or repaired | ✅ | `AiUnitTest` (3), `aiRoadmapIsProposedRepairedReviewedAndOnlyThenSaved` |
+| Connections for a B.Com-type subject; mastery tables untouched | ✅ | `connectionsAreCuratedPlusAiSuggestionsAndNeverTouchMastery` |
+| Panel keyboard accessible and fits 360 px | ✅ | Vitest (Alt+K, Escape), e2e 360 px test, axe on the open panel |
+
+## Tests executed for Phase 3 (all run and seen to pass on 2026-12-06)
+| Suite | Command | Result |
+|---|---|---|
+| Backend unit + integration | `cd backend && ./mvnw -q -o verify` | **162 run, 0 failures, 0 errors, 0 skipped** — exit 0 |
+| Frontend unit/component | `npm test -- --run` | **37 passed** (12 files) |
+| Lint / type check | `npm run lint`, `npm run typecheck` | 0 errors, 0 warnings |
+| Build + budget | `npm run build && npm run size` | initial load **179.7 KB gzipped** (budget 250 KB) |
+| End-to-end (Playwright + axe, real backend + DB, `AI_PROVIDER=none`) | `npx playwright test --trace off` | **16 passed** (8 tests × desktop and Pixel 7) |
+| Live AI tests | — | **not executed** |
 
 ## Phase 2 deliverables
 | Item | Status | Where |

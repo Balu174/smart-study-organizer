@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, FileQuestion, Plus } from 'lucide-react';
@@ -7,12 +7,71 @@ import {
   Tabs, TabsContent, TabsList, TabsTrigger, TextAreaField, TextField, toast,
 } from '@/design-system/components';
 import { ApiError, errorMessage } from '@/lib/api/errors';
-import { college, collegeKeys, QUESTION_TYPES, type Question, type QuestionInput } from '@/lib/api/college';
+import { college, collegeKeys, QUESTION_TYPES, type Question, type QuestionInput, type TopicSuggestions } from '@/lib/api/college';
 import { Crumb, Loadable } from '../shared/ui';
 import { humanize } from '../shared/format';
 import '../shared/pages.css';
 
 type Origin = QuestionInput['origin'];
+
+function toInput(q: Question): QuestionInput {
+  return {
+    origin: q.origin === 'PREVIOUS_YEAR' ? 'PREVIOUS_YEAR' : 'STUDENT_ADDED', subjectId: q.subjectId ?? '', unitId: q.unitId ?? null,
+    conceptIds: q.concepts.map((c) => c.id), questionType: q.questionType, marks: q.marks ?? null, examYear: q.examYear ?? null,
+    examSession: q.examSession ?? null, stem: q.stem, modelAnswer: q.modelAnswer ?? null, difficulty: q.difficulty ?? null,
+  };
+}
+
+/** Asks the AI for topic tags; the student ticks the ones that fit and saves them. Nothing is tagged automatically. */
+function SuggestTopicsDialog({ question, onClose }: { question: Question; onClose: () => void }) {
+  const qc = useQueryClient();
+  const [result, setResult] = useState<TopicSuggestions | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [busy, setBusy] = useState(true);
+  useEffect(() => {
+    let live = true;
+    college.suggestTopics(question.id).then((r) => { if (live) { setResult(r); setPicked(r.suggestions.map((x) => x.conceptId)); } })
+      .catch((e) => { if (live) setError(errorMessage(e)); })
+      .finally(() => { if (live) setBusy(false); });
+    return () => { live = false; };
+  }, [question.id]);
+  const save = async () => {
+    setBusy(true);
+    try {
+      const ids = Array.from(new Set([...question.concepts.map((c) => c.id), ...picked]));
+      await college.updateQuestion(question.id, question.version, { ...toInput(question), conceptIds: ids });
+      await qc.invalidateQueries({ queryKey: ['college', 'questions'] });
+      await qc.invalidateQueries({ queryKey: ['college', 'patterns'] });
+      toast.success('Topics saved');
+      onClose();
+    } catch (e) {
+      toast.error(errorMessage(e));
+      setBusy(false);
+    }
+  };
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()} title="Suggested topics">
+      <div className="stack">
+        {busy && !result && !error && <p role="status">Asking the AI…</p>}
+        {error && <div role="alert" className="notice info">{error}</div>}
+        {result && (
+          <>
+            <p className="muted text-sm" style={{ margin: 0 }}>{result.note}</p>
+            {result.suggestions.length === 0 ? <p>The AI found no matching topic. You can tag the topics yourself with Edit.</p> : (
+              <ChipMultiSelect legend="Tick the topics that fit this question" values={picked} onChange={setPicked}
+                options={result.suggestions.map((x) => ({ value: x.conceptId, label: `${x.title} (${Math.round(x.confidence * 100)}% sure)` }))} />
+            )}
+          </>
+        )}
+        <div className="row">
+          {result && result.suggestions.length > 0 && <Button onClick={save} disabled={busy || picked.length === 0}>Save selected topics</Button>}
+          <Button variant="secondary" onClick={onClose}>Close</Button>
+        </div>
+      </div>
+    </Dialog>
+  );
+}
 
 function QuestionDialog({ open, onOpenChange, question, defaultSubjectId }: {
   open: boolean; onOpenChange: (o: boolean) => void; question?: Question; defaultSubjectId?: string;
@@ -104,6 +163,7 @@ function QuestionList({ subjectId }: { subjectId: string }) {
   const [q, setQ] = useState('');
   const [page, setPage] = useState(0);
   const [editing, setEditing] = useState<Question | null>(null);
+  const [suggesting, setSuggesting] = useState<Question | null>(null);
   const [adding, setAdding] = useState(false);
   const filters = { subjectId: subjectId || undefined, type: type || undefined, origin: origin || undefined, year: year || undefined, q: q || undefined, page, size: 20 };
   const result = useQuery({ queryKey: collegeKeys.questions(filters), queryFn: () => college.questions(filters), placeholderData: keepPreviousData });
@@ -162,6 +222,7 @@ function QuestionList({ subjectId }: { subjectId: string }) {
                   {x.editable && (
                     <div className="row">
                       <Button variant="secondary" size="sm" onClick={() => setEditing(x)}>Edit</Button>
+                      {x.subjectId && <Button variant="ghost" size="sm" onClick={() => setSuggesting(x)}>Suggest topics (AI)</Button>}
                       <Button variant="ghost" size="sm" onClick={() => remove(x)}>Delete</Button>
                     </div>
                   )}
@@ -180,6 +241,7 @@ function QuestionList({ subjectId }: { subjectId: string }) {
       </Loadable>
       {adding && <QuestionDialog open onOpenChange={setAdding} defaultSubjectId={subjectId} />}
       {editing && <QuestionDialog open onOpenChange={(o) => !o && setEditing(null)} question={editing} />}
+      {suggesting && <SuggestTopicsDialog question={suggesting} onClose={() => setSuggesting(null)} />}
     </div>
   );
 }
@@ -242,8 +304,8 @@ export default function QuestionsPage() {
       <Card aria-label="AI help with questions">
         <div className="row-between">
           <div>
-            <div className="item-title">AI practice questions and topic suggestions</div>
-            <p className="muted text-sm" style={{ margin: 0 }}>Until then, tag the topics of each question yourself when you add it.</p>
+            <div className="item-title">AI practice questions</div>
+            <p className="muted text-sm" style={{ margin: 0 }}>Topic suggestions are on each question (needs the AI tutor to be set up). You can always tag topics yourself.</p>
           </div>
           <ComingLaterBadge />
         </div>

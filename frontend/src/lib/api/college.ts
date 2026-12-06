@@ -129,6 +129,7 @@ export interface Question {
   examYear?: number; examSession?: string; stem: string; modelAnswer?: string; difficulty?: number; sourceDocumentName?: string;
   editable: boolean; version: number; createdAt: string;
 }
+export interface TopicSuggestions { suggestions: { conceptId: string; title: string; confidence: number }[]; note: string }
 export interface Page<T> { items: T[]; page: number; size: number; totalItems: number; totalPages: number }
 export interface PatternRow { id: string; label: string; papers: number; questions: number; marks: number; text: string }
 export interface Patterns {
@@ -244,6 +245,7 @@ export const college = {
     api.get<Page<Question>>(`/api/questions${qs({ ...f, sort: 'createdAt,desc' })}`),
   addQuestion: (body: QuestionInput) => api.post<Question>('/api/questions', body),
   updateQuestion: (id: string, version: number, body: QuestionInput) => api.put<Question>(`/api/questions/${id}`, body, ifMatch(version)),
+  suggestTopics: (id: string) => api.post<TopicSuggestions>(`/api/questions/${id}/concept-suggestions`, {}),
   deleteQuestion: (id: string) => api.delete<void>(`/api/questions/${id}`),
   patterns: (subjectId: string) => api.get<Patterns>(`/api/questions/patterns${qs({ subjectId })}`),
 };

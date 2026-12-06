@@ -133,9 +133,9 @@ test('skills: start a curated track, build the roadmap, tick a session and start
   await page.getByLabel('Minutes a week for this skill').fill('240');
   await page.getByRole('button', { name: 'Create goal' }).click();
 
-  // Building: the AI option and the placement check are honest about not being available.
+  // Building: the placement check is honest about not being available (AI proposals are offered as a button).
   await expect(page.getByRole('heading', { name: 'Build your roadmap' })).toBeVisible();
-  await expect(page.getByLabel('Coming later — not available yet')).toHaveCount(2);
+  await expect(page.getByLabel('Coming later — not available yet')).toHaveCount(1);
   await page.getByRole('button', { name: 'Use the learning path' }).click();
   await expect(page.getByText(/At 240 minutes a week this takes about/)).toBeVisible();
   await expect(page.getByText('This week')).toBeVisible();

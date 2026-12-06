@@ -26,7 +26,8 @@ updated when migrations land. Columns marked † are additions to the spec's min
 | `V5__questions_roadmaps_projects.sql` | 2 ✅ | questions, question_concepts, project_templates†, projects, project_milestones, roadmaps, roadmap_items, plan_changes |
 | `V6__skill_projects.sql` | 2 ✅ | `project_milestones.estimated_minutes` + status index (milestones are scheduled into skill roadmaps) |
 | `V7__ai_companion.sql` | 3 | conversations, messages, ai_usage_log, ai_daily_usage |
-| `V8__studio_assessment.sql` | 4 | lessons, lesson_jobs†, lesson_progress, practice_sessions, attempts, answer_drafts |
+| `V8__connection_subject.sql` | 3 | `concept_connections.academic_subject_id` + unique index for AI suggestions |
+| `V9__studio_assessment.sql` | 4 | lessons, lesson_jobs†, lesson_progress, practice_sessions, attempts, answer_drafts |
 | `V9__adaptive.sql` | 5 | adaptation_decisions, gap_diagnoses |
 | `V10__motivation_resources.sql` | 6 | xp_ledger, daily_activity, streaks, badges, user_badges, missions, weekly_goals, resources, resource_links, resource_feedback, dashboard_item_states† |
 

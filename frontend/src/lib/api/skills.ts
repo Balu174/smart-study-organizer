@@ -89,6 +89,8 @@ export const skills = {
   reorder: (goalId: string, conceptIds: string[]) => api.put<GoalConcept[]>(`/api/skills/goals/${goalId}/concepts/order`, { conceptIds }),
   roadmap: (goalId: string) => api.get<SkillRoadmap>(`/api/skills/goals/${goalId}/roadmap`),
   buildRoadmap: (goalId: string, mode: 'TRACK' | 'MANUAL' | 'AI') => api.post<SkillRoadmap>(`/api/skills/goals/${goalId}/roadmap`, { mode }),
+  proposeRoadmap: (goalId: string) => api.post<RoadmapProposal>(`/api/skills/goals/${goalId}/roadmap/ai-proposal`),
+  acceptProposal: (goalId: string, body: RoadmapProposal) => api.post<SkillRoadmap>(`/api/skills/goals/${goalId}/roadmap/ai-proposal/accept`, body),
   reschedule: (goalId: string) => api.post<SkillRoadmap>(`/api/skills/goals/${goalId}/roadmap/reschedule`),
   updateItem: (itemId: string, status: string) => api.patch<unknown>(`/api/roadmaps/items/${itemId}`, { status }),
   projects: (goalId?: string) => api.get<Project[]>(`/api/skills/projects${q({ goalId })}`),
@@ -113,3 +115,6 @@ export const skillKeys = {
   projects: (goalId?: string) => ['skills', 'projects', goalId ?? 'all'] as const,
   project: (id: string) => ['skills', 'project', id] as const,
 };
+
+export interface ProposalItem { title: string; summary?: string | null; kind?: string; estimatedMinutes?: number; prerequisites: string[] }
+export interface RoadmapProposal { concepts: ProposalItem[]; projects: { title: string; description?: string; conceptTitles: string[] }[] }

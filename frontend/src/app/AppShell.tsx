@@ -3,12 +3,14 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import * as Menu from '@radix-ui/react-dropdown-menu';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { GraduationCap, Home, LogOut, MoreHorizontal, Settings, Sprout } from 'lucide-react';
+import { GraduationCap, Home, LogOut, MessageCircle, MoreHorizontal, Settings, Sprout } from 'lucide-react';
 import { useLogout, useMe } from '@/lib/auth';
 import { endpoints } from '@/lib/api/endpoints';
 import { queryKeys } from '@/lib/queryClient';
 import { useAppearance } from '@/lib/theme';
 import { Badge, Sheet, ToastRegion, UserInitials } from '@/design-system/components';
+import { CompanionPanel } from '@/features/companion/CompanionPanel';
+import { useCompanionUi } from '@/features/companion/companionStore';
 import { FOOTER_NAV, LATER_NAV, PRIMARY_NAV, type NavItem } from './nav';
 import './shell.css';
 
@@ -52,6 +54,7 @@ export function AppShell() {
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const [moreOpen, setMoreOpen] = useState(false);
+  const openCompanion = useCompanionUi((c) => c.setOpen);
 
   // Move keyboard/screen-reader focus to the new page after navigation.
   useEffect(() => {
@@ -76,6 +79,9 @@ export function AppShell() {
           {LATER_NAV.map((i) => <SideLink key={i.to} item={i} />)}
         </div>
         <nav className="nav-group sidebar-footer" aria-label="Settings and help">
+          <button type="button" className="nav-link" style={{ background: 'none', border: 'none', cursor: 'pointer', width: '100%' }} onClick={() => openCompanion(true)}>
+            <MessageCircle aria-hidden="true" /> <span className="nav-text">Companion</span>
+          </button>
           {FOOTER_NAV.map((i) => <SideLink key={i.to} item={i} />)}
         </nav>
       </aside>
@@ -135,12 +141,18 @@ export function AppShell() {
             <li key={i.to}><SideLink item={i} /></li>
           ))}
           <li>
+            <button type="button" className="nav-link" style={{ width: '100%', background: 'none', border: 'none', cursor: 'pointer' }} onClick={() => { setMoreOpen(false); openCompanion(true); }}>
+              <MessageCircle aria-hidden="true" /> <span className="nav-text">Companion</span>
+            </button>
+          </li>
+          <li>
             <button type="button" className="nav-link" style={{ width: '100%', background: 'none', border: 'none', cursor: 'pointer' }} onClick={signOut}>
               <LogOut aria-hidden="true" /> <span className="nav-text">Sign out</span>
             </button>
           </li>
         </ul>
       </Sheet>
+      <CompanionPanel />
       <ToastRegion />
     </div>
   );

@@ -112,11 +112,31 @@ Verify:
 - Signed in, the app's **Help & status** page (or `GET /api/system/status`) shows *Database: Working*.
 - `psql -U smartstudy -d smartstudy -c '\dt'` (Docker: `docker exec -it smartstudy-postgres psql -U smartstudy -d smartstudy -c '\dt'`) lists the tables.
 
-## 7. Configure AI (optional — used from a later phase)
+## 7. Configure AI (optional)
 
-The app works without AI (`AI_PROVIDER=none`). The AI features themselves are built in a later phase; this
-section will then explain how to create a key in your provider's console, put it in `.env` (`AI_PROVIDER`,
-`AI_API_KEY`, `AI_MODEL_PRIMARY`, `AI_MODEL_FAST`), and verify it on the Help page.
+The app is fully usable without AI (`AI_PROVIDER=none`, the default). The companion panel then shows a template
+greeting (clearly labelled as not AI), quick links and a notice; every AI button explains that AI is not set up.
+
+To switch the AI tutor on:
+
+1. Create an API key in your provider's console (Anthropic, or any OpenAI-compatible service). Never paste the key
+   anywhere except your own `.env` file, and never commit it.
+2. In `.env` set `AI_PROVIDER=anthropic` (or `openai`), `AI_API_KEY=…`, and the two model names
+   `AI_MODEL_PRIMARY` (tutoring, lessons, feedback) and `AI_MODEL_FAST` (reading documents, tagging, suggestions).
+   Model names change over time — copy the current ones from your provider's documentation.
+   For an OpenAI-compatible server other than OpenAI also set `AI_BASE_URL`.
+3. Restart the backend. **Help & status** (and Settings › Connections) should now say "AI: CONFIGURED".
+
+What AI does: chat with your companion (streaming), reading uploaded syllabus/calendar/paper text into a draft you
+review, suggesting topics for past-paper questions, proposing topics for a custom skill goal (you review them), and
+suggesting "Connect your learning" links. Nothing AI produces is saved until you confirm it.
+
+Cost control: `AI_DAILY_TOKEN_LIMIT_PER_USER` (default 60,000), `AI_GLOBAL_DAILY_TOKEN_LIMIT`, `AI_REQUESTS_PER_MINUTE`
+(default 20). When a limit is reached the app says so kindly; everything that is not AI keeps working. Usage is
+recorded in the `ai_usage_log` table (feature, tokens, estimated cost). `AI_COST_INPUT_PER_MILLION` and
+`AI_COST_OUTPUT_PER_MILLION` are only used for those estimates.
+
+Keyboard: **Alt + K** opens and closes the companion.
 
 ## 8. Configure the code runner (optional — used from a later phase)
 
