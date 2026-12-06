@@ -221,6 +221,8 @@ class AcademicIntegrationTest extends IntegrationTestBase {
         expect(other.postJson("/api/academic/exams", examJson(ids[0], today, ids[1], 50)), 404);
         assertThat(body(expect(other.get("/api/academic/exams?includePast=true"), 200))).isEqualTo("[]");
         assertThat(body(expect(other.get("/api/academic/subjects"), 200))).isEqualTo("[]");
+        assertThat(body(expect(other.get("/api/academic/calendar?from=" + today.minusDays(1) + "&to=" + today.plusDays(30)), 200)))
+                .isEqualTo("[]");
         // A's private syllabus is never offered to B, even with the same profile key
         assertThat(body(expect(other.get("/api/academic/curricula/matches"), 200))).doesNotContain(ids[0]);
     }

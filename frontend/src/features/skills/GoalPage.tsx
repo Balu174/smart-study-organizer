@@ -27,17 +27,22 @@ function useInvalidate(goalId: string) {
 
 // ------------------------------------------------------------------ roadmap
 
-function ItemRow({ item, onChanged }: { item: RoadmapItem; onChanged: () => void }) {
+function ItemRow({ item, onChanged }: { item: RoadmapItem; onChanged: () => Promise<unknown> }) {
   const [busy, setBusy] = useState(false);
-  const done = item.status === 'DONE';
-  const set = async (status: string) => {
+  // Shown straight away; replaced by the server's answer, or rolled back if saving fails.
+  const [optimistic, setOptimistic] = useState<string | null>(null);
+  const status = optimistic ?? item.status;
+  const done = status === 'DONE';
+  const set = async (next: string) => {
     setBusy(true);
+    setOptimistic(next);
     try {
-      await skills.updateItem(item.id, status);
-      onChanged();
+      await skills.updateItem(item.id, next);
+      await onChanged();
     } catch (e) {
       toast.error(errorMessage(e));
     } finally {
+      setOptimistic(null);
       setBusy(false);
     }
   };
@@ -50,23 +55,23 @@ function ItemRow({ item, onChanged }: { item: RoadmapItem; onChanged: () => void
           <div className="item-title">{item.title}</div>
           <div className="item-meta">
             {humanize(item.activityType)} · {minutesLabel(item.minutes)}
-            {item.status !== 'PENDING' && ` · ${humanize(item.status)}`}
+            {status !== 'PENDING' && ` · ${humanize(status)}`}
             {item.reason ? ` · ${item.reason}` : ''}
           </div>
         </div>
       </div>
-      {item.status === 'PENDING' && <Button variant="ghost" size="sm" disabled={busy} onClick={() => set('SKIPPED')}>Skip</Button>}
+      {status === 'PENDING' && <Button variant="ghost" size="sm" disabled={busy} onClick={() => set('SKIPPED')}>Skip</Button>}
     </li>
   );
 }
 
-function RoadmapView({ goal, roadmap, onChanged }: { goal: Goal; roadmap: SkillRoadmap; onChanged: () => void }) {
+function RoadmapView({ goal, roadmap, onChanged }: { goal: Goal; roadmap: SkillRoadmap; onChanged: () => Promise<unknown> }) {
   const [busy, setBusy] = useState(false);
   const reschedule = async () => {
     setBusy(true);
     try {
       await skills.reschedule(goal.id);
-      onChanged();
+      await onChanged();
       toast.success('Roadmap rescheduled');
     } catch (e) {
       toast.error(errorMessage(e));
@@ -82,7 +87,7 @@ function RoadmapView({ goal, roadmap, onChanged }: { goal: Goal; roadmap: SkillR
         <ProgressBar value={pct} label="Roadmap sessions done" />
         <p className="item-meta" style={{ marginTop: 4 }}>{roadmap.doneSessions} of {roadmap.totalSessions} sessions done · {roadmap.weeklyMinutes} min a week</p>
         {roadmap.projectionReason && <p className="text-sm" style={{ marginBottom: 0 }}>{roadmap.projectionReason}</p>}
-        {roadmap.notes.map((n) => <p key={n} className="item-meta">{n}</p>)}
+        {roadmap.notes.filter((n) => n !== roadmap.projectionReason).map((n) => <p key={n} className="item-meta">{n}</p>)}
         <div className="row" style={{ marginTop: 'var(--space-3)' }}>
           <Button variant="secondary" size="sm" onClick={reschedule} loading={busy} icon={<RefreshCw size={16} aria-hidden="true" />}>Reschedule from today</Button>
           <span className="item-meta">Built {roadmap.generatedBy === 'MANUAL' ? 'from your topics' : 'from the learning path'}</span>
@@ -103,8 +108,15 @@ function RoadmapView({ goal, roadmap, onChanged }: { goal: Goal; roadmap: SkillR
   );
 }
 
+/** Whether the goal's learning path has ready-made topics (category starters have none). */
+function useTrackHasTopics(goal: Goal) {
+  const track = useQuery({ queryKey: skillKeys.track(goal.skillTrackId ?? ''), queryFn: () => skills.track(goal.skillTrackId!), enabled: !!goal.skillTrackId });
+  return !!track.data && track.data.concepts.length > 0;
+}
+
 function BuildOptions({ goal, rebuild, onBuilt }: { goal: Goal; rebuild: boolean; onBuilt: () => void }) {
   const [busy, setBusy] = useState<string | null>(null);
+  const fromTrack = useTrackHasTopics(goal);
   const build = async (mode: 'TRACK' | 'MANUAL') => {
     setBusy(mode);
     try {
@@ -122,7 +134,7 @@ function BuildOptions({ goal, rebuild, onBuilt }: { goal: Goal; rebuild: boolean
       <h2 id="build-title" className="card-title">{rebuild ? 'Rebuild the roadmap' : 'Build your roadmap'}</h2>
       <p className="muted text-sm">Topics are put in a sensible order and spread over your {goal.weeklyMinutes} minutes a week. Sessions you finished are kept.</p>
       <div className="stack-sm">
-        {goal.skillTrackId && (
+        {fromTrack && (
           <div className="row-between">
             <span>From the learning path “{goal.skillTrackTitle}”</span>
             <Button onClick={() => build('TRACK')} loading={busy === 'TRACK'} disabled={busy !== null}>Use the learning path</Button>
@@ -130,7 +142,7 @@ function BuildOptions({ goal, rebuild, onBuilt }: { goal: Goal; rebuild: boolean
         )}
         <div className="row-between">
           <span>From the topics you added (My topics tab)</span>
-          <Button variant={goal.skillTrackId ? 'secondary' : 'primary'} onClick={() => build('MANUAL')} loading={busy === 'MANUAL'} disabled={busy !== null}>
+          <Button variant={fromTrack ? 'secondary' : 'primary'} onClick={() => build('MANUAL')} loading={busy === 'MANUAL'} disabled={busy !== null}>
             Use my topics
           </Button>
         </div>
@@ -232,6 +244,7 @@ function ConceptDialog({ goalId, concept, all, onClose, onSaved }: {
 
 function TopicsTab({ goal }: { goal: Goal }) {
   const qc = useQueryClient();
+  const fromTrack = useTrackHasTopics(goal);
   const concepts = useQuery({ queryKey: skillKeys.concepts(goal.id), queryFn: () => skills.concepts(goal.id) });
   const [editing, setEditing] = useState<GoalConcept | 'new' | null>(null);
   const [changed, setChanged] = useState(false);
@@ -256,7 +269,7 @@ function TopicsTab({ goal }: { goal: Goal }) {
       {(list) => (
         <div className="stack">
           <p className="muted text-sm">
-            {goal.skillTrackId
+            {fromTrack
               ? 'Your goal uses the learning path’s topics. Topics you add here are used when you build the roadmap from your own topics.'
               : 'Add the topics you want to learn, in the order you want to learn them. Up to 60 topics.'}
           </p>
@@ -340,7 +353,7 @@ function ProjectsTab({ goal }: { goal: Goal }) {
           </ul>
         )}
       </Loadable>
-      {track.data && track.data.projects.filter((t) => !taken.has(t.key)).length > 0 && (
+      {projects.data && track.data && track.data.projects.filter((t) => !taken.has(t.key)).length > 0 && (
         <Card aria-labelledby="tpl-title">
           <h3 id="tpl-title" className="card-title">Projects from the learning path</h3>
           <ul className="list">

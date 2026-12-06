@@ -23,10 +23,16 @@ export default function TrackPage() {
                 <div>
                   <h1>{t.title}</h1>
                   <p>{t.description}</p>
-                  <p className="item-meta">{concepts.length} topics · about {minutesLabel(total)} of learning{t.level ? ` · ${humanize(t.level)}` : ''}</p>
+                  {concepts.length > 0 && <p className="item-meta">{concepts.length} topics · about {minutesLabel(total)} of learning{t.level ? ` · ${humanize(t.level)}` : ''}</p>}
                 </div>
                 <ButtonLink to={`/app/skills/goals/new?track=${t.id}`}>Start this skill</ButtonLink>
               </header>
+              {concepts.length === 0 ? (
+                <div role="note" className="notice info">
+                  This is a starter without ready-made topics. Start it, then add the topics you want on the “My topics” tab —
+                  we schedule them into your week.
+                </div>
+              ) : (
               <Card aria-labelledby="topics-title">
                 <h2 id="topics-title" className="card-title">What you’ll learn, in order</h2>
                 <ol className="list">
@@ -44,6 +50,7 @@ export default function TrackPage() {
                   ))}
                 </ol>
               </Card>
+              )}
               {projects.length > 0 && (
                 <Card aria-labelledby="projects-title">
                   <h2 id="projects-title" className="card-title">Projects you can build</h2>

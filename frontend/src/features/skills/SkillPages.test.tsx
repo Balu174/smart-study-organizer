@@ -32,6 +32,11 @@ describe('My Skill Development', () => {
     let patched: unknown = null;
     server.use(
       http.get('/api/skills/goals/g1', () => HttpResponse.json(goal)),
+      http.get('/api/skills/tracks/t1', () => HttpResponse.json({
+        track: { id: 't1', title: 'Python foundations', category: 'PROGRAMMING', curated: true, conceptCount: 1, projectCount: 0 },
+        concepts: [{ id: 'c1', title: 'Variables & data types', kind: 'PROCEDURAL', estimatedMinutes: 40, difficulty: 1, orderIndex: 0, prerequisiteIds: [] }],
+        projects: [],
+      })),
       http.get('/api/skills/goals/g1/roadmap', () => (built ? HttpResponse.json(roadmap)
         : HttpResponse.json({ status: 404, code: 'NOT_FOUND', detail: 'Not found' }, { status: 404 }))),
       http.post('/api/skills/goals/g1/roadmap', async ({ request }) => {
@@ -47,7 +52,7 @@ describe('My Skill Development', () => {
     // AI roadmaps and the placement check are not available yet and say so.
     expect(screen.getAllByLabelText('Coming later — not available yet')).toHaveLength(2);
 
-    await user.click(screen.getByRole('button', { name: 'Use the learning path' }));
+    await user.click(await screen.findByRole('button', { name: 'Use the learning path' }));
     expect(await screen.findByText(/takes about 8 weeks/)).toBeInTheDocument();
     await user.click(screen.getByRole('checkbox', { name: /mark “variables & data types” as done/i }));
     await expect.poll(() => patched).toEqual({ status: 'DONE' });

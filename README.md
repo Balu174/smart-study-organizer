@@ -1,7 +1,9 @@
 # Smart Study Organizer
 
-> **Status: first draft (Phase 1 of 8).** Accounts, onboarding, the dashboard, settings and the app shell work
-> end to end. College setup, skill roadmaps, lessons, practice and the AI companion arrive in later phases —
+> **Status: Phase 2 of 8 complete.** Accounts, onboarding, the dashboard and settings work end to end, and so do
+> College Learning (semester set-up, syllabus, documents with check-and-confirm, calendar, exams with a
+> day-by-day plan, question bank) and My Skill Development (tracks, goals, weekly roadmaps, projects).
+> Lessons, practice and the AI companion arrive in later phases —
 > see [`docs/PROGRESS.md`](docs/PROGRESS.md). Everything that is not built yet is labelled "Coming later" in the app.
 
 ## 1. What this app is
@@ -102,7 +104,7 @@ HikariCP connection pool → PostgreSQL JDBC driver → PostgreSQL. On startup F
 When the backend starts you will see a line like:
 
 ```
-Database: connected (PostgreSQL 16.x, migration 3 - companion settings) · AI: not configured - AI features disabled, everything else works · Code runner: not configured · Storage: writable · Demo data: off
+Database: connected (PostgreSQL 16.x, migration 6 - skill projects) · AI: not configured - AI features disabled, everything else works · Code runner: not configured · Storage: writable · Demo data: off
 ```
 
 Verify:
@@ -155,6 +157,19 @@ checks your tools, `.env`, ports and database login. `scripts/dev-start.sh` / `.
 2. Answer the three onboarding questions — or press **Skip setup**. Everything can be changed later in Settings.
 3. The dashboard shows one clear **Next up** step chosen from your answers.
 4. Try **Settings → Appearance → Dark**, then sign out from the account menu and sign in again.
+5. **College Learning → Set up my semester**: search for your college (or add it), choose or add your programme,
+   then use a syllabus another student shared, upload yours, or press **Enter it myself** and add subjects, units and topics.
+6. **Exams and plans → Add exam**, then **Open plan → Make my plan**. Tick sessions as you finish them; the plan adjusts
+   and always says why.
+7. **Documents**: upload a syllabus or calendar (PDF or TXT). Without AI, the text from your file appears beside an
+   empty form; type the details in and press **Confirm**. Nothing is saved until you confirm.
+8. **My Skills → Explore skills → Python Fundamentals → Start this skill**, then **Use the learning path** to get a
+   week-by-week roadmap with a project.
+
+### Optional: sample data to look around
+Set `APP_DEMO_DATA=true` and choose a password of your own for `APP_DEMO_PASSWORD` in `.env` (at least 8 characters and not a common password),
+then restart the backend. You can sign in as `demo@smartstudy.local` with that password. Everything it loads is
+marked **SAMPLE DATA — not a real curriculum** (a made-up "Demo University"); it is not real academic information.
 
 ## 11. Check that everything is talking to everything
 

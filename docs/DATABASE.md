@@ -1,6 +1,6 @@
 # Database Design (PostgreSQL 16)
 
-Status: Phase 0 design — the schema as intended. Flyway migrations will implement it phase by phase; this file is
+Status: V1–V6 applied (Phases 1–2); tables for later phases are still the Phase 0 design. This file is
 updated when migrations land. Columns marked † are additions to the spec's minimum schema (explained at the end).
 
 ## 1. Conventions
@@ -22,15 +22,18 @@ updated when migrations land. Columns marked † are additions to the spec's min
 | `V1__baseline.sql` | 1 ✅ | users, user_preferences, login_attempts, Spring Session tables, institutions, programmes, curriculum_regulations, audit_log, learning_outcome_events, content_reports |
 | `V2__learning_core.sql` | 1 ✅ | curricula, subjects, units, skill_tracks, **learning_goals**, concepts, concept_prerequisites, concept_connections, concept_mastery, mastery_events (tables used by later phases; the dashboard already reads concept_mastery and learning_goals) |
 | `V3__companion_settings.sql` | 1 ✅ | companion_settings (needed in Phase 1 for onboarding step 3 and Settings › Companion) |
-| `V4__academic.sql` | 2 | academic_profiles, academic_profile_curricula, documents, extraction_jobs, academic_events, exams, exam_portions, marks_components, curriculum_share_requests |
-| `V5__questions_roadmaps.sql` | 2–3 | questions, question_concepts, roadmaps, roadmap_items, plan_changes, projects, project_milestones |
-| `V6__ai_companion.sql` | 3 | conversations, messages, ai_usage_log, ai_daily_usage |
-| `V7__studio_assessment.sql` | 4 | lessons, lesson_jobs†, lesson_progress, practice_sessions, attempts, answer_drafts |
-| `V8__adaptive.sql` | 5 | adaptation_decisions, gap_diagnoses |
-| `V9__motivation_resources.sql` | 6 | xp_ledger, daily_activity, streaks, badges, user_badges, missions, weekly_goals, resources, resource_links, resource_feedback, dashboard_item_states† |
+| `V4__academic.sql` | 2 ✅ | academic_profiles, academic_profile_curricula, documents, extraction_jobs, academic_events, exams, exam_portions, marks_components, curriculum_share_requests, curriculum_confirmations† |
+| `V5__questions_roadmaps_projects.sql` | 2 ✅ | questions, question_concepts, project_templates†, projects, project_milestones, roadmaps, roadmap_items, plan_changes |
+| `V6__skill_projects.sql` | 2 ✅ | `project_milestones.estimated_minutes` + status index (milestones are scheduled into skill roadmaps) |
+| `V7__ai_companion.sql` | 3 | conversations, messages, ai_usage_log, ai_daily_usage |
+| `V8__studio_assessment.sql` | 4 | lessons, lesson_jobs†, lesson_progress, practice_sessions, attempts, answer_drafts |
+| `V9__adaptive.sql` | 5 | adaptation_decisions, gap_diagnoses |
+| `V10__motivation_resources.sql` | 6 | xp_ledger, daily_activity, streaks, badges, user_badges, missions, weekly_goals, resources, resource_links, resource_feedback, dashboard_item_states† |
 
 Renumbering note (Phase 1, 2026-12-05): `learning_goals` moved into V2 and `companion_settings` into its own V3
-because Phase 1 already uses them. Later migrations shift by one number. Exact file names of future migrations may
+because Phase 1 already uses them. Later migrations shift by one number.
+Phase 2 (2026-12-06): V5 also holds projects (so roadmaps can reference milestones) and V6 adds milestone minutes;
+later migrations shift by one more. Exact file names of future migrations may
 still change; the rule that matters is that an applied migration is never renamed or edited.
 
 Applied migrations are never edited; fixes go in new migrations.
@@ -200,3 +203,8 @@ erDiagram
 - `dashboard_item_states` — persisted pin/snooze/skip (M.19).
 - `is_sample`, `stable_key` — label demo data and make seeds idempotent.
 - `questions.code_spec` — coding exercises with hidden tests kept server-side (M.11).
+- `curriculum_confirmations` (V4) — one row per student who adopted a shared syllabus, so "confirmed by N students"
+  counts people, not clicks (M.2).
+- `project_templates` (V5) — seeded project blueprints per skill track; starting one copies its milestones into the
+  student's own `projects`/`project_milestones` (M.9).
+- `project_milestones.estimated_minutes` (V6) — lets the skill planner schedule project work into weekly roadmaps.

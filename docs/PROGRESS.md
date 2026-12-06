@@ -3,8 +3,9 @@
 > Next session: read `docs/MASTER_PROMPT.md`, this file, and `docs/DECISIONS.md` first, then continue.
 
 ## Current phase
-**Phase 1 — Product foundation: COMPLETE (2026-12-05).** Next: **Phase 2 — College Learning core**
-(academic profile, document upload + review, syllabus, calendar, exams, demo data).
+**Phase 2 — Academic intelligence + skill-development foundations: COMPLETE (2026-12-06).**
+Next: **Phase 3 — Personal AI Companion and AI tutor** (built and tested with `AI_PROVIDER=none` and the test-profile stub;
+live-AI tests will be reported as not executed because no key is used during the build).
 
 ## Toolchain (checked 2026-12-05, cloud session)
 | Tool | Version | Notes |
@@ -16,6 +17,70 @@
 | Docker / Compose | 29.9.3 / v5.7.1 | ✅ daemon must be started manually in this environment (`dockerd`) |
 | Playwright Chromium | pre-installed (`/opt/pw-browsers`), `@playwright/test` pinned to 1.63.0 | ✅ no browser download needed |
 | Network | Maven Central ✅, npm ✅, Docker Hub ✅ · `start.spring.io` ❌ blocked (HTTP 403 from the proxy) — not needed, the pom was written by hand | |
+
+## Phase 2 deliverables
+| Item | Status | Where |
+|---|---|---|
+| Migrations V4 (academic), V5 (questions, roadmaps, projects), V6 (milestone minutes) | ✅ | `db/migration/` (`DATABASE.md` §2) |
+| Catalogue: search, "add a missing college/programme/regulation" (shown as not verified) | ✅ | `catalog/` · `SetupPage` |
+| Academic profile, syllabus matching (exact / needs regulation confirmation), use a shared syllabus, own private syllabus, share requests | ✅ | `academic/` · `SetupPage` |
+| Subjects → units → topics editor, prerequisite links with loop check, marks distribution | ✅ | `academic/` · `SubjectPage` |
+| Calendar events and exams (portions, status, If-Match versions, `ExamChangedEvent`) | ✅ | `academic/` · `CalendarPage`, `ExamsPage` |
+| Storage service, upload validation (magic bytes), versions ("newer version of"), download, delete | ✅ | `storage/`, `document/` · `DocumentsPage` |
+| Async extraction jobs: PDFBox text, scanned-PDF detection, manual draft beside the source text, save (If-Match), confirm in one transaction, reject | ✅ (manual path; AI path is Phase 3) | `document/` · `ReviewPage` |
+| Exam planner: modes, slack, short sessions, revision days, mock exam, triage with options, replans with reasons, pending changes (accept / keep), missed-session job, readiness separate from mastery | ✅ | `planner/` · `ExamPlanPage` |
+| Question bank: manual entry, origin labels, filters, paging, patterns with fixed caveat; AI helpers answer honestly | ✅ | `question/` · `QuestionsPage` |
+| Skill tracks (Python, Excel seeded with concept graphs and a project each; 9 starter categories), goals, weekly roadmaps from a track or own topics, projection with reason, reschedule | ✅ | `skills/`, `planner/SkillPlanner` · Skills pages |
+| Projects and milestones: templates, custom projects, submission, self-check (idempotent completion) | ✅ | `skills/ProjectService` · `ProjectPage` |
+| Seed loader and demo profile ("SAMPLE DATA — not a real curriculum", `demo` profile only) | ✅ | `seed/`, `demo/` |
+| OpenAPI export | ✅ | `docs/api/openapi.json` (75 paths) |
+
+## Acceptance criteria (Phase 2)
+| Criterion | Result | Evidence |
+|---|---|---|
+| M.2 profile saved and retrieved after re-login; matching rules (different regulation → no match); verification badge on curriculum data | ✅ | `AcademicIntegrationTest.profileIsSavedAndSurvivesSigningInAgain`, `CurriculumMatcherTest` (4), `onlyAnExactMatchIsOfferedAndADifferentRegulationIsNot`; `SourceBadge` on syllabus, subjects and documents |
+| M.3 upload/list/download/delete with ownership; fake PDF rejected; scanned PDF → manual path; one-transaction confirm (forced failure → rollback); manual path completes the journey; status labels; private documents invisible to others | ✅ | `DocumentIntegrationTest` (7), `ConfirmRollbackIntegrationTest`; e2e college journey (upload → check → confirm) |
+| M.3 with AI configured, extraction produces a reviewable draft | ⏭️ Phase 3 | AI layer not built yet; the `DraftStructurer` hook and review screen exist (E-35) |
+| M.4 CRUD through the full stack; exam date/portion changes emit `ExamChangedEvent`; dates in the user's timezone across midnight | ✅ | `AcademicIntegrationTest` (9), `PlanIntegrationTest`, `UserCalendarTest`, `UserTimeServiceTest`; e2e |
+| M.5 plan fits minutes; revision days; prerequisites first; triage reported; replans never touch finished items; reasons recorded; mode switch; readiness and mastery separate | ✅ | `ExamPlannerTest` (9, fixed `Clock`), `PlanIntegrationTest` (6), `PlanDiffTest` (2); e2e plan + tick + reload |
+| M.6 origin labels always visible; filters; pattern counts correct; no guarantee language anywhere | ✅ | `PatternCounterTest` (3), `QuestionIntegrationTest` (2), `NoGuaranteeLanguageTest` (scans backend + frontend sources); Vitest and e2e show the label and the caveat |
+| M.8 goal from a curated track and roadmap saved without AI; progress persists | ✅ | `SkillIntegrationTest`, `SkillPlannerTest` (6); e2e skills journey (tick survives refetch) |
+| M.8 AI custom-goal roadmap; AI graph cycle repair | ⏭️ Phase 3 | API answers 503 `AI_NOT_CONFIGURED` / 501 `COMING_LATER`; UI shows "Coming later"; manual-builder loop check tested (`PrerequisiteCheckTest`) |
+| M.9 at least one project template per curated track; milestone completion updates progress, idempotent | ✅ (XP part ⏭️ Phase 6) | `SkillIntegrationTest.milestoneSubmissionAndSelfCheckAreIdempotentAndCompleteTheProject`; e2e self-check completes a milestone. XP is awarded from that single transition once M.18 exists (E-39) |
+| Manual and upload paths work | ✅ | e2e college journey (typed syllabus + uploaded calendar) on desktop and Pixel 7 |
+| Exam plan generates, triages and replans with reasons | ✅ | see M.5 |
+| Skill goal + roadmap from a curated track works | ✅ | e2e skills journey |
+| Cross-user isolation for all new resources | ✅ | `anotherStudentCannotSeeOrChangeMyData` (subjects, units, topics, exams, events, marks, calendar), `privateDocumentsAreNeverVisibleToAnotherStudent`, `anotherStudentCannotSeeOrChangeMyPlan` (incl. roadmap items), `editingIsOwnOnlyAndVersioned` (questions, patterns), `anotherStudentCannotSeeOrChangeGoalsConceptsRoadmapsOrProjects` |
+| Demo data clearly labelled, demo profile only | ✅ | `DemoDataIntegrationTest` (2); `SampleBadge` |
+| Accessibility: no serious/critical axe violations on setup, exam plan, question bank, track and roadmap pages | ✅ | axe checks inside `e2e/phase2.spec.ts` |
+
+## Tests executed for Phase 2 (all run and seen to pass on 2026-12-06)
+| Suite | Command | Result |
+|---|---|---|
+| Backend unit + integration (Testcontainers PostgreSQL 16) | `cd backend && ./mvnw -q -o verify` | **138 run, 0 failures, 0 errors, 0 skipped** — exit 0 |
+| Frontend unit/component (Vitest + MSW) | `cd frontend && npm test -- --run` | **32 passed** (11 files) |
+| Frontend lint | `npm run lint` | 0 errors, 0 warnings |
+| Frontend type check | `npm run typecheck` | 0 errors |
+| Production build + bundle budget | `npm run build && npm run size` | initial load **175.6 KB gzipped** (budget 250 KB); all chunks 241.8 KB |
+| End-to-end (Playwright + axe, real backend + DB, `AI_PROVIDER=none`) | `npx playwright test --trace off` | **10 passed** (5 tests × desktop 1280×800 and Pixel 7) |
+| Manual smoke (curl through the Vite proxy, signed in) | — | register 201; status DB UP / AI NOT_CONFIGURED; 11 tracks listed; profile 204 before set-up; AI question helper 503 `AI_NOT_CONFIGURED` with a plain message |
+| Live AI tests | — | **not executed** (no AI key during the build, by agreement) |
+| Demo profile in a running app (`APP_DEMO_DATA=true`) | — | **not executed by hand**; covered by `DemoDataIntegrationTest` |
+
+## Known issues / notes (Phase 2)
+- Nine skill categories are starters without topics (E-42); curated content for more tracks is Phase 4 (M.24).
+- Images and Word files can be uploaded and downloaded but not read; scanned-PDF reading (OCR) is "Coming later".
+- Readiness uses 0.75 × mastery until exam-style practice exists (E-33); mastery is mostly NOT_STARTED until Phase 5.
+- XP for milestones and plan sessions arrives with M.18 (Phase 6).
+
+## Next steps (Phase 3)
+1. AI layer (D.9): provider interface, gateway with budgets and logging, structured outputs, prompt templates, test-profile stub.
+2. Companion (M.15): settings already exist; panel, context builder, tutor policy, streaming, disabled-AI mode.
+3. AI paths: extraction drafts (M.3, via `DraftStructurer`), PYQ concept suggestions (M.6), custom-goal roadmaps (M.8), connections (M.21).
+
+---
+
+# Phase 1 record
 
 ## Phase 1 deliverables
 | Item | Status | Where |
@@ -69,7 +134,7 @@
 - `README.md` sections 7 (AI), 8 (code runner) and 15 (troubleshooting) are first drafts and will be completed
   in the phases that build those features and in the release phase.
 
-## Next steps (Phase 2)
+## Next steps that were planned for Phase 2 (done)
 1. V4 academic migration (academic profiles, documents, extraction jobs, academic events, exams, portions, marks).
 2. Catalogue APIs (institutions/programmes/regulations, "add a missing college").
 3. Document upload (PDF/text) → extraction (PDFBox; AI extraction when configured, manual entry otherwise) → review screen → confirm.

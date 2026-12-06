@@ -45,7 +45,11 @@ export default function ExplorePage() {
                   <h2 id={`t-${t.id}`} className="card-title" style={{ margin: 0 }}><Link to={`/app/skills/tracks/${t.id}`}>{t.title}</Link></h2>
                   {t.level && <Badge>{humanize(t.level)}</Badge>}
                 </div>
-                <p className="item-meta">{CATEGORY_LABEL.get(t.category) ?? humanize(t.category)} · {t.conceptCount} topics · {t.projectCount} projects</p>
+                <p className="item-meta">
+                  {CATEGORY_LABEL.get(t.category) ?? humanize(t.category)} · {t.conceptCount > 0
+                    ? `${t.conceptCount} topics · ${t.projectCount} project${t.projectCount === 1 ? '' : 's'}`
+                    : 'Starter — you choose the topics'}
+                </p>
                 {t.description && <p className="text-sm" style={{ margin: 0 }}>{t.description}</p>}
               </Card>
             ))}
