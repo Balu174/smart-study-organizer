@@ -138,10 +138,31 @@ recorded in the `ai_usage_log` table (feature, tokens, estimated cost). `AI_COST
 
 Keyboard: **Alt + K** opens and closes the companion.
 
-## 8. Configure the code runner (optional — used from a later phase)
+## 8. Configure the code runner (optional)
 
-`docker compose --profile judge0 up -d` starts a local Judge0 (needs Docker and about 2 GB of RAM).
-It will be used by programming exercises in a later phase; until then it is reported as *Not connected*.
+Coding exercises work **without** a runner: you write your code, tick a self-check list, and the app says plainly that the code
+was **not run**. To run code and test it for real, connect a [Judge0](https://github.com/judge0/judge0) server:
+
+```bash
+docker compose --profile judge0 up -d     # a local Judge0 (about 2 GB of RAM)
+```
+
+then set these in `.env` and restart the backend:
+
+```
+CODE_RUNNER=judge0
+JUDGE0_URL=http://localhost:2358
+JUDGE0_API_KEY=            # only for a hosted Judge0 that needs a key
+```
+
+`GET /api/system/status` (and Help & status) shows whether the runner is connected. The live runner test
+(`Judge0CodeRunnerTest`) runs only when `JUDGE0_URL` is set; otherwise it is reported as skipped.
+
+### Learning Studio (lessons and practice)
+
+Open **Learn** in the sidebar, or choose "Learn this" on a topic. Python Fundamentals and Excel for Finance come with written
+lessons and practice questions that work with no AI at all. Other topics can be practised if they have questions; an
+AI-written lesson appears when AI is connected (section 7). Mock exams start from **College → Exams → Mock exam**.
 
 ## 9. Install and run
 

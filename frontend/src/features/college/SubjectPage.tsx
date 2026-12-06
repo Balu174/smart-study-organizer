@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Lock, Plus, Trash2 } from 'lucide-react';
-import {
+import { ButtonLink,
   Button, Card, EmptyState, IconButton, SelectField, StatusChip, TextField, toast, type KnowledgeState,
 } from '@/design-system/components';
 import { errorMessage } from '@/lib/api/errors';
@@ -32,6 +32,7 @@ function TopicRow({ topic, all, subject, onChanged }: { topic: Topic; all: Topic
       <div className="stack-sm" style={{ flex: '1 1 260px' }}>
         <div className="row"><span className="item-title">{topic.title}</span><StatusChip state={topic.state as KnowledgeState} /></div>
         {topic.summary && <div className="item-meta">{topic.summary}</div>}
+        <div><ButtonLink size="sm" variant="secondary" to={`/app/learn/${topic.id}`}>Learn this topic</ButtonLink></div>
         <div className="item-meta">About {topic.estimatedMinutes} min · {humanize(topic.kind)}</div>
         {graph && topic.prerequisiteIds.length > 0 && (
           <div className="item-meta">

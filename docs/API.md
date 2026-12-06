@@ -1,6 +1,6 @@
 # REST API
 
-Status: Phases 1–2 built (rows marked 1 or 2 below match the code); later rows are still the Phase 0 design.
+Status: Phases 1–4 built (the generated `docs/api/openapi.json` is the contract; rows for later phases are still the Phase 0 design).
 The machine-readable contract (`docs/api/openapi.json`) is exported from springdoc at
 each checkpoint; Swagger UI runs at `http://localhost:8080/swagger-ui` in dev.
 
@@ -146,3 +146,23 @@ POST /api/practice/sessions/s1/attempts   { "questionId": "q1", "response": { "s
   "upcoming": [ { "date": "2027-01-24", "title": "Internal 1 — Financial Accounting I", "type": "INTERNAL_EXAM", "verificationStatus": "STUDENT_UPLOADED" } ],
   "streak": { "current": 4, "longest": 9 }, "xpToday": 35, "missions": [ … ] }
 ```
+
+## Learning Studio and practice (Phase 4)
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/studio/concepts/{id}/lesson?level=&style=&mode=` | 200 `READY` (curated or your cached AI lesson), 202 `GENERATING` + `jobId`, or 200 `AI_SETUP_NEEDED` (no AI, no lesson — nothing is invented). `mode=EXAM` trims the hook and collapses "explore more". |
+| GET | `/api/studio/lesson-jobs/{jobId}` | `GENERATING` → `READY` (with the lesson) or `FAILED` |
+| POST | `/api/studio/lessons/{id}/variant` `{control}` | SIMPLER, MORE_DETAIL, REAL_WORLD, VISUAL, STEP_BY_STEP, ADVANCED, MORE_PRACTICE (needs AI; cached) |
+| PUT | `/api/studio/lessons/{id}/progress` | reading progress and control counts |
+| POST | `/api/content-reports` | `{targetType: LESSON\|QUESTION, targetId}` |
+| POST | `/api/practice/sessions` | `{type, conceptId \| subjectId \| examId \| questionIds, count?}` → questions **without answers** |
+| GET | `/api/practice/sessions/{id}` | resume after re-login |
+| POST | `/api/practice/sessions/{id}/answers` | `{questionId, response, timeSpentMs}` → graded result, `SAVED` (mock exam) or `SELF_EVALUATION_NEEDED` |
+| POST | `…/questions/{qid}/hint`, `…/solution`, `…/explain-mistake` | hint (counted), solution (marks assisted), AI explanation (on request) |
+| POST | `/api/practice/sessions/{id}/complete` · GET `…/results` | score, per-topic breakdown, mistake categories, next steps |
+| PUT/GET | `/api/practice/drafts/{questionId}` | written-answer autosave |
+| POST | `/api/practice/code/run` | 503 `CODE_RUNNER_NOT_CONFIGURED` unless a runner is connected |
+
+Answer shapes by question type: MCQ / MULTI_SELECT `{selected:[id]}`; TRUE_FALSE `{selected:true\|false}`; FILL_BLANK `{blanks:[…]}`;
+NUMERICAL `{value, unit?}`; ORDERING `{order:[id]}`; JOURNAL_ENTRY `{rows:[{account,debit,credit}]}`; SHORT/LONG_ANSWER `{text}` (then
+`{text, criterionScores}` or `{text, selfScore}` when scoring yourself); CODE `{source, selfChecked:[id]}`.

@@ -46,6 +46,7 @@ export default function TrackPage() {
                           {c.prerequisiteIds.length ? ` · after ${c.prerequisiteIds.map((p) => names.get(p)).filter(Boolean).join(', ')}` : ''}
                         </div>
                       </div>
+                      <ButtonLink size="sm" variant="secondary" to={`/app/learn/${c.id}`}>Learn this</ButtonLink>
                     </li>
                   ))}
                 </ol>

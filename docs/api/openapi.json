@@ -12,6 +12,10 @@
     ],
     "tags": [
         {
+            "name": "Companion",
+            "description": "AI companion conversations"
+        },
+        {
             "name": "Me",
             "description": "Profile, preferences, onboarding, password"
         },
@@ -22,6 +26,10 @@
         {
             "name": "Catalogue",
             "description": "Universities, colleges, programmes and regulations"
+        },
+        {
+            "name": "Connections",
+            "description": "College ↔ skill connections"
         },
         {
             "name": "Dashboard",
@@ -37,6 +45,41 @@
         }
     ],
     "paths": {
+        "/api/studio/lessons/{lessonId}/progress": {
+            "put": {
+                "tags": [
+                    "Learning Studio"
+                ],
+                "summary": "Save reading progress (and count a lesson control use)",
+                "operationId": "progress",
+                "parameters": [
+                    {
+                        "name": "lessonId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProgressRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/api/skills/goals/{id}": {
             "get": {
                 "tags": [
@@ -363,6 +406,72 @@
                         }
                     }
                 ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/practice/drafts/{questionId}": {
+            "get": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Your saved draft for a question",
+                "operationId": "draft",
+                "parameters": [
+                    {
+                        "name": "questionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Autosave a written-answer draft",
+                "operationId": "saveDraft",
+                "parameters": [
+                    {
+                        "name": "questionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DraftRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
                 "responses": {
                     "200": {
                         "description": "OK"
@@ -1070,7 +1179,7 @@
                     "Academic documents"
                 ],
                 "summary": "Save edits to the draft. Send the version you edited in If-Match.",
-                "operationId": "saveDraft",
+                "operationId": "saveDraft_1",
                 "parameters": [
                     {
                         "name": "id",
@@ -1108,6 +1217,49 @@
                             "*/*": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ExtractionDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/studio/lessons/{lessonId}/variant": {
+            "post": {
+                "tags": [
+                    "Learning Studio"
+                ],
+                "summary": "Explain differently: SIMPLER, MORE_DETAIL, REAL_WORLD, VISUAL, STEP_BY_STEP, ADVANCED or MORE_PRACTICE (needs AI)",
+                "operationId": "variant",
+                "parameters": [
+                    {
+                        "name": "lessonId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VariantRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
                                 }
                             }
                         }
@@ -1444,12 +1596,86 @@
                 }
             }
         },
+        "/api/skills/goals/{id}/roadmap/ai-proposal": {
+            "post": {
+                "tags": [
+                    "My Skill Development"
+                ],
+                "summary": "AI proposes topics for a custom goal (nothing is saved; needs AI configured)",
+                "operationId": "proposal",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RoadmapProposal"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/skills/goals/{id}/roadmap/ai-proposal/accept": {
+            "post": {
+                "tags": [
+                    "My Skill Development"
+                ],
+                "summary": "Save the reviewed proposal as the goal's topics and build the roadmap",
+                "operationId": "acceptProposal",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RoadmapProposal"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SkillRoadmap"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/skills/goals/{id}/placement": {
             "post": {
                 "tags": [
                     "My Skill Development"
                 ],
-                "summary": "Placement check \u2014 not available yet (501 COMING_LATER)",
+                "summary": "Placement check — not available yet (501 COMING_LATER)",
                 "operationId": "placement",
                 "parameters": [
                     {
@@ -1712,7 +1938,14 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "OK"
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TopicSuggestions"
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -1727,6 +1960,295 @@
                 "responses": {
                     "200": {
                         "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/practice/sessions": {
+            "get": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Your recent sessions",
+                "operationId": "recent",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Start a session: LESSON_CHECK (questionIds), PRACTICE, QUIZ, DIAGNOSTIC, RETENTION_CHECK (conceptId), MOCK_EXAM (examId), PYQ_PRACTICE (subjectId)",
+                "operationId": "start",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StartRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/practice/sessions/{id}/questions/{questionId}/solution": {
+            "post": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Show the solution (marks the attempt as assisted)",
+                "operationId": "solution",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "questionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/practice/sessions/{id}/questions/{questionId}/hint": {
+            "post": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "The next hint (counted; off in mock exams)",
+                "operationId": "hint",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "questionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/practice/sessions/{id}/questions/{questionId}/explain-mistake": {
+            "post": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Ask the AI to explain a wrong answer (needs AI)",
+                "operationId": "explain",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "questionId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/practice/sessions/{id}/complete": {
+            "post": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Finish the session and get the results",
+                "operationId": "complete",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/practice/sessions/{id}/answers": {
+            "post": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Answer one question. The response shape depends on the question type",
+                "operationId": "answer",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/practice/code/run": {
+            "post": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Run code once in the sandbox (503 CODE_RUNNER_NOT_CONFIGURED when no runner is set up)",
+                "operationId": "run",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RunRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -1779,6 +2301,220 @@
                             "*/*": {
                                 "schema": {
                                     "$ref": "#/components/schemas/UserResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/content-reports": {
+            "post": {
+                "tags": [
+                    "Learning Studio"
+                ],
+                "summary": "Report a wrong lesson or question",
+                "operationId": "report",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReportRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/connections/suggest": {
+            "post": {
+                "tags": [
+                    "Connections"
+                ],
+                "summary": "AI connection suggestions for one subject (needs AI configured)",
+                "operationId": "suggest",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SuggestRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ConnectionDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/companion/conversations": {
+            "get": {
+                "tags": [
+                    "Companion"
+                ],
+                "operationId": "list_1",
+                "parameters": [
+                    {
+                        "name": "contextType",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "contextId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ConversationDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Companion"
+                ],
+                "operationId": "create_2",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NewConversation"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConversationDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/companion/conversations/{id}/messages": {
+            "get": {
+                "tags": [
+                    "Companion"
+                ],
+                "operationId": "messages",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/MessageDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Companion"
+                ],
+                "operationId": "send",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "stream",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": true
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SendMessage"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            },
+                            "text/event-stream": {
+                                "schema": {
+                                    "type": "object"
                                 }
                             }
                         }
@@ -2441,7 +3177,7 @@
                 "tags": [
                     "Academic documents"
                 ],
-                "operationId": "list_1",
+                "operationId": "list_2",
                 "parameters": [
                     {
                         "name": "type",
@@ -2610,7 +3346,7 @@
                 "tags": [
                     "Academic documents"
                 ],
-                "summary": "Start reading the document in the background; poll GET \u2026/extraction",
+                "summary": "Start reading the document in the background; poll GET …/extraction",
                 "operationId": "extract",
                 "parameters": [
                     {
@@ -3047,6 +3783,104 @@
                 }
             }
         },
+        "/api/studio/lesson-jobs/{jobId}": {
+            "get": {
+                "tags": [
+                    "Learning Studio"
+                ],
+                "summary": "Progress of a lesson being written; READY includes the lesson",
+                "operationId": "job",
+                "parameters": [
+                    {
+                        "name": "jobId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "mode",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/studio/concepts/{conceptId}/lesson": {
+            "get": {
+                "tags": [
+                    "Learning Studio"
+                ],
+                "summary": "The lesson for a topic: curated, your cached AI lesson, or a background job (202) when AI is connected. Without AI: status AI_SETUP_NEEDED.",
+                "operationId": "lesson",
+                "parameters": [
+                    {
+                        "name": "conceptId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "level",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "style",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "mode",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/skills/tracks": {
             "get": {
                 "tags": [
@@ -3153,6 +3987,72 @@
                 }
             }
         },
+        "/api/practice/sessions/{id}": {
+            "get": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "A session with its questions (no answers) and your progress; use it to resume after re-login",
+                "operationId": "get_2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/practice/sessions/{id}/results": {
+            "get": {
+                "tags": [
+                    "Practice and assessment"
+                ],
+                "summary": "Results of a finished session: score, per-topic breakdown, mistakes, next steps",
+                "operationId": "results",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/dashboard": {
             "get": {
                 "tags": [
@@ -3167,6 +4067,61 @@
                             "*/*": {
                                 "schema": {
                                     "$ref": "#/components/schemas/DashboardResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/connections": {
+            "get": {
+                "tags": [
+                    "Connections"
+                ],
+                "operationId": "list_3",
+                "parameters": [
+                    {
+                        "name": "subjectId",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ConnectionDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/companion/overview": {
+            "get": {
+                "tags": [
+                    "Companion"
+                ],
+                "summary": "Panel start state: greeting, links, and whether AI is on",
+                "operationId": "overview",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Overview"
                                 }
                             }
                         }
@@ -3410,7 +4365,7 @@
                 "tags": [
                     "Academic documents"
                 ],
-                "operationId": "get_2",
+                "operationId": "get_3",
                 "parameters": [
                     {
                         "name": "id",
@@ -3581,6 +4536,54 @@
                 }
             }
         },
+        "/api/connections/{id}": {
+            "delete": {
+                "tags": [
+                    "Connections"
+                ],
+                "operationId": "dismiss",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/companion/conversations/{id}": {
+            "delete": {
+                "tags": [
+                    "Companion"
+                ],
+                "operationId": "delete_3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/api/academic/topics/{id}/prerequisites/{prerequisiteId}": {
             "delete": {
                 "tags": [
@@ -3624,6 +4627,25 @@
     },
     "components": {
         "schemas": {
+            "ProgressRequest": {
+                "type": "object",
+                "properties": {
+                    "lastBlockIndex": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "checkpointsPassed": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "completed": {
+                        "type": "boolean"
+                    },
+                    "control": {
+                        "type": "string"
+                    }
+                }
+            },
             "GoalInput": {
                 "type": "object",
                 "properties": {
@@ -3995,6 +5017,14 @@
                     "createdAt": {
                         "type": "string",
                         "format": "date-time"
+                    }
+                }
+            },
+            "DraftRequest": {
+                "type": "object",
+                "properties": {
+                    "content": {
+                        "type": "string"
                     }
                 }
             },
@@ -5234,6 +6264,17 @@
                     }
                 }
             },
+            "VariantRequest": {
+                "type": "object",
+                "properties": {
+                    "control": {
+                        "type": "string"
+                    },
+                    "mode": {
+                        "type": "string"
+                    }
+                }
+            },
             "MilestoneInput": {
                 "type": "object",
                 "properties": {
@@ -5586,6 +6627,185 @@
                     }
                 }
             },
+            "Item": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 0
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "minLength": 0
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "estimatedMinutes": {
+                        "type": "integer",
+                        "format": "int32",
+                        "maximum": 600,
+                        "minimum": 5
+                    },
+                    "prerequisites": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "maxItems": 30,
+                        "minItems": 0
+                    }
+                },
+                "required": [
+                    "title"
+                ]
+            },
+            "ProjectIdea": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 0
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 1000,
+                        "minLength": 0
+                    },
+                    "conceptTitles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "maxItems": 25,
+                        "minItems": 0
+                    }
+                },
+                "required": [
+                    "title"
+                ]
+            },
+            "RoadmapProposal": {
+                "type": "object",
+                "properties": {
+                    "concepts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Item"
+                        },
+                        "maxItems": 40,
+                        "minItems": 0
+                    },
+                    "projects": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProjectIdea"
+                        },
+                        "maxItems": 5,
+                        "minItems": 0
+                    }
+                }
+            },
+            "TopicSuggestion": {
+                "type": "object",
+                "properties": {
+                    "conceptId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "confidence": {
+                        "type": "number",
+                        "format": "double"
+                    }
+                }
+            },
+            "TopicSuggestions": {
+                "type": "object",
+                "properties": {
+                    "suggestions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TopicSuggestion"
+                        }
+                    },
+                    "note": {
+                        "type": "string"
+                    }
+                }
+            },
+            "StartRequest": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    },
+                    "conceptId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "subjectId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "examId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "questionIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    "count": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "timeLimitMinutes": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "AnswerRequest": {
+                "type": "object",
+                "properties": {
+                    "questionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "response": {
+                        "$ref": "#/components/schemas/JsonNode"
+                    },
+                    "timeSpentMs": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "JsonNode": {},
+            "RunRequest": {
+                "type": "object",
+                "properties": {
+                    "questionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "source": {
+                        "type": "string"
+                    },
+                    "stdin": {
+                        "type": "string"
+                    }
+                }
+            },
             "ChangePasswordRequest": {
                 "type": "object",
                 "properties": {
@@ -5649,6 +6869,139 @@
                         "minLength": 1
                     }
                 }
+            },
+            "ReportRequest": {
+                "type": "object",
+                "properties": {
+                    "targetType": {
+                        "type": "string"
+                    },
+                    "targetId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reason": {
+                        "type": "string"
+                    }
+                }
+            },
+            "SuggestRequest": {
+                "type": "object",
+                "properties": {
+                    "subjectId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "subjectId"
+                ]
+            },
+            "ConnectionDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "source": {
+                        "type": "string"
+                    },
+                    "relation": {
+                        "type": "string"
+                    },
+                    "rationale": {
+                        "type": "string"
+                    },
+                    "trackId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "trackTitle": {
+                        "type": "string"
+                    },
+                    "subjectId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                }
+            },
+            "NewConversation": {
+                "type": "object",
+                "properties": {
+                    "domain": {
+                        "type": "string",
+                        "pattern": "ACADEMIC|SKILL|GENERAL"
+                    },
+                    "contextType": {
+                        "type": "string",
+                        "pattern": "GENERAL|CONCEPT|QUESTION|EXAM|GOAL|DOCUMENT"
+                    },
+                    "contextId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                }
+            },
+            "ConversationDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "domain": {
+                        "type": "string"
+                    },
+                    "contextType": {
+                        "type": "string"
+                    },
+                    "contextId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "PageContext": {
+                "type": "object",
+                "properties": {
+                    "section": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 0
+                    },
+                    "path": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 0
+                    },
+                    "gradedAttemptActive": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "SendMessage": {
+                "type": "object",
+                "properties": {
+                    "content": {
+                        "type": "string",
+                        "maxLength": 4000,
+                        "minLength": 0
+                    },
+                    "page": {
+                        "$ref": "#/components/schemas/PageContext"
+                    }
+                },
+                "required": [
+                    "content"
+                ]
             },
             "NewRegulation": {
                 "type": "object",
@@ -6949,6 +8302,68 @@
                     },
                     "verificationStatus": {
                         "type": "string"
+                    }
+                }
+            },
+            "Overview": {
+                "type": "object",
+                "properties": {
+                    "aiAvailable": {
+                        "type": "boolean"
+                    },
+                    "greeting": {
+                        "type": "string"
+                    },
+                    "notice": {
+                        "type": "string"
+                    },
+                    "links": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/QuickLink"
+                        }
+                    },
+                    "chips": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "QuickLink": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    }
+                }
+            },
+            "MessageDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "role": {
+                        "type": "string"
+                    },
+                    "content": {
+                        "type": "string"
+                    },
+                    "actions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Action"
+                        }
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
                     }
                 }
             },

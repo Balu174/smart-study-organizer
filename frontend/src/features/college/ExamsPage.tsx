@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
+import { studioApi } from '@/lib/api/studio';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Plus, Target } from 'lucide-react';
 import {
@@ -133,6 +134,7 @@ export default function ExamsPage() {
                 </div>
                 <div className="row">
                   {e.status === 'UPCOMING' && <ButtonLink to={`/app/college/exams/${e.id}/plan`} size="sm">Open plan</ButtonLink>}
+                  {e.status === 'UPCOMING' && <MockExamButton examId={e.id} />}
                   <Button variant="secondary" size="sm" onClick={() => setEditing(e)}>Edit</Button>
                   {e.status === 'UPCOMING'
                     ? <Button variant="ghost" size="sm" onClick={() => setStatus(e, 'DONE')}>Mark as done</Button>
@@ -147,5 +149,23 @@ export default function ExamsPage() {
       {adding && <ExamDialog open={adding} onOpenChange={(o) => { setAdding(o); if (!o) setParams({}, { replace: true }); }} />}
       {editing && <ExamDialog open onOpenChange={(o) => !o && setEditing(null)} exam={editing} />}
     </div>
+  );
+}
+
+/** Starts a timed mock exam from this exam's pattern, using the questions in your bank for its subject. */
+function MockExamButton({ examId }: { examId: string }) {
+  const nav = useNavigate();
+  const [busy, setBusy] = useState(false);
+  return (
+    <Button variant="secondary" size="sm" loading={busy} onClick={async () => {
+      setBusy(true);
+      try {
+        const s = await studioApi.start({ type: 'MOCK_EXAM', examId });
+        nav(`/app/learn/session/${s.id}`);
+      } catch (err) {
+        toast.error(errorMessage(err));
+        setBusy(false);
+      }
+    }}>Mock exam</Button>
   );
 }

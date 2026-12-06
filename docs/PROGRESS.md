@@ -3,9 +3,9 @@
 > Next session: read `docs/MASTER_PROMPT.md`, this file, and `docs/DECISIONS.md` first, then continue.
 
 ## Current phase
-**Phase 3 — Personal AI Companion and AI tutor: COMPLETE (2026-12-06).**
-Next: **Phase 4 — AI Learning Studio** (built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI tests are
-reported as not executed because no key is used during the build).
+**Phase 4 — AI Learning Studio (lessons, practice and assessment): COMPLETE (2026-12-06).**
+Next: **Phase 5 — Adaptive learning and mastery engine** (it listens to `AttemptGradedEvent`, which Phase 4 already publishes).
+Built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI tests and the live Judge0 test are reported as **not executed**.
 
 ## Toolchain (checked 2026-12-05, cloud session)
 | Tool | Version | Notes |
@@ -17,6 +17,51 @@ reported as not executed because no key is used during the build).
 | Docker / Compose | 29.9.3 / v5.7.1 | ✅ daemon must be started manually in this environment (`dockerd`) |
 | Playwright Chromium | pre-installed (`/opt/pw-browsers`), `@playwright/test` pinned to 1.63.0 | ✅ no browser download needed |
 | Network | Maven Central ✅, npm ✅, Docker Hub ✅ · `start.spring.io` ❌ blocked (HTTP 403 from the proxy) — not needed, the pom was written by hand | |
+
+## Phase 4 deliverables
+| Item | Status | Where |
+|---|---|---|
+| Migration V9 (lessons, lesson_jobs, lesson_progress, practice_sessions, attempts, answer_drafts) | ✅ | `db/migration/V9__studio_assessment.sql` |
+| Evaluators (MCQ with misconception tags, multi-select partial credit, true/false, fill-blank, numerical with tolerance/units/×10 slip, ordering, journal entry, rubric, code) | ✅ | `practice/eval/` (E-53, E-54) |
+| Lessons: curated first, then your cached AI lesson, then a background AI job; "AI lessons need setup" with no AI; teaching strategy per subject category; validator; exam mode; variants; progress; reports | ✅ | `studio/` (E-52) |
+| Practice engine: LESSON_CHECK, PRACTICE, QUIZ, DIAGNOSTIC, RETENTION_CHECK, MOCK_EXAM, PYQ_PRACTICE; adaptive difficulty, unseen first, no repeats within 24 h, application items; hints, solutions, resume, drafts, results with per-topic breakdown and next steps | ✅ | `practice/` (E-55, E-57, E-58) |
+| Written-answer feedback: AI proposes per-criterion scores, Java clamps; labelled estimate; self-evaluation fallback | ✅ (stub) | `WrittenFeedbackService` |
+| Code runner: Judge0 over REST + disabled runner; "not executed" is always visible | ✅ interface, ⏭️ live Judge0 not executed | `practice/code/` (E-56) |
+| Curated content: Python 9 lessons / 65 questions + 3 more topics with questions; Excel 6 lessons / 30 questions | ✅ | `seed/studio-content.json`, `StudioSeedLoader` (E-59) |
+| Studio UI: lesson page (KaTeX, Mermaid, tables, controls), every question type, hints/solution/feedback, session page with exam timer, results, Learn home, entry points (topics, roadmap items, tracks, exams) | ✅ | `frontend/src/features/studio` (E-60) |
+| AI question generation (`generate-similar`, per-concept) | ⏭️ still "Coming later" (E-51) | — |
+| Demo-profile Financial Accounting lessons | ⏭️ not written (would need invented accounting content) | E-59 |
+
+## Acceptance criteria (Phase 4)
+| Criterion | Result | Evidence |
+|---|---|---|
+| Curated lesson works with no AI; questions never carry their answers | ✅ | `StudioIntegrationTest.curatedLessonIsServed…`, e2e "curated lesson, inline check, practice session" |
+| No AI → "AI lessons need setup", no fake lesson, practice still available | ✅ | `NoAiIntegrationTest.withoutAiThereIsNoPretendLesson…`, e2e, Vitest |
+| AI lessons are background jobs, cached, private per student; variants cached | ✅ (stub) | `aiLessonIsAJobPrivateToTheStudentAndVariantsAreCached` |
+| Grading, hints counted, misconception category, resume, one answer per question, other students get 404 | ✅ | `sessionGradesHintsRevealsAndResumes` |
+| Written answers: AI scores clamped and labelled; self-evaluation fallback | ✅ (stub) | `aiMarkingIsClampedAndLabelledAnEstimate`, `whenAiCannotMarkTheStudentSelfEvaluates…`, Vitest |
+| Code without a runner is self-checked and labelled "not executed"; hidden tests not exposed | ✅ | `codeWithoutARunnerIsSelfCheckedAndLabelledNotExecuted` |
+| Mock exam: timer, no hints/solutions/feedback until finished | ✅ | `mockExamHidesFeedbackAndHintsUntilFinished`, Vitest |
+| Evaluators correct on edge cases | ✅ | `EvaluatorsTest` |
+| Keyboard accessible, fits 360 px, axe clean | ✅ | e2e 360 px test + axe on lesson, practice, results |
+| Live AI marking / live Judge0 | ⏭️ **not executed** | no key / no Judge0 server during the build |
+
+## Tests executed for Phase 4 (all run and seen to pass on 2026-12-06)
+| Suite | Command | Result |
+|---|---|---|
+| Backend unit + integration | `cd backend && ./mvnw -q -o verify` | **183 run, 0 failures, 0 errors, 1 skipped** (the live Judge0 test) — exit 0 |
+| Frontend unit/component | `npm test -- --run` | **44 passed** (13 files) |
+| Lint / type check | `npm run lint`, `npm run typecheck` | 0 errors, 0 warnings |
+| Build + budget | `npm run build && npm run size` | initial load **180.4 KB gzipped** (budget 250 KB); KaTeX, Mermaid and CodeMirror are separate lazy chunks |
+| End-to-end (Playwright + axe, real backend + DB, `AI_PROVIDER=none`) | `npx playwright test --trace off` | **22 passed** (11 tests × desktop and Pixel 7) |
+| OpenAPI export | `GET /v3/api-docs` → `docs/api/openapi.json` | 99 paths |
+| Live AI tests, live Judge0 test | — | **not executed** |
+
+## Known issues / notes (Phase 4)
+- The seeded lessons and questions were written for this build; a teacher should review them before real use. Coding solutions were run against their own tests when the content was generated.
+- Without a code runner, a coding answer is scored by the student's own self-check (shown as "not executed").
+- Mastery, spaced review and the dashboard "next step" do not use attempts yet — that is Phase 5.
+- Mermaid is a large lazy chunk (loaded only on lessons that contain a diagram).
 
 ## Phase 3 deliverables
 | Item | Status | Where |

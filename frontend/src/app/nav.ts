@@ -1,5 +1,5 @@
 import {
-  LayoutDashboard, GraduationCap, Sprout, Network, Library, LineChart, Award, Settings, LifeBuoy, Clock,
+  LayoutDashboard, GraduationCap, Sprout, BookOpen, Network, Library, LineChart, Award, Settings, LifeBuoy, Clock,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -17,6 +17,7 @@ export const PRIMARY_NAV: NavItem[] = [
   { to: '/app', label: 'Dashboard', Icon: LayoutDashboard, end: true },
   { to: '/app/college', label: 'College Learning', Icon: GraduationCap, section: 'college' },
   { to: '/app/skills', label: 'My Skills', Icon: Sprout, section: 'skills' },
+  { to: '/app/learn', label: 'Learn', Icon: BookOpen },
 ];
 
 /** Areas that arrive in later build phases. Kept visible (honestly labelled) so the map of the app is clear. */

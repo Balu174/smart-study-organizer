@@ -61,7 +61,10 @@ function ItemRow({ item, onChanged }: { item: RoadmapItem; onChanged: () => Prom
           </div>
         </div>
       </div>
-      {status === 'PENDING' && <Button variant="ghost" size="sm" disabled={busy} onClick={() => set('SKIPPED')}>Skip</Button>}
+      <div className="row">
+        {item.conceptId && status === 'PENDING' && <ButtonLink size="sm" variant="secondary" to={`/app/learn/${item.conceptId}`}>Learn</ButtonLink>}
+        {status === 'PENDING' && <Button variant="ghost" size="sm" disabled={busy} onClick={() => set('SKIPPED')}>Skip</Button>}
+      </div>
     </li>
   );
 }
