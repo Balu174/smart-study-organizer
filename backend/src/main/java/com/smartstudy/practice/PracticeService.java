@@ -525,6 +525,8 @@ public class PracticeService {
                 }
             }
             repo.completeSession(sessionId, "COMPLETED", score, max);
+            events.publishEvent(new com.smartstudy.motivation.LearningActionEvent(userId, "SESSION_COMPLETED", s.domain(), sessionId,
+                    null, s.type()));
         }
         return results(userId, sessionId);
     }

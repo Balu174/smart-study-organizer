@@ -32,8 +32,11 @@ public class SkillService {
     private final SkillRepository skills;
     private final SkillRoadmapService roadmaps;
     private final UserCalendar calendar;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
-    public SkillService(SkillRepository skills, SkillRoadmapService roadmaps, UserCalendar calendar) {
+    public SkillService(SkillRepository skills, SkillRoadmapService roadmaps, UserCalendar calendar,
+                        org.springframework.context.ApplicationEventPublisher events) {
+        this.events = events;
         this.skills = skills;
         this.roadmaps = roadmaps;
         this.calendar = calendar;
@@ -76,6 +79,9 @@ public class SkillService {
         validate(userId, in);
         String status = in.status() == null ? before.status() : in.status();
         skills.updateGoal(userId, id, in, status);
+        if ("COMPLETED".equals(status) && !"COMPLETED".equals(before.status())) {
+            events.publishEvent(new com.smartstudy.motivation.LearningActionEvent(userId, "GOAL_COMPLETED", "SKILL", id, null, null));
+        }
         String note = null;
         if ("ACTIVE".equals(status)) {
             if (before.weeklyMinutes() != in.weeklyMinutes()) {

@@ -39,10 +39,12 @@ public class GapService {
     private final QuestionBank bank;
     private final PracticeRepository practice;
     private final tools.jackson.databind.json.JsonMapper mapper;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     public GapService(GapRepository gaps, ConceptRepository concepts, QuestionBank bank, PracticeRepository practice,
-                      tools.jackson.databind.json.JsonMapper mapper) {
+                      tools.jackson.databind.json.JsonMapper mapper, org.springframework.context.ApplicationEventPublisher events) {
         this.mapper = mapper;
+        this.events = events;
         this.gaps = gaps;
         this.concepts = concepts;
         this.bank = bank;
@@ -189,6 +191,8 @@ public class GapService {
                 if (acc >= PASS) {
                     gaps.update(userId, id, "RESOLVED", 7, g.gapConceptId(), g.diagnosticSessionId(), g.remediationSessionId(),
                             g.reassessmentSessionId(), findings);
+                    events.publishEvent(new com.smartstudy.motivation.LearningActionEvent(userId, "GAP_RESOLVED", null, id,
+                            g.targetConceptId(), null));
                 } else {
                     findings.put("reassessFailed", true);
                     gaps.update(userId, id, g.status(), 5, g.gapConceptId(), g.diagnosticSessionId(), g.remediationSessionId(),

@@ -28,9 +28,11 @@ public class ProjectService {
     private final TemplateProjects templates;
     private final SkillRoadmapService roadmaps;
     private final RoadmapRepository roadmapRepo;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     public ProjectService(ProjectRepository projects, TemplateProjects templates, SkillRoadmapService roadmaps,
-                          RoadmapRepository roadmapRepo) {
+                          RoadmapRepository roadmapRepo, org.springframework.context.ApplicationEventPublisher events) {
+        this.events = events;
         this.projects = projects;
         this.templates = templates;
         this.roadmaps = roadmaps;
@@ -118,6 +120,8 @@ public class ProjectService {
             newly = projects.complete(milestoneId);
             if (newly) {
                 roadmapRepo.completeMilestoneItems(milestoneId);
+                events.publishEvent(new com.smartstudy.motivation.LearningActionEvent(userId, "MILESTONE_COMPLETED", "SKILL", milestoneId,
+                        null, null));
                 if (projects.milestones(p.id()).stream().allMatch(x -> "COMPLETED".equals(x.status()))) {
                     projects.setStatus(userId, p.id(), "COMPLETED");
                 }

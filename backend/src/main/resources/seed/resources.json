@@ -1,0 +1,77 @@
+{
+ "note": "Curated catalogue. Only well-known, stable public pages are listed, never specific videos. The author had no web access while building, so every entry is NEEDS_REVIEW until an admin opens the link and reviews it.",
+ "resources": [
+  {
+   "key": "res-python-tutorial",
+   "type": "WEBSITE",
+   "title": "The Python Tutorial (official documentation)",
+   "url": "https://docs.python.org/3/tutorial/",
+   "provider": "Python Software Foundation",
+   "description": "The official step-by-step tutorial that comes with the Python documentation.",
+   "level": "BEGINNER",
+   "styles": ["STEP_BY_STEP", "THEORY"],
+   "trackKey": "python-fundamentals",
+   "note": "Official Python documentation address; stable for years. Not opened during the build (no web access) - admin to confirm."
+  },
+  {
+   "key": "res-python-getting-started",
+   "type": "WEBSITE",
+   "title": "Python for Beginners (python.org)",
+   "url": "https://www.python.org/about/gettingstarted/",
+   "provider": "Python Software Foundation",
+   "description": "The Python website's own starting point: installing Python and finding beginner material.",
+   "level": "BEGINNER",
+   "styles": ["CONCISE"],
+   "trackKey": "python-fundamentals",
+   "note": "Page on the official python.org site. Not opened during the build - admin to confirm."
+  },
+  {
+   "key": "res-cs50p",
+   "type": "ONLINE_COURSE",
+   "title": "CS50's Introduction to Programming with Python (Harvard)",
+   "url": "https://cs50.harvard.edu/python/",
+   "provider": "Harvard CS50",
+   "description": "A free university-style course with lectures, notes and problem sets.",
+   "level": "BEGINNER",
+   "styles": ["VISUAL", "STEP_BY_STEP"],
+   "trackKey": "python-fundamentals",
+   "note": "Course home page on cs50.harvard.edu. Not opened during the build - admin to confirm."
+  },
+  {
+   "key": "res-excel-support",
+   "type": "WEBSITE",
+   "title": "Microsoft Excel help and learning",
+   "url": "https://support.microsoft.com/excel",
+   "provider": "Microsoft",
+   "description": "Microsoft's own help centre for Excel: formulas, functions and training.",
+   "level": "BEGINNER",
+   "styles": ["STEP_BY_STEP", "VISUAL"],
+   "trackKey": "excel-for-finance",
+   "note": "Official Microsoft support address. Not opened during the build - admin to confirm."
+  },
+  {
+   "key": "res-khan-statistics",
+   "type": "ONLINE_COURSE",
+   "title": "Statistics and probability (Khan Academy)",
+   "url": "https://www.khanacademy.org/math/statistics-probability",
+   "provider": "Khan Academy",
+   "description": "Free lessons and practice on describing data, probability and inference.",
+   "level": "BEGINNER",
+   "styles": ["VISUAL", "STEP_BY_STEP"],
+   "trackKey": "data-analytics-basics",
+   "note": "Course section on khanacademy.org. Not opened during the build - admin to confirm."
+  },
+  {
+   "key": "res-freecodecamp",
+   "type": "INTERACTIVE",
+   "title": "freeCodeCamp learning curriculum",
+   "url": "https://www.freecodecamp.org/learn",
+   "provider": "freeCodeCamp",
+   "description": "Free, hands-on coding lessons in the browser.",
+   "level": "BEGINNER",
+   "styles": ["EXAMPLES", "STEP_BY_STEP"],
+   "trackKey": "technology-essentials",
+   "note": "Learning page on freecodecamp.org. Not opened during the build - admin to confirm."
+  }
+ ]
+}

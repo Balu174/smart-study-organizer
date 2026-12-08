@@ -62,6 +62,12 @@ public class ExamPlanService {
     private final ExamPlanner planner;
     private final JsonMapper mapper;
     private final int sprintThresholdDays;
+    private org.springframework.context.ApplicationEventPublisher events;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    void setEvents(org.springframework.context.ApplicationEventPublisher events) {
+        this.events = events;
+    }
 
     public ExamPlanService(RoadmapRepository roadmaps, PlannerInputsRepository inputs, ExamService exams, ExamRepository examRepo,
                            UserService users, UserCalendar calendar, ExamPlanner planner, JsonMapper mapper,
@@ -228,6 +234,10 @@ public class ExamPlanService {
             throw ValidationException.forField("status", "A missed session can be marked done or skipped, not pending.");
         }
         roadmaps.updateItem(itemId, status, patch.actualMinutes());
+        if ("DONE".equals(status) && !"DONE".equals(item.status()) && events != null) {
+            events.publishEvent(new com.smartstudy.motivation.LearningActionEvent(userId, "PLAN_ITEM_DONE",
+                    roadmaps.find(userId, item.roadmapId()).map(r -> r.domain()).orElse(null), itemId, item.conceptId(), null));
+        }
         ChangeRow change = null;
         RoadmapRow r = roadmaps.find(userId, item.roadmapId()).orElseThrow();
         if (patch.actualMinutes() != null && item.conceptId() != null && "ACADEMIC".equals(r.domain()) && "ACTIVE".equals(r.status())
