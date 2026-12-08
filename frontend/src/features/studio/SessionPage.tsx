@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Timer } from 'lucide-react';
 import { Alert, Badge, Button, ButtonLink, Card, ErrorState, PageSkeleton, ProgressBar } from '@/design-system/components';
@@ -46,6 +46,9 @@ function Timer_({ deadline, onTimeUp }: { deadline: string; onTimeUp: () => void
 }
 
 function ResultsView({ r, session }: { r: SessionResults; session?: PracticeSession }) {
+  const [sp] = useSearchParams();
+  const back = sp.get('returnTo');
+  const returnTo = back && /^\/app\/gaps\/[\w-]+$/.test(back) ? back : null;
   const cats = Object.entries(r.errorCategories);
   return (
     <div className="stack">
@@ -112,7 +115,9 @@ function ResultsView({ r, session }: { r: SessionResults; session?: PracticeSess
         </ol>
       </Card>
       <div className="row-wrap">
-        {r.conceptId && <ButtonLink to={`/app/learn/${r.conceptId}/practice`}>Practise again</ButtonLink>}
+        {returnTo && <ButtonLink to={returnTo}>Back to the gap check</ButtonLink>}
+        {r.conceptId && !returnTo && <ButtonLink to={`/app/learn/${r.conceptId}/practice`}>Practise again</ButtonLink>}
+        {r.conceptId && <ButtonLink variant="secondary" to={`/app/concepts/${r.conceptId}`}>Your progress on this topic</ButtonLink>}
         <ButtonLink variant="secondary" to="/app/learn">Back to Learn</ButtonLink>
       </div>
     </div>

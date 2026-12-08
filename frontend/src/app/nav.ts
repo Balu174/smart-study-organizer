@@ -18,13 +18,13 @@ export const PRIMARY_NAV: NavItem[] = [
   { to: '/app/college', label: 'College Learning', Icon: GraduationCap, section: 'college' },
   { to: '/app/skills', label: 'My Skills', Icon: Sprout, section: 'skills' },
   { to: '/app/learn', label: 'Learn', Icon: BookOpen },
+  { to: '/app/maps', label: 'Knowledge Maps', Icon: Network },
+  { to: '/app/progress', label: 'Progress', Icon: LineChart },
 ];
 
 /** Areas that arrive in later build phases. Kept visible (honestly labelled) so the map of the app is clear. */
 export const LATER_NAV: NavItem[] = [
-  { to: '/app/maps', label: 'Knowledge Maps', Icon: Network, later: true },
   { to: '/app/resources', label: 'Resources', Icon: Library, later: true },
-  { to: '/app/progress', label: 'Progress', Icon: LineChart, later: true },
   { to: '/app/achievements', label: 'Achievements', Icon: Award, later: true },
 ];
 

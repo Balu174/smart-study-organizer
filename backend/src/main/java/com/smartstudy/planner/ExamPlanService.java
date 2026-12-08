@@ -288,13 +288,16 @@ public class ExamPlanService {
                 continue;
             }
             double w = sel.weights.getOrDefault(t.unitId(), 1.0);
-            double r = Readiness.topic(t.masteryScore(), null);   // exam-style attempts arrive with the practice engine
-            topics.add(new TopicReadiness(t.id(), t.title(), t.unitNumber(), w, pct(t.masteryScore()), pct(r), 0, t.state()));
+            double r = Readiness.topic(t.masteryScore(), t.examStyle());
+            topics.add(new TopicReadiness(t.id(), t.title(), t.unitNumber(), w, pct(t.masteryScore()), pct(r),
+                    t.examStyle() == null ? null : pct(t.examStyle()), t.state()));
             ready.add(new Readiness.Weighted(w, r));
             mastery.add(new Readiness.Weighted(w, t.masteryScore()));
         }
-        return new ReadinessDto(examId, pct(Readiness.weightedAverage(ready)), pct(Readiness.weightedAverage(mastery)),
-                sel.weightsAssumed, Readiness.NOTE, topics);
+        int readiness = pct(Readiness.weightedAverage(ready));
+        int masteryPct = pct(Readiness.weightedAverage(mastery));
+        roadmaps.recordReadiness(userId, examId, calendar.today(userId), readiness, masteryPct);
+        return new ReadinessDto(examId, readiness, masteryPct, sel.weightsAssumed, Readiness.NOTE, topics);
     }
 
     // ------------------------------------------------------------------ inputs
@@ -373,7 +376,8 @@ public class ExamPlanService {
             Set<UUID> pre = new HashSet<>(sel.prerequisites.getOrDefault(t.id(), Set.of()));
             pre.retainAll(planned);
             concepts.add(new PlanConcept(t.id(), t.title(), t.unitId(), t.unitNumber(), t.unitTitle(), t.orderIndex(),
-                    (int) Math.round(t.estimatedMinutes() * slower.getOrDefault(t.id(), 1.0)), t.state(), t.masteryScore(), null,
+                    (int) Math.round(t.estimatedMinutes() * slower.getOrDefault(t.id(), 1.0)
+                            * com.smartstudy.mastery.AdaptationRules.paceFactor(t.pace())), t.state(), t.masteryScore(), null,
                     sel.weights.getOrDefault(t.unitId(), 1.0),
                     foundations.containsKey(t.id()), foundations.get(t.id()), pre, done.getOrDefault(t.id(), 0)));
         }

@@ -150,6 +150,41 @@ public class RoadmapRepository {
                 INSERT INTO roadmap_items (roadmap_id, concept_id, activity_type, title, scheduled_date, estimated_minutes,
                     order_index, priority, status, is_foundation, reason, project_milestone_id)
                 VALUES (:r, :c, :t, :title, :d, :m, :o, :p, :s, :f, :why, :pm)""", batch);
+        markPlanned(roadmapId);
+    }
+
+    /** M.13: a NOT_STARTED topic that appears in an active plan becomes UPCOMING (with an explanation row). */
+    void markPlanned(UUID roadmapId) {
+        var p = Map.of("r", roadmapId);
+        jdbc.update("""
+                INSERT INTO concept_mastery (user_id, concept_id, domain)
+                SELECT DISTINCT r.user_id, i.concept_id, c.domain FROM roadmap_items i JOIN roadmaps r ON r.id = i.roadmap_id
+                JOIN concepts c ON c.id = i.concept_id
+                WHERE i.roadmap_id = :r AND r.status = 'ACTIVE' AND c.domain = r.domain ON CONFLICT DO NOTHING""", p);
+        jdbc.update("""
+                WITH changed AS (
+                    UPDATE concept_mastery m SET state = 'UPCOMING', version = m.version + 1, updated_at = now()
+                    FROM roadmaps r WHERE r.id = :r AND r.status = 'ACTIVE' AND m.user_id = r.user_id AND m.state = 'NOT_STARTED'
+                      AND m.concept_id IN (SELECT concept_id FROM roadmap_items WHERE roadmap_id = :r AND concept_id IS NOT NULL)
+                    RETURNING m.user_id, m.concept_id, m.mastery_score)
+                INSERT INTO mastery_events (user_id, concept_id, event_type, score_before, score_after, state_before, state_after, explanation)
+                SELECT user_id, concept_id, 'STATE_CHANGE', mastery_score, mastery_score, 'NOT_STARTED', 'UPCOMING', 'This topic is in your plan.'
+                FROM changed""", p);
+    }
+
+    public record ConceptSlot(UUID roadmapId, String domain, UUID examId, UUID goalId, String conceptTitle, boolean futurePending, boolean pastSlot) {}
+
+    /** Active roadmaps that schedule the concept, with whether it still has future sessions and whether a slot has passed. */
+    public List<ConceptSlot> activeWithConcept(UUID userId, UUID conceptId, LocalDate today) {
+        return jdbc.query("""
+                SELECT r.id, r.domain, r.exam_id, r.goal_id, c.title,
+                       bool_or(i.status IN ('PENDING', 'DEPRIORITISED') AND i.scheduled_date >= :today) AS fut,
+                       bool_or(i.scheduled_date < :today) AS past
+                FROM roadmaps r JOIN roadmap_items i ON i.roadmap_id = r.id JOIN concepts c ON c.id = i.concept_id
+                WHERE r.user_id = :u AND r.status = 'ACTIVE' AND i.concept_id = :c GROUP BY r.id, c.title""",
+                new MapSqlParameterSource("u", userId).addValue("c", conceptId).addValue("today", Date.valueOf(today)),
+                (rs, i) -> new ConceptSlot(rs.getObject(1, UUID.class), rs.getString(2), rs.getObject(3, UUID.class), rs.getObject(4, UUID.class),
+                        rs.getString(5), rs.getBoolean(6), rs.getBoolean(7)));
     }
 
     public int deleteReplaceable(UUID roadmapId) {
@@ -229,5 +264,14 @@ public class RoadmapRepository {
         jdbc.update("""
                 UPDATE plan_changes SET accepted = false, decided_at = now()
                 WHERE roadmap_id = :r AND requires_acceptance AND accepted IS NULL""", Map.of("r", roadmapId));
+    }
+
+    /** One readiness value per exam per day (M.20 readiness history); the latest computation of the day wins. */
+    public void recordReadiness(UUID userId, UUID examId, LocalDate day, int readiness, int mastery) {
+        jdbc.update("""
+                INSERT INTO exam_readiness_history (user_id, exam_id, day, readiness, mastery) VALUES (:u, :e, :d, :r, :m)
+                ON CONFLICT (user_id, exam_id, day) DO UPDATE SET readiness = :r, mastery = :m""",
+                new MapSqlParameterSource("u", userId).addValue("e", examId).addValue("d", Date.valueOf(day)).addValue("r", readiness)
+                        .addValue("m", mastery));
     }
 }

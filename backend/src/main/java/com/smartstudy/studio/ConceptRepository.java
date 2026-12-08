@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class ConceptRepository {
 
-    static final String VISIBLE = """
+    public static final String VISIBLE = """
             (  (c.domain = 'SKILL' AND (c.owner_user_id = :u OR EXISTS (SELECT 1 FROM skill_tracks t WHERE t.id = c.skill_track_id AND (t.curated OR t.owner_user_id = :u))))
             OR (c.domain = 'ACADEMIC' AND EXISTS (
                   SELECT 1 FROM units un JOIN subjects s ON s.id = un.subject_id JOIN curricula cu ON cu.id = s.curriculum_id

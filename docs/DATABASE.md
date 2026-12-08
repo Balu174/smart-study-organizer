@@ -28,7 +28,7 @@ updated when migrations land. Columns marked † are additions to the spec's min
 | `V7__ai_companion.sql` | 3 | conversations, messages, ai_usage_log, ai_daily_usage |
 | `V8__connection_subject.sql` | 3 | `concept_connections.academic_subject_id` + unique index for AI suggestions |
 | `V9__studio_assessment.sql` | 4 ✅ | lessons (curated / AI / AI variant), lesson_jobs, lesson_progress, practice_sessions, attempts, answer_drafts |
-| `V10__adaptive.sql` | 5 | adaptation_decisions, gap_diagnoses |
+| `V10__adaptive.sql` ✅ | 5 | adaptation_decisions, gap_diagnoses, exam_readiness_history†; concept_mastery adds new_question_successes†, retention_passed_at†, application_misses†, difficulty_preference†, explanation_style†; mastery_events.attempt_id FK |
 | `V11__motivation_resources.sql` | 6 | xp_ledger, daily_activity, streaks, badges, user_badges, missions, weekly_goals, resources, resource_links, resource_feedback, dashboard_item_states† |
 
 Renumbering note (Phase 1, 2026-12-05): `learning_goals` moved into V2 and `companion_settings` into its own V3
@@ -99,7 +99,8 @@ Applied migrations are never edited; fixes go in new migrations.
 | `concept_mastery` | user_id, concept_id, domain† (denormalised for fast per-section queries), state CHECK(…7), mastery_score numeric(4,3), graded_attempts, distinct_question_types, question_types_seen† text[], application_successes, sessions_with_evidence, evidence_days† int, last_evidence_at, demonstrated_at, mastered_at, next_review_at, review_interval_days, consecutive_correct, consecutive_incorrect, last_error_category, pace_level −2..2, student_pace_override null, version; PK(user_id, concept_id); index (user_id, domain, state) |
 | `mastery_events` | id, user_id, concept_id, event_type, attempt_id null, outcome, score_before, score_after, state_before, state_after, explanation, created_at |
 | `adaptation_decisions` | id, user_id, concept_id, decision CHECK(…8), reason_code, reason_text, applied, student_overridden, created_at |
-| `gap_diagnoses` | id, user_id, target_concept_id, status CHECK(IN_PROGRESS,GAP_FOUND,NO_GAP,RESOLVED), step† int (1–7), suspected_prerequisite_ids uuid[], confirmed_gap_concept_id, diagnostic_session_id†, remediation_session_id, reassessment_session_id†, created_at, updated_at |
+| `gap_diagnoses` | id, user_id, target_concept_id, status CHECK(IN_PROGRESS,GAP_FOUND,NO_GAP,RESOLVED), step† int (1–7), trigger_source† CHECK(STUDENT,ADAPTIVE_RULE), suspected_prerequisite_ids uuid[], confirmed_gap_concept_id, diagnostic_session_id†, remediation_session_id, reassessment_session_id†, findings† jsonb, created_at, updated_at |
+| `exam_readiness_history`† | user_id, exam_id, day, readiness, mastery — PK (user_id, exam_id, day); one value per exam per day for the Progress page |
 
 ### 3.7 Goals, roadmaps, projects
 | Table | Columns |

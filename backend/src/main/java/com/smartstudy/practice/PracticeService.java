@@ -157,7 +157,9 @@ public class PracticeService {
 
     /** Adaptive by default: the recent accuracy on this topic moves the target difficulty between 1 and 4. */
     int targetDifficulty(UUID userId, UUID conceptId, StartRequest req) {
-        return repo.recentAccuracy(userId, conceptId, 10).map(a -> a >= 0.85 ? 4 : a >= 0.65 ? 3 : a >= 0.4 ? 2 : 1).orElse(2);
+        int base = repo.recentAccuracy(userId, conceptId, 10).map(a -> a >= 0.85 ? 4 : a >= 0.65 ? 3 : a >= 0.4 ? 2 : 1).orElse(2);
+        // The student's own choice ("easier/harder", "go slower/faster") wins over the system's estimate.
+        return Math.max(1, Math.min(5, base + repo.difficultyShift(userId, conceptId)));
     }
 
     /** Unseen first, then nearest to the target difficulty; recently seen ones last; at least one application item when there are 3+. */

@@ -56,9 +56,11 @@ public class LessonService {
     private final TaskExecutor executor;
     private final TransactionTemplate tx;
     private final JsonMapper mapper;
+    private final com.smartstudy.mastery.MasteryService mastery;
 
     public LessonService(ConceptRepository concepts, LessonRepository lessons, QuestionBank bank, AiGateway gateway, PromptTemplates prompts,
-                         @Qualifier(JobsConfig.JOBS_EXECUTOR) TaskExecutor executor, TransactionTemplate tx, JsonMapper mapper) {
+                         @Qualifier(JobsConfig.JOBS_EXECUTOR) TaskExecutor executor, TransactionTemplate tx, JsonMapper mapper,
+                         com.smartstudy.mastery.MasteryService mastery) {
         this.concepts = concepts;
         this.lessons = lessons;
         this.bank = bank;
@@ -67,6 +69,7 @@ public class LessonService {
         this.executor = executor;
         this.tx = tx;
         this.mapper = mapper;
+        this.mastery = mastery;
     }
 
     // ------------------------------------------------------------------ read
@@ -78,6 +81,7 @@ public class LessonService {
         ConceptInfo c = concepts.visible(userId, conceptId).orElseThrow(() -> new NotFoundException("The topic"));
         var found = lessons.curated(conceptId).or(() -> lessons.aiLesson(userId, conceptId, lv, st));
         if (found.isPresent()) {
+            mastery.lessonOpened(userId, conceptId, c.domain());
             return present(userId, c, found.get(), md, "READY");
         }
         Map<String, Object> out = base(c, "AI_SETUP_NEEDED", userId);

@@ -160,4 +160,13 @@ public class PracticeRepository {
     public void deleteDraft(UUID userId, UUID questionId) {
         jdbc.update("DELETE FROM answer_drafts WHERE user_id = :u AND question_id = :q", Map.of("u", userId, "q", questionId));
     }
+
+    /** −1 / 0 / +1 from the student's difficulty preference, or else from their pace choice for the concept. */
+    public int difficultyShift(UUID userId, UUID conceptId) {
+        List<Integer> v = jdbc.query("""
+                SELECT CASE WHEN difficulty_preference = 'EASIER' THEN -1 WHEN difficulty_preference = 'HARDER' THEN 1
+                            ELSE coalesce(sign(student_pace_override), 0) END
+                FROM concept_mastery WHERE user_id = :u AND concept_id = :c""", Map.of("u", userId, "c", conceptId), (rs, i) -> rs.getInt(1));
+        return v.isEmpty() ? 0 : v.getFirst();
+    }
 }

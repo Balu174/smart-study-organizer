@@ -178,7 +178,7 @@ public class SkillRoadmapService {
     }
 
     /** Called when the goal's weekly time, target date or projects change. Returns the explanation, or null. */
-    String rescheduleIfActive(UUID userId, UUID goalId, String trigger, String lead) {
+    public String rescheduleIfActive(UUID userId, UUID goalId, String trigger, String lead) {
         GoalRow goal = requireGoal(userId, goalId);
         return roadmaps.activeForGoal(userId, goalId)
                 .map(r -> reschedule(userId, goal, r, trigger, lead, calendar.today(userId)))

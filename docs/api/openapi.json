@@ -2308,6 +2308,71 @@
                 }
             }
         },
+        "/api/gaps/{id}/answer": {
+            "post": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Move the gap check on once the current step's work is done (diagnostic answered, gap studied, re-check answered)",
+                "operationId": "answer_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/gaps/diagnose": {
+            "post": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Start (or resume) a knowledge-gap check for a topic",
+                "operationId": "diagnose",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DiagnoseRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/content-reports": {
             "post": {
                 "tags": [
@@ -2359,6 +2424,134 @@
                                     "items": {
                                         "$ref": "#/components/schemas/ConnectionDto"
                                     }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/concepts/{id}/prerequisites": {
+            "post": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Add your own prerequisite link (cycles are rejected with 409 PREREQUISITE_CYCLE)",
+                "operationId": "addPrerequisite",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PrerequisiteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/concepts/{id}/prerequisites/{pid}/confirm": {
+            "post": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Confirm a suggested prerequisite link",
+                "operationId": "confirmPrerequisite",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "pid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/concepts/{id}/pace": {
+            "post": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Go slower / Go faster / Let the system decide, plus difficulty and explanation-style preferences",
+                "operationId": "pace",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PaceRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
                                 }
                             }
                         }
@@ -2816,7 +3009,7 @@
                 "tags": [
                     "Academic profile and syllabus"
                 ],
-                "operationId": "addPrerequisite",
+                "operationId": "addPrerequisite_1",
                 "parameters": [
                     {
                         "name": "id",
@@ -3987,6 +4180,38 @@
                 }
             }
         },
+        "/api/progress": {
+            "get": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Learning progress for one journey: ?domain=ACADEMIC or SKILL (never combined)",
+                "operationId": "progress_1",
+                "parameters": [
+                    {
+                        "name": "domain",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/practice/sessions/{id}": {
             "get": {
                 "tags": [
@@ -4027,6 +4252,133 @@
                 ],
                 "summary": "Results of a finished session: score, per-topic breakdown, mistakes, next steps",
                 "operationId": "results",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/knowledge-map": {
+            "get": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Nodes, edges and states for one map: ?domain=ACADEMIC&subjectId= or ?domain=SKILL&trackId= / &goalId=",
+                "operationId": "map",
+                "parameters": [
+                    {
+                        "name": "domain",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "subjectId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "trackId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "goalId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/knowledge-map/scopes": {
+            "get": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Subjects (ACADEMIC) or skill tracks and goals (SKILL) that can be mapped",
+                "operationId": "scopes",
+                "parameters": [
+                    {
+                        "name": "domain",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/gaps/{id}": {
+            "get": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "A gap check and its current step",
+                "operationId": "gap",
                 "parameters": [
                     {
                         "name": "id",
@@ -4101,6 +4453,39 @@
                                     "items": {
                                         "$ref": "#/components/schemas/ConnectionDto"
                                     }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/concepts/{id}": {
+            "get": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Concept detail: mastery, why this status, adaptations, prerequisites and dependants",
+                "operationId": "concept",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
                                 }
                             }
                         }
@@ -4560,6 +4945,40 @@
                 }
             }
         },
+        "/api/concepts/{id}/prerequisites/{pid}": {
+            "delete": {
+                "tags": [
+                    "Knowledge maps, mastery and gaps"
+                ],
+                "summary": "Remove a prerequisite link you added",
+                "operationId": "removePrerequisite",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "pid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/api/companion/conversations/{id}": {
             "delete": {
                 "tags": [
@@ -4589,7 +5008,7 @@
                 "tags": [
                     "Academic profile and syllabus"
                 ],
-                "operationId": "removePrerequisite",
+                "operationId": "removePrerequisite_1",
                 "parameters": [
                     {
                         "name": "id",
@@ -6870,6 +7289,18 @@
                     }
                 }
             },
+            "DiagnoseRequest": {
+                "type": "object",
+                "properties": {
+                    "conceptId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "source": {
+                        "type": "string"
+                    }
+                }
+            },
             "ReportRequest": {
                 "type": "object",
                 "properties": {
@@ -6923,6 +7354,32 @@
                     "subjectId": {
                         "type": "string",
                         "format": "uuid"
+                    }
+                }
+            },
+            "PrerequisiteRequest": {
+                "type": "object",
+                "properties": {
+                    "prerequisiteId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "strength": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PaceRequest": {
+                "type": "object",
+                "properties": {
+                    "pace": {
+                        "type": "string"
+                    },
+                    "difficultyPreference": {
+                        "type": "string"
+                    },
+                    "explanationStyle": {
+                        "type": "string"
                     }
                 }
             },
@@ -8533,7 +8990,7 @@
                         "type": "integer",
                         "format": "int32"
                     },
-                    "examStyleAttempts": {
+                    "examStylePercent": {
                         "type": "integer",
                         "format": "int32"
                     },

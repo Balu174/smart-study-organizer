@@ -3,8 +3,8 @@
 > Next session: read `docs/MASTER_PROMPT.md`, this file, and `docs/DECISIONS.md` first, then continue.
 
 ## Current phase
-**Phase 4 — AI Learning Studio (lessons, practice and assessment): COMPLETE (2026-12-06).**
-Next: **Phase 5 — Adaptive learning and mastery engine** (it listens to `AttemptGradedEvent`, which Phase 4 already publishes).
+**Phase 5 — Adaptive learning intelligence (mastery engine, knowledge maps, gap detection, Progress page): COMPLETE (2026-12-08).**
+Next: **Phase 6 — Motivation, resources and central intelligence** (`V11__motivation_resources.sql`).
 Built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI tests and the live Judge0 test are reported as **not executed**.
 
 ## Toolchain (checked 2026-12-05, cloud session)
@@ -17,6 +17,43 @@ Built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI test
 | Docker / Compose | 29.9.3 / v5.7.1 | ✅ daemon must be started manually in this environment (`dockerd`) |
 | Playwright Chromium | pre-installed (`/opt/pw-browsers`), `@playwright/test` pinned to 1.63.0 | ✅ no browser download needed |
 | Network | Maven Central ✅, npm ✅, Docker Hub ✅ · `start.spring.io` ❌ blocked (HTTP 403 from the proxy) — not needed, the pom was written by hand | |
+
+## Phase 5 deliverables
+- `V10__adaptive.sql`: `adaptation_decisions`, `gap_diagnoses`, `exam_readiness_history`; new `concept_mastery` columns
+  (`new_question_successes`, `retention_passed_at`, `application_misses`, `difficulty_preference`, `explanation_style`); FK on `mastery_events.attempt_id`.
+- Backend `mastery/`: `MasteryEngine` (EMA score, `EnumMap` transition table, spaced review 1/3/7/14/30/60 days), `Outcomes`, `ErrorClassifier`,
+  `AdaptationRules`, `DependencyGraph` (DFS cycle check, Kahn order, BFS ancestors/descendants, frontier), `MasteryService` (listens to
+  `AttemptGradedEvent`, lesson open → Learning, due reviews), `KnowledgeService` (maps, concept detail, prerequisite edits, pace),
+  `GapService` (7-step resumable flow), `ProgressService` (M.20), `KnowledgeController`.
+- Planner: pace-scaled minutes, exam-style readiness, readiness history, UPCOMING marking, `MasteryReplanListener` (LEARNED_FASTER / TOOK_LONGER);
+  dashboard SHOULD DO lists due reviews and unfinished gap checks.
+- Frontend: Knowledge Maps (`/app/maps/college`, `/app/maps/skills`; graph + list + coverage board), topic page `/app/concepts/:id`
+  ("Why this status?", "Adapted for you · Why?", pace choices, prerequisites, "I'm stuck"), gap check `/app/gaps/:id`, Progress `/app/progress`
+  (College / Skills tabs, every chart as a table). "Knowledge Maps" and "Progress" left the Coming-later list.
+
+## Acceptance criteria (Phase 5)
+| Criterion | Status | Evidence |
+|---|---|---|
+| One perfect quiz ≠ MASTERED; hint-weighted outcomes; forgetting path; careless misses barely move the score | ✅ | `MasteryEngineTest`, `MasteryIntegrationTest.answersBuildMastery…` |
+| Step-up / step-down / diagnose triggers; overrides win; every state change has an explanation row | ✅ | `AdaptiveRulesTest`, `MasteryIntegrationTest.wrongAnswersStepDown…` |
+| Transition table tested exhaustively | ✅ | `MasteryEngineTest.transitionTableIsExhaustive` (7 states) |
+| Cycle rejection; topological order; diagnosis picks the weakest prerequisite | ✅ | `AdaptiveRulesTest.graph…`, `MasteryIntegrationTest.prerequisiteEdits…`, `…gapDiagnosisFinds…` |
+| 7-step gap flow end to end (Nested loops → Loops) in Playwright | ✅ | `e2e/phase5.spec.ts` (desktop + Pixel 7) |
+| Two maps never show each other's states | ✅ | separate endpoints/pages; `MasteryIntegrationTest.mapsAreSeparate…` (academic progress shows 0 after skill work) |
+| Plan reacts to "learned faster" / "took longer" with recorded reasons | ✅ (learned faster tested) | `MasteryIntegrationTest.mapsAreSeparate…` asserts a LEARNED_FASTER `plan_changes` row; TOOK_LONGER uses the same listener path (not separately tested) |
+| Progress numbers match records; charts have tables | ✅ | `MasteryIntegrationTest` compares counts with SQL; `maps.test.tsx` |
+
+## Tests executed for Phase 5 (all run and seen to pass on 2026-12-08)
+- Backend `./mvnw -o verify`: **213 run, 0 failures, 0 errors, 1 skipped** (live Judge0 test, no `JUDGE0_URL`).
+- Vitest: **49 passed (14 files)**; `npm run lint` and `npm run typecheck` clean.
+- Build + size: initial load **180.7 KB gzipped** (budget 250 KB).
+- Playwright: **24 passed** (desktop + Pixel 7, with axe checks on the new pages).
+- Not executed: live-AI tests (AI provider `none`), live Judge0.
+
+## Known issues / notes (Phase 5)
+- Retention checks are judged per answer, not per session (E-61).
+- TOOK_LONGER from mastery is wired but only LEARNED_FASTER has an automated test.
+- Curated resources on the topic page show "Coming later" (Phase 6).
 
 ## Phase 4 deliverables
 | Item | Status | Where |
@@ -54,7 +91,7 @@ Built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI test
 | Lint / type check | `npm run lint`, `npm run typecheck` | 0 errors, 0 warnings |
 | Build + budget | `npm run build && npm run size` | initial load **180.4 KB gzipped** (budget 250 KB); KaTeX, Mermaid and CodeMirror are separate lazy chunks |
 | End-to-end (Playwright + axe, real backend + DB, `AI_PROVIDER=none`) | `npx playwright test --trace off` | **22 passed** (11 tests × desktop and Pixel 7) |
-| OpenAPI export | `GET /v3/api-docs` → `docs/api/openapi.json` | 99 paths |
+| OpenAPI export | `GET /v3/api-docs` → `docs/api/openapi.json` | 110 paths (Phase 5) |
 | Live AI tests, live Judge0 test | — | **not executed** |
 
 ## Known issues / notes (Phase 4)

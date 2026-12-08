@@ -238,6 +238,7 @@ function LessonView() {
 
           <Card className="row-wrap lesson-actions">
             {data.hasPractice && <ButtonLink to={`/app/learn/${conceptId}/practice`}>Practise this topic</ButtonLink>}
+            <ButtonLink variant="secondary" to={`/app/concepts/${conceptId}`}>Your progress on this topic</ButtonLink>
             <Button variant="secondary" loading={done.isPending} onClick={() => done.mutate()} disabled={data.progress?.completed || done.isSuccess}>
               {data.progress?.completed || done.isSuccess ? 'Lesson done ✔' : 'Mark lesson as done'}
             </Button>

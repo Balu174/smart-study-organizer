@@ -166,3 +166,18 @@ POST /api/practice/sessions/s1/attempts   { "questionId": "q1", "response": { "s
 Answer shapes by question type: MCQ / MULTI_SELECT `{selected:[id]}`; TRUE_FALSE `{selected:true\|false}`; FILL_BLANK `{blanks:[…]}`;
 NUMERICAL `{value, unit?}`; ORDERING `{order:[id]}`; JOURNAL_ENTRY `{rows:[{account,debit,credit}]}`; SHORT/LONG_ANSWER `{text}` (then
 `{text, criterionScores}` or `{text, selfScore}` when scoring yourself); CODE `{source, selfChecked:[id]}`.
+
+## Mastery, knowledge maps, gaps and progress (Phase 5)
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/knowledge-map/scopes?domain=ACADEMIC\|SKILL` | subjects, or skill tracks/goals the student can map |
+| GET | `/api/knowledge-map?domain=ACADEMIC&subjectId=` / `?domain=SKILL&trackId=` / `&goalId=` | nodes (state, label, score, frontier, topological `order`; `coverage` for COVERAGE subjects), edges (`from` prerequisite → `to`), counts, "related in your other journey" (titles only) |
+| GET | `/api/concepts/{id}` | mastery, "why this status" evidence (last 8 events), adaptations, prerequisites with state, dependants, open gap check |
+| POST | `/api/concepts/{id}/prerequisites` `{prerequisiteId, strength}` | 201; 409 `PREREQUISITE_CYCLE` / `PREREQUISITE_EXISTS`; 400 across domains |
+| DELETE | `/api/concepts/{id}/prerequisites/{pid}` | 204 for your own links; 403 for curated ones |
+| POST | `/api/concepts/{id}/prerequisites/{pid}/confirm` | confirm a suggested link made for you |
+| POST | `/api/concepts/{id}/pace` `{pace: SLOWER\|FASTER\|SYSTEM, difficultyPreference?, explanationStyle?}` | recorded as a student override |
+| POST | `/api/gaps/diagnose` `{conceptId}` | 201; starts (or resumes) the 7-step check and its diagnostic session |
+| GET | `/api/gaps/{id}` | current step, suspects, gap, findings |
+| POST | `/api/gaps/{id}/answer` | advances once the step's work is done (400 if the diagnostic/re-check is unanswered) |
+| GET | `/api/progress?domain=ACADEMIC\|SKILL` | states, weekly mastery trend, retention checks, gaps, readiness history (college), accuracy by type, written criteria, plan adherence, insights |

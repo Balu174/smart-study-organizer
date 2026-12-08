@@ -1,0 +1,25 @@
+.map-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.map-tabs a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border-radius: 999px;
+  border: 1px solid var(--color-border); background: var(--color-surface); text-decoration: none; color: inherit;
+}
+.map-tabs a[aria-current='page'] { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); font-weight: 600; }
+.map-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.map-legend li { display: inline-flex; align-items: center; gap: var(--space-1); }
+.next-badge { margin-left: var(--space-2); font-size: var(--text-sm); color: var(--color-primary); font-weight: 600; }
+.map-graph-wrap { overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-canvas); padding: var(--space-4); max-height: 70vh; }
+.map-graph { position: relative; }
+.map-edges { position: absolute; inset: 0; overflow: visible; }
+.map-edge { fill: none; stroke: var(--color-text-secondary); stroke-width: 2; }
+.map-edge.helpful { stroke-width: 1.25; opacity: 0.7; }
+.map-edge.unconfirmed { stroke-dasharray: 6 5; }
+.map-node {
+  position: absolute; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: var(--space-2) var(--space-3);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-left: 6px solid var(--chip-color, var(--color-border));
+  border-radius: var(--radius-control); text-decoration: none; color: inherit; overflow: hidden;
+}
+.map-node:focus-visible { outline: 3px solid var(--color-focus, var(--color-primary)); outline-offset: 2px; }
+.map-node-title { font-weight: 600; font-size: var(--text-sm); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gap-steps { margin: 0; }
+.why-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.why-list li { border-left: 3px solid var(--color-border); padding-left: var(--space-3); }

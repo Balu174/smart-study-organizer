@@ -38,7 +38,7 @@ public final class PlanDtos {
     public record ItemResult(ItemDto item, ChangeDto change) {}
 
     public record TopicReadiness(UUID conceptId, String title, int unitNumber, double weight, int masteryPercent,
-                                 int readinessPercent, int examStyleAttempts, String state) {}
+                                 int readinessPercent, Integer examStylePercent, String state) {}
 
     /** Readiness and mastery are reported side by side and never merged into one number. */
     public record ReadinessDto(UUID examId, int readinessPercent, int masteryPercent, boolean weightsAssumed, String note,

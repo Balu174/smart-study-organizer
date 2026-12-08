@@ -42,7 +42,7 @@ public class DashboardService {
 
         Map<String, List<DashboardResponse.LaneItem>> lanes = new LinkedHashMap<>();
         lanes.put("MUST", List.of());
-        lanes.put("SHOULD", List.of());
+        lanes.put("SHOULD", shouldDo(p));
         lanes.put("EXPLORE", List.of());
 
         return new DashboardResponse(
@@ -87,5 +87,24 @@ public class DashboardService {
                 WHERE user_id = :userId AND domain = :domain AND state IN ('DEMONSTRATED_UNDERSTANDING', 'MASTERED')""",
                 new MapSqlParameterSource(p.getValues()).addValue("domain", domain), Long.class);
         return n == null ? 0 : n;
+    }
+
+    /** SHOULD DO: due spaced reviews (M.13) and unfinished gap checks (M.14). */
+    private List<DashboardResponse.LaneItem> shouldDo(MapSqlParameterSource p) {
+        List<DashboardResponse.LaneItem> out = new java.util.ArrayList<>(jdbc.query("""
+                SELECT c.id, c.title, m.domain FROM concept_mastery m JOIN concepts c ON c.id = m.concept_id
+                WHERE m.user_id = :userId AND (m.state = 'NEEDS_REVISION'
+                    OR (m.state IN ('DEMONSTRATED_UNDERSTANDING', 'MASTERED') AND m.next_review_at <= now()))
+                ORDER BY m.next_review_at NULLS FIRST LIMIT 5""", p,
+                (rs, i) -> new DashboardResponse.LaneItem("review:" + rs.getString("id"), rs.getString("domain"),
+                        "Review: " + rs.getString("title"), "A spaced review is due — a short retention check keeps it fresh.", 5,
+                        new DashboardResponse.Action("OPEN_PAGE", "/app/learn/" + rs.getString("id") + "/practice?type=RETENTION_CHECK"))));
+        out.addAll(jdbc.query("""
+                SELECT g.id, c.title, c.domain FROM gap_diagnoses g JOIN concepts c ON c.id = g.target_concept_id
+                WHERE g.user_id = :userId AND g.status IN ('IN_PROGRESS', 'GAP_FOUND') ORDER BY g.updated_at DESC LIMIT 3""", p,
+                (rs, i) -> new DashboardResponse.LaneItem("gap:" + rs.getString("id"), rs.getString("domain"),
+                        "Finish your gap check: " + rs.getString("title"), "You started finding what is blocking this topic.", 10,
+                        new DashboardResponse.Action("OPEN_PAGE", "/app/gaps/" + rs.getString("id")))));
+        return out;
     }
 }

@@ -164,6 +164,12 @@ Open **Learn** in the sidebar, or choose "Learn this" on a topic. Python Fundame
 lessons and practice questions that work with no AI at all. Other topics can be practised if they have questions; an
 AI-written lesson appears when AI is connected (section 7). Mock exams start from **College → Exams → Mock exam**.
 
+### Knowledge Maps, gap checks and Progress
+
+Every answer updates the topic's mastery state, and the topic page ("Your progress on this topic") explains why. **Knowledge
+Maps** shows the College and Skill maps separately (graph or list). On a topic you find hard, press **I'm stuck** for a short
+gap check that finds the earlier topic causing trouble. **Progress** summarises each journey from your own answers.
+
 ## 9. Install and run
 
 Terminal 1 — backend:
