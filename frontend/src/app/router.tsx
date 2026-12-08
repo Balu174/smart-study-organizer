@@ -1,6 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { AppShell } from './AppShell';
-import { RedirectIfSignedIn, RequireAuth } from './guards';
+import { RedirectIfSignedIn, RequireAdmin, RequireAuth } from './guards';
 import { NotFoundPage, RouteError } from './RouteError';
 import { PageSkeleton } from '@/design-system/components';
 
@@ -54,6 +54,9 @@ export const routes: RouteObject[] = [
               { path: 'maps/:journey', lazy: lazyPage(() => import('@/features/maps/MapsPage')) },
               { path: 'concepts/:id', lazy: lazyPage(() => import('@/features/maps/ConceptPage')) },
               { path: 'gaps/:id', lazy: lazyPage(() => import('@/features/maps/GapPage')) },
+              { path: 'resources', lazy: lazyPage(() => import('@/features/resources/ResourcesPage')) },
+              { path: 'rewards', lazy: lazyPage(() => import('@/features/rewards/RewardsPage')) },
+              { element: <RequireAdmin />, children: [{ path: 'admin', lazy: lazyPage(() => import('@/features/admin/AdminPage')) }] },
               { path: 'progress', lazy: lazyPage(() => import('@/features/progress/ProgressPage')) },
               { path: 'settings', lazy: lazyPage(() => import('@/features/settings/SettingsPage')) },
               { path: 'help', lazy: lazyPage(() => import('@/features/system/HelpPage')) },

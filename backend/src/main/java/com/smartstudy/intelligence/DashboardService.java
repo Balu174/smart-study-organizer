@@ -53,7 +53,9 @@ public class DashboardService {
         plan.result().shown().forEach((lane, items) -> lanes.put(lane, items.stream().map(DashboardService::toItem).toList()));
         plan.result().all().forEach((lane, items) -> counts.put(lane, items.size()));
 
-        DashboardResponse.NextUp nextUp = plan.result().nextUp() == null ? firstStep(user) : toNextUp(plan.result().nextUp());
+        var top = plan.result().nextUp();
+        // A bare "explore" suggestion is not a real task: a new student gets the clear first setup step instead.
+        DashboardResponse.NextUp nextUp = top == null || top.c().ref().startsWith("explore:") ? firstStep(user) : toNextUp(top);
         Map<String, Object> m = motivation.summary(userId);
         @SuppressWarnings("unchecked") Map<String, Object> streak = (Map<String, Object>) m.get("streak");
         @SuppressWarnings("unchecked") Map<String, Object> xp = (Map<String, Object>) m.get("xp");

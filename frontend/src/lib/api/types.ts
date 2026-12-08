@@ -86,21 +86,29 @@ export interface Action {
 
 export interface LaneItem {
   ref: string;
-  section: 'COLLEGE' | 'SKILLS';
+  section: 'ACADEMIC' | 'SKILL';
   title: string;
   reason: string;
   estimatedMinutes: number | null;
   action: Action;
+  pinned: boolean;
 }
+
+export type LaneKey = 'MUST' | 'SHOULD' | 'EXPLORE';
+
+export interface Mission { lane: LaneKey; type: string; title: string; target: number; progress: number; status: 'OPEN' | 'DONE'; xpReward: number }
+export interface WeeklyGoal { weekStart: string; targetMinutes: number; targetItems: number; progressMinutes: number; progressItems: number }
 
 export interface Dashboard {
   displayName: string;
   onboardingCompleted: boolean;
   primaryIntent: PrimaryIntent | null;
   nextUp: { ref: string; title: string; reason: string; estimatedMinutes: number | null; action: Action } | null;
-  lanes: { MUST: LaneItem[]; SHOULD: LaneItem[]; EXPLORE: LaneItem[] };
+  lanes: Record<LaneKey, LaneItem[]>;
+  laneCounts: Record<LaneKey, number>;
+  balanceNote: string | null;
   progress: {
-    college: { hasAcademicProfile: boolean; nextExam: string | null; readiness: number | null; conceptsDemonstrated: number };
+    college: { hasAcademicProfile: boolean; nextExam: string | null; readiness: number | null; nextExamDate: string | null; conceptsDemonstrated: number };
     skills: {
       activeGoals: number;
       activeGoal: string | null;
@@ -110,8 +118,13 @@ export interface Dashboard {
     };
   };
   upcoming: { date: string; title: string; type: string; verificationStatus: string }[];
-  streak: { current: number; longest: number };
+  streak: { current: number; longest: number; freezes: number; qualifiedToday: boolean; restDayToday: boolean; comebackAvailable: boolean };
   xpToday: number;
+  xpTotal: number;
+  missions: Mission[];
+  weeklyGoal: WeeklyGoal;
+  reminder: string | null;
+  recentActivity: { at: string; text: string }[];
 }
 
 export type ServiceState = 'UP' | 'DOWN' | 'NOT_CONFIGURED' | 'DEGRADED' | string;

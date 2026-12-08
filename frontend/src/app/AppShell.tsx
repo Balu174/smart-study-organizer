@@ -11,7 +11,7 @@ import { useAppearance } from '@/lib/theme';
 import { Badge, Sheet, ToastRegion, UserInitials } from '@/design-system/components';
 import { CompanionPanel } from '@/features/companion/CompanionPanel';
 import { useCompanionUi } from '@/features/companion/companionStore';
-import { FOOTER_NAV, LATER_NAV, PRIMARY_NAV, type NavItem } from './nav';
+import { ADMIN_NAV, FOOTER_NAV, LATER_NAV, PRIMARY_NAV, type NavItem } from './nav';
 import './shell.css';
 
 function SideLink({ item }: { item: NavItem }) {
@@ -74,14 +74,17 @@ export function AppShell() {
         <nav className="nav-group" aria-label="Sections">
           {PRIMARY_NAV.map((i) => <SideLink key={i.to} item={i} />)}
         </nav>
-        <div className="nav-group" aria-label="Coming later">
-          <span className="nav-heading">Coming later</span>
-          {LATER_NAV.map((i) => <SideLink key={i.to} item={i} />)}
-        </div>
+        {LATER_NAV.length > 0 && (
+          <div className="nav-group" aria-label="Coming later">
+            <span className="nav-heading">Coming later</span>
+            {LATER_NAV.map((i) => <SideLink key={i.to} item={i} />)}
+          </div>
+        )}
         <nav className="nav-group sidebar-footer" aria-label="Settings and help">
           <button type="button" className="nav-link" style={{ background: 'none', border: 'none', cursor: 'pointer', width: '100%' }} onClick={() => openCompanion(true)}>
             <MessageCircle aria-hidden="true" /> <span className="nav-text">Companion</span>
           </button>
+          {user?.role === 'ADMIN' && ADMIN_NAV.map((i) => <SideLink key={i.to} item={i} />)}
           {FOOTER_NAV.map((i) => <SideLink key={i.to} item={i} />)}
         </nav>
       </aside>
@@ -137,7 +140,7 @@ export function AppShell() {
       <Sheet open={moreOpen} onOpenChange={setMoreOpen} title="More">
         {/* Choosing any entry closes the sheet. */}
         <ul className="more-list" onClick={(e) => (e.target as HTMLElement).closest('a') && setMoreOpen(false)}>
-          {[...FOOTER_NAV, ...LATER_NAV].map((i) => (
+          {[...PRIMARY_NAV.slice(3), ...LATER_NAV, ...(user?.role === 'ADMIN' ? ADMIN_NAV : []), ...FOOTER_NAV].map((i) => (
             <li key={i.to}><SideLink item={i} /></li>
           ))}
           <li>

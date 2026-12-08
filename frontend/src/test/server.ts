@@ -55,13 +55,20 @@ export const testDashboard: Dashboard = {
     action: { type: 'OPEN_PAGE', path: '/app/college' },
   },
   lanes: { MUST: [], SHOULD: [], EXPLORE: [] },
+  laneCounts: { MUST: 0, SHOULD: 0, EXPLORE: 0 },
+  balanceNote: null,
   progress: {
-    college: { hasAcademicProfile: false, nextExam: null, readiness: null, conceptsDemonstrated: 0 },
+    college: { hasAcademicProfile: false, nextExam: null, nextExamDate: null, readiness: null, conceptsDemonstrated: 0 },
     skills: { activeGoals: 0, activeGoal: null, percentComplete: null, projectedCompletion: null, conceptsDemonstrated: 0 },
   },
   upcoming: [],
-  streak: { current: 0, longest: 0 },
+  streak: { current: 0, longest: 0, freezes: 0, qualifiedToday: false, restDayToday: false, comebackAvailable: false },
   xpToday: 0,
+  xpTotal: 0,
+  missions: [],
+  weeklyGoal: { weekStart: '2026-01-05', targetMinutes: 120, targetItems: 5, progressMinutes: 0, progressItems: 0 },
+  reminder: null,
+  recentActivity: [],
 };
 
 export function problem(status: number, code: string, detail: string, errors?: { field: string; message: string }[]) {
@@ -77,6 +84,7 @@ export const handlers = [
   http.get('/api/me/preferences', () => HttpResponse.json(testPreferences)),
   http.put('/api/me/preferences', async ({ request }) => HttpResponse.json(await request.json())),
   http.get('/api/companion/settings', () => HttpResponse.json(testCompanion)),
+  http.get('/api/resources/recommendations', () => HttpResponse.json({ items: [], aiAvailable: false, searchSuggestions: [] })),
   http.get('/api/dashboard', () => HttpResponse.json(testDashboard)),
   http.post('/api/auth/logout', () => new HttpResponse(null, { status: 204 })),
   http.get('/api/system/status', () =>

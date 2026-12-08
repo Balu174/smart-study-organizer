@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { RecommendedResources } from '@/features/resources/RecommendedResources';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
@@ -89,7 +90,7 @@ function ConceptView({ c }: { c: ConceptDetail }) {
       <PrerequisitesCard c={c} />
       <Card>
         <h2 className="h3">Resources</h2>
-        <p className="item-meta">{c.resources.message}</p>
+        <RecommendedResources conceptId={c.id} />
       </Card>
     </>
   );

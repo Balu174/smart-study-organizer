@@ -3,9 +3,21 @@
 > Next session: read `docs/MASTER_PROMPT.md`, this file, and `docs/DECISIONS.md` first, then continue.
 
 ## Current phase
-**Phase 5 — Adaptive learning intelligence (mastery engine, knowledge maps, gap detection, Progress page): COMPLETE (2026-12-08).**
-Next: **Phase 6 — Motivation, resources and central intelligence** (`V11__motivation_resources.sql`).
+**Phase 6 — Motivation, resources, central intelligence, settings export/delete, admin console: COMPLETE (2026-12-08).**
+Next: **Phase 7** (see MASTER_PROMPT.md phase list).
 Built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI tests and the live Judge0 test are reported as **not executed**.
+
+## Phase 6 summary (2026-12-08)
+Built: `V11__motivation_resources.sql`; streaks (freezes, comeback repair), XP ledger (idempotent, daily practice cap 300, no XP when a
+solution was viewed), badges, missions, weekly goal, quiet-hours reminder; resources (own links/files, links to subjects/goals/topics,
+helpful/clarity feedback, ranked "Why this?" recommendations, AI search suggestions only as search links); central next-activity ranker
+and three-lane dashboard (pin/snooze/skip, balance rule); data export (zip) and account deletion with password; admin console
+(overview and AI usage, catalogue queue, share requests, content reports, curated-resource review).
+Pages: Dashboard (rewritten), Resources, Rewards, Admin (admin only), Settings › Data & privacy, topic page Resources panel.
+Phase 6 tests (backend): StreakRulesTest 8, ResourceRankerTest 3, NextActivityRankerTest 6, MotivationIntegrationTest 13 (incl. "no XP/streak for non-learning actions").
+Phase 6 tests (frontend): rewards 2, resources 2, dashboard updated; e2e `phase6.spec.ts` (rewards, resources, export link, account deletion, axe).
+Not built / simplified: manual reorder or priority edit of dashboard items (pin, snooze and skip only); the demo-profile dashboard AC is covered by the
+real-data dashboard integration tests, not a separate demo-only test; "Rewards and collectibles" beyond badges stays a future item.
 
 ## Toolchain (checked 2026-12-05, cloud session)
 | Tool | Version | Notes |
@@ -230,7 +242,17 @@ Built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI test
 | Onboarding can be skipped entirely and the dashboard still works | ✅ | Vitest `OnboardingPage.test.tsx` (sends `{}`), e2e layout/theme tests use "Skip setup" |
 | Accessibility: no serious/critical axe violations on landing, register, dashboard, settings (dark) | ✅ | axe checks inside the e2e tests |
 
-## Tests executed (all run and seen to pass on 2026-12-05)
+## Tests executed — Phase 6 checkpoint (run once, 2026-12-08)
+| Suite | Result |
+|---|---|
+| Backend `./mvnw -B -o verify` | **243 run, 0 failures, 0 errors, 1 skipped** — BUILD SUCCESS (first full run had 1 failure, `MeIntegrationTest.onboardingAnswersAreSaved`; fixed in `DashboardService`, then verify re-run in full) |
+| Frontend Vitest | **53 passed** (16 files) |
+| Lint / typecheck | 0 errors / 0 errors |
+| Build + budget | initial load **180.9 KB gzipped** (budget 250 KB) |
+| Playwright + axe (desktop + Pixel 7) | **26 passed** (first run had 6 failures: an axe label-mismatch on the dashboard streak chip and a changed empty-state string; fixed, full suite re-run) |
+| Live AI, Judge0 | **not executed** |
+
+## Earlier checkpoint — Phase 1 tests (run and seen to pass on 2026-12-05)
 | Suite | Command | Result |
 |---|---|---|
 | Backend unit + integration (Testcontainers PostgreSQL 16) | `cd backend && ./mvnw -B -o verify` | **65 run, 0 failures, 0 errors, 0 skipped** — BUILD SUCCESS |

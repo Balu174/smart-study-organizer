@@ -1,0 +1,6 @@
+.rewards-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.big-number { font-size: 2rem; font-weight: 700; margin: var(--space-2) 0; }
+.big-number span { font-size: 1rem; font-weight: 400; }
+.badge-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.badge-tile { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); border: 1px dashed var(--color-border); border-radius: var(--radius-card); }
+.badge-tile.earned { border-style: solid; }

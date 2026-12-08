@@ -79,7 +79,7 @@ describe('Concept detail and gap check', () => {
     renderApp('/app/concepts/c2');
     expect(await screen.findByText('Score 41% after 4 answers — more practice is needed.')).toBeInTheDocument();
     expect(screen.getByText('Adapted for you · Why?')).toBeInTheDocument();
-    expect(screen.getByText('Coming later: curated resources arrive in a later phase.')).toBeInTheDocument();
+    expect(await screen.findByText('No resources linked yet')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: "I'm stuck" }));
     expect(await screen.findByRole('heading', { name: 'Gap check: Nested loops' })).toBeInTheDocument();
     expect(diagnosed).toBe(true);

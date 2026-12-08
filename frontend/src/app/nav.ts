@@ -1,5 +1,5 @@
 import {
-  LayoutDashboard, GraduationCap, Sprout, BookOpen, Network, Library, LineChart, Award, Settings, LifeBuoy, Clock,
+  LayoutDashboard, GraduationCap, Sprout, BookOpen, Network, Library, LineChart, Award, Settings, LifeBuoy, Clock, ShieldCheck,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -20,13 +20,15 @@ export const PRIMARY_NAV: NavItem[] = [
   { to: '/app/learn', label: 'Learn', Icon: BookOpen },
   { to: '/app/maps', label: 'Knowledge Maps', Icon: Network },
   { to: '/app/progress', label: 'Progress', Icon: LineChart },
+  { to: '/app/resources', label: 'Resources', Icon: Library },
+  { to: '/app/rewards', label: 'Rewards', Icon: Award },
 ];
 
-/** Areas that arrive in later build phases. Kept visible (honestly labelled) so the map of the app is clear. */
-export const LATER_NAV: NavItem[] = [
-  { to: '/app/resources', label: 'Resources', Icon: Library, later: true },
-  { to: '/app/achievements', label: 'Achievements', Icon: Award, later: true },
-];
+/** Areas that arrive in later build phases (none right now). */
+export const LATER_NAV: NavItem[] = [];
+
+/** Only for administrators. */
+export const ADMIN_NAV: NavItem[] = [{ to: '/app/admin', label: 'Admin', Icon: ShieldCheck }];
 
 export const FOOTER_NAV: NavItem[] = [
   { to: '/app/settings', label: 'Settings', Icon: Settings },
