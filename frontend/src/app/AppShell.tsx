@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import * as Menu from '@radix-ui/react-dropdown-menu';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { GraduationCap, Home, LogOut, MessageCircle, MoreHorizontal, Settings, Sprout } from 'lucide-react';
+import { GraduationCap, Home, LogOut, LineChart, MessageCircle, MoreHorizontal, Settings, Sprout } from 'lucide-react';
 import { useLogout, useMe } from '@/lib/auth';
 import { endpoints } from '@/lib/api/endpoints';
 import { queryKeys } from '@/lib/queryClient';
@@ -45,6 +45,9 @@ function Brand() {
 }
 
 /** The frame around every signed-in page: sidebar (desktop), top bar, bottom navigation (mobile). */
+/** Destinations already in the mobile bottom bar (not repeated under "More"). */
+const BOTTOM_NAV_TO = new Set(['/app', '/app/college', '/app/skills', '/app/progress']);
+
 export function AppShell() {
   const { data: user } = useMe();
   const prefs = useQuery({ queryKey: queryKeys.preferences, queryFn: endpoints.me.preferences });
@@ -134,20 +137,17 @@ export function AppShell() {
           <li><NavLink to="/app" end className={({ isActive }) => clsx(isActive && 'active')}><Home size={22} aria-hidden="true" />Home</NavLink></li>
           <li><NavLink to="/app/college" className={({ isActive }) => clsx('college', isActive && 'active')}><GraduationCap size={22} aria-hidden="true" />College</NavLink></li>
           <li><NavLink to="/app/skills" className={({ isActive }) => clsx('skills', isActive && 'active')}><Sprout size={22} aria-hidden="true" />Skills</NavLink></li>
+          <li><NavLink to="/app/progress" className={({ isActive }) => clsx(isActive && 'active')}><LineChart size={22} aria-hidden="true" />Progress</NavLink></li>
+          <li><button type="button" onClick={() => openCompanion(true)} aria-haspopup="dialog"><MessageCircle size={22} aria-hidden="true" />Companion</button></li>
           <li><button type="button" onClick={() => setMoreOpen(true)} aria-haspopup="dialog"><MoreHorizontal size={22} aria-hidden="true" />More</button></li>
         </ul>
       </nav>
       <Sheet open={moreOpen} onOpenChange={setMoreOpen} title="More">
         {/* Choosing any entry closes the sheet. */}
         <ul className="more-list" onClick={(e) => (e.target as HTMLElement).closest('a') && setMoreOpen(false)}>
-          {[...PRIMARY_NAV.slice(3), ...LATER_NAV, ...(user?.role === 'ADMIN' ? ADMIN_NAV : []), ...FOOTER_NAV].map((i) => (
+          {[...PRIMARY_NAV.filter((i) => !BOTTOM_NAV_TO.has(i.to)), ...LATER_NAV, ...(user?.role === 'ADMIN' ? ADMIN_NAV : []), ...FOOTER_NAV].map((i) => (
             <li key={i.to}><SideLink item={i} /></li>
           ))}
-          <li>
-            <button type="button" className="nav-link" style={{ width: '100%', background: 'none', border: 'none', cursor: 'pointer' }} onClick={() => { setMoreOpen(false); openCompanion(true); }}>
-              <MessageCircle aria-hidden="true" /> <span className="nav-text">Companion</span>
-            </button>
-          </li>
           <li>
             <button type="button" className="nav-link" style={{ width: '100%', background: 'none', border: 'none', cursor: 'pointer' }} onClick={signOut}>
               <LogOut aria-hidden="true" /> <span className="nav-text">Sign out</span>

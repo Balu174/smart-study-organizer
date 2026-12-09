@@ -1,6 +1,18 @@
 import { Card } from '@/design-system/components';
 import { PublicLayout } from './PublicLayout';
 
+/*
+ * ============================================================================
+ * EDIT HERE: pilot organiser details (shown on the privacy page).
+ * Replace the two values below with the real name and contact before the pilot.
+ * While they still start with "[", the page shows them as a clearly marked
+ * "not filled in yet" notice.
+ * ============================================================================
+ */
+const PILOT_ORGANISER_NAME = '[PILOT ORGANISER NAME — fill in]';
+const PILOT_ORGANISER_CONTACT = '[CONTACT EMAIL OR PHONE — fill in]';
+const isPlaceholder = (v: string) => v.startsWith('[');
+
 /** Plain-language privacy notice shown at sign-up (its version is recorded with the account). */
 export default function PrivacyPage() {
   return (
@@ -40,6 +52,17 @@ export default function PrivacyPage() {
               "Download my data" (a zip file with everything you have saved) and "Delete my account" (this removes your
               records and uploaded files for good).
             </p>
+          </section>
+          <section aria-labelledby="organiser-heading">
+            <h2 className="card-title" id="organiser-heading">Who runs this pilot</h2>
+            <p>If you have a question about your data or want it removed, contact the pilot organiser:</p>
+            <ul>
+              <li data-testid="organiser-name"><strong>Name:</strong> {PILOT_ORGANISER_NAME}</li>
+              <li data-testid="organiser-contact"><strong>Contact:</strong> {PILOT_ORGANISER_CONTACT}</li>
+            </ul>
+            {(isPlaceholder(PILOT_ORGANISER_NAME) || isPlaceholder(PILOT_ORGANISER_CONTACT)) && (
+              <p className="muted" role="note">Not filled in yet: the organiser must add these details before real students use the app.</p>
+            )}
           </section>
         </Card>
       </div>
