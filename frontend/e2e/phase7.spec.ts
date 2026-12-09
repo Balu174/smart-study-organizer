@@ -110,7 +110,7 @@ test("another student's document address shows “Page not found” (T.3 flow 12
   await page.getByRole('link', { name: 'Read and check' }).click();
   await expect(page).toHaveURL(/\/app\/college\/documents\/[0-9a-f-]+\/review$/);
   const ownerUrl = new URL(page.url()).pathname;
-  await expect(page.getByText(/my-notes\.txt/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Check the details' })).toBeVisible();   // the owner can open it
   await signOut(page, isMobile);
 
   // A second student in a fresh browser context opens the same address.

@@ -3,9 +3,60 @@
 > Next session: read `docs/MASTER_PROMPT.md`, this file, and `docs/DECISIONS.md` first, then continue.
 
 ## Current phase
-**Phase 6 — Motivation, resources, central intelligence, settings export/delete, admin console: COMPLETE (2026-12-08).**
-Next: **Phase 7** (see MASTER_PROMPT.md phase list).
+**Phase 7 — Testing, security, accessibility, performance, content review and documentation: COMPLETE (2026-12-09).**
+Next: **Phase 8** (see MASTER_PROMPT.md phase list).
 Built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI tests and the live Judge0 test are reported as **not executed**.
+Full numbers and the "not run" list: [`TEST_REPORT.md`](TEST_REPORT.md).
+
+## Phase 7 summary (2026-12-09)
+Tests added: "topic took longer" replan (`MasteryIntegrationTest`), cross-student isolation over ~40 endpoints
+(`CrossUserIsolationIntegrationTest`), admin password reset, CORS, real AI provider classes against a local fake server
+(`ProviderHttpTest`), `phase7.spec.ts` (XP only from learning, another student's document → "Page not found",
+responsive pass at 5 widths × 11 pages with 33 screenshots and axe).
+Bugs found and fixed: the `storage` Java package was hidden by `.gitignore` since Phase 2 (fresh clones did not compile);
+AI timeouts were reported as `AI_PROVIDER_ERROR`; CORS lacked `If-Match`; production did not trust proxy headers
+(login rate limit); `/privacy` 404 on reload in the single jar; another student's document review URL showed an error
+instead of "Page not found"; `<div>` inside `<p>` in `Alert`; stale "Coming later" / "will be added" texts.
+Built: admin password reset with forced password change (R-05, E-72); "Make a study plan" dashboard item for an exam
+without a plan (E-73). Content: 10 fixes in Python/Excel seed content, all CODE model answers run (E-76).
+Docs: README rewritten and followed from a clean clone; new CONNECTIONS, AI_INTEGRATION, JAVA_CONCEPTS_MAP,
+SECURITY_PRIVACY, DEPLOYMENT, TROUBLESHOOTING, TESTING, TEST_REPORT, PILOT_VALIDATION_PLAN; API.md and `api/openapi.json` (135 paths) updated.
+
+## Acceptance criteria (Phase 7)
+| Criterion | Status | Evidence |
+|---|---|---|
+| Part T complete; every failure fixed | ✅ | All suites green as executed (below). Not executable here: live AI, live Judge0, PowerShell, other browsers — listed in TEST_REPORT §6 |
+| Security review against D.8, findings in SECURITY_PRIVACY.md | ✅ | 14-row review table + 6 findings (5 fixed, 1 accepted) |
+| One student can never see another's data | ✅ | `CrossUserIsolationIntegrationTest` + e2e "Page not found" test |
+| "Topic took longer" replan trigger tested | ✅ | `MasteryIntegrationTest.stillNeedingPracticeAfterThePlannedSlotReplansWithTookLonger` |
+| Accessibility + responsive passes with screenshots | ✅ | axe on all e2e pages, no violations; 0 sideways scrolling at 360–1440 px; 33 screenshots in `frontend/e2e/screenshots/` |
+| Dashboard API < 300 ms on seeded data | ✅ | median 31 ms, p95 48 ms, max 51 ms (demo student, 25 calls) |
+| Bundle budget | ✅ | 181.6 KB gzipped initial (budget 250 KB) |
+| Seeded content reviewed | ✅ | 10 fixes (E-76); 15/15 CODE model answers pass their tests |
+| No dead controls; unfinished features say "Coming later" | ✅ | Static scan of all handlers and links + fixes; registry has 18 "Coming later" entries |
+| Docs G.1 (README 16 sections), G.2 (docs list), G.3 (DEPLOYMENT.md) | ✅ | All files present; DEPLOYMENT is documented, not executed on a server (jar build + local prod run were tested) |
+| README walkthrough verified from a clean clone | ✅ | Fresh clone, `.env` from example, new volume: works after the fixes listed above |
+| TEST_REPORT.md complete and honest | ✅ | `docs/TEST_REPORT.md` |
+| PILOT_VALIDATION_PLAN.md | ✅ | Testing with real students must be done by the project owner; it was **not** done here |
+| ≥ 80 % coverage on learning / planner / assessment / motivation / intelligence | ⚠️ partly | Lines: all ≥ 80 % (80.3–95.2 %). Branches: 49–81 %, below the aim |
+
+## Tests executed — Phase 7 checkpoint (2026-12-09)
+| Suite | Result |
+|---|---|
+| Backend `./mvnw -B -o verify` | **252 run, 0 failures, 0 errors, 1 skipped** (live Judge0) — BUILD SUCCESS; JaCoCo total 86.3 % lines / 65.8 % branches |
+| Frontend Vitest | **54 passed** (16 files) |
+| Lint / typecheck | 0 errors / 0 errors |
+| Build + budget | initial load **181.6 KB gzipped** (budget 250 KB) |
+| Playwright + axe (desktop + Pixel 7) | **31 passed, 1 skipped** (responsive pass runs on desktop only). First run: 1 failure (test-side race) and a React nesting warning; both fixed, full suite re-run |
+| Clean-clone README walkthrough, single-jar prod run | done — see TEST_REPORT §5 |
+| Live AI, live Judge0, PowerShell scripts, real deployment | **not executed** |
+
+## Known issues (Phase 7)
+- Branch coverage is below 80 % in all packages.
+- Mobile bottom navigation has 4 items (Home, College, Skills, More); the specification mentions 5.
+- AI-dependent features were never run against a real model.
+- `/privacy` does not name a pilot operator or contact; add before a pilot (DEPLOYMENT §10).
+- `docker-compose.full.yml` is Phase 8.
 
 ## Phase 6 summary (2026-12-08)
 Built: `V11__motivation_resources.sql`; streaks (freezes, comeback repair), XP ledger (idempotent, daily practice cap 300, no XP when a

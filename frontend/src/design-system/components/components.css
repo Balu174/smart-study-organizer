@@ -135,7 +135,7 @@
 /* ---------- Alert ---------- */
 .alert { display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); border: 1px solid currentColor; font-size: var(--text-sm); }
 .alert svg { flex: none; margin-top: 2px; }
-.alert p { margin: 0; color: var(--color-text); }
+.alert p, .alert .alert-body { margin: 0; color: var(--color-text); }
 
 /* ---------- Progress ---------- */
 .progress { height: 8px; border-radius: var(--radius-pill); background: var(--color-surface-subtle); overflow: hidden; }

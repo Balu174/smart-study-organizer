@@ -74,7 +74,7 @@ export function Alert({ tone = 'info', title, children, role }: {
       <Icon size={18} aria-hidden="true" />
       <div>
         {title && <strong style={{ display: 'block', color: 'var(--color-text)' }}>{title}</strong>}
-        {children && <p>{children}</p>}
+        {children && <div className="alert-body">{children}</div>}
       </div>
     </div>
   );
