@@ -97,6 +97,8 @@ export const adminApi = {
     api.post<{ id: string }>('/api/admin/resources', { resource, links }),
   reviewResource: (id: string, status: string, notes?: string) => api.post<void>(`/api/admin/resources/${id}/review`, { status, notes }),
   shareRequests: () => api.get<ShareRequest[]>('/api/admin/share-requests'),
+  resetPassword: (email: string, temporaryPassword: string) =>
+    api.post<void>('/api/admin/users/password-reset', { email, temporaryPassword }),
   decideShare: (id: string, decision: string, notes?: string) => api.post<unknown>(`/api/admin/share-requests/${id}/decision`, { decision, notes }),
 };
 

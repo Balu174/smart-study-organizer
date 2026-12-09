@@ -20,6 +20,8 @@ public class AdminController {
 
     public record ReviewRequest(String status, String notes) {}
 
+    public record PasswordResetRequest(String email, String temporaryPassword) {}
+
     public record CuratedRequest(Map<String, Object> resource, List<Map<String, String>> links) {}
 
     private final AdminService service;
@@ -34,6 +36,13 @@ public class AdminController {
     @Operation(summary = "User counts, AI usage and estimated cost by feature and day, and the sizes of the queues")
     public Map<String, Object> overview() {
         return service.overview();
+    }
+
+    @PostMapping("/users/password-reset")
+    @Operation(summary = "Set a one-time temporary password for a student (R-05); they must choose a new one at their next sign-in")
+    public ResponseEntity<Void> resetPassword(@RequestBody PasswordResetRequest body) {
+        service.resetPassword(currentUser.id(), body.email(), body.temporaryPassword());
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/catalog/pending")

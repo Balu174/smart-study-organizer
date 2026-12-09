@@ -19,8 +19,9 @@ else bad "Java not found. Install JDK 21 (Temurin) and make sure 'java' is on yo
 if [ -x backend/mvnw ]; then pass "Maven wrapper: backend/mvnw (no separate Maven install needed)"; else bad "backend/mvnw missing or not executable (try: chmod +x backend/mvnw)"; fi
 
 if command -v node >/dev/null 2>&1; then
-  nv=$(node --version); nmaj=${nv#v}; nmaj=${nmaj%%.*}
-  if [ "$nmaj" -ge 20 ]; then pass "Node.js $nv"; else bad "Node.js 20 or newer needed, found $nv"; fi
+  nv=$(node --version); nrest=${nv#v}; nmaj=${nrest%%.*}; nmin=${nrest#*.}; nmin=${nmin%%.*}
+  # react-router 8 needs Node.js 22.22 or newer
+  if [ "$nmaj" -gt 22 ] || { [ "$nmaj" -eq 22 ] && [ "$nmin" -ge 22 ]; }; then pass "Node.js $nv"; else bad "Node.js 22.22 or newer needed, found $nv"; fi
 else bad "Node.js not found. Install the LTS version from nodejs.org."; fi
 command -v npm >/dev/null 2>&1 && pass "npm $(npm --version)" || bad "npm not found (it comes with Node.js)."
 

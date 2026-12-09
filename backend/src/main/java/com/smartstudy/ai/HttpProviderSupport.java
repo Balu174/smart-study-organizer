@@ -49,6 +49,8 @@ abstract class HttpProviderSupport implements AiProvider {
             HttpResponse<String> res = client.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             check(res.statusCode());
             return mapper.readTree(res.body());
+        } catch (java.net.http.HttpTimeoutException e) {
+            throw new AiUnavailableException("AI_TIMEOUT", "The AI took too long to answer. Please try again in a moment.", e);
         } catch (IOException e) {
             throw new AiUnavailableException("AI_PROVIDER_ERROR", "The AI service could not be reached. Please try again.", e);
         } catch (InterruptedException e) {
@@ -70,6 +72,8 @@ abstract class HttpProviderSupport implements AiProvider {
                     }
                 }
             }
+        } catch (java.net.http.HttpTimeoutException e) {
+            throw new AiUnavailableException("AI_TIMEOUT", "The AI took too long to answer. Please try again in a moment.", e);
         } catch (IOException e) {
             throw new AiUnavailableException("AI_PROVIDER_ERROR", "The AI service could not be reached. Please try again.", e);
         } catch (InterruptedException e) {

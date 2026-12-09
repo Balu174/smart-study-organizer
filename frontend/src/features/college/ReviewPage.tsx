@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import {
-  Badge, Button, Card, EmptyState, IconButton, SelectField, TextAreaField, TextField, toast,
+  Badge, Button, Card, EmptyState, ErrorState, IconButton, SelectField, TextAreaField, TextField, toast,
 } from '@/design-system/components';
 import { ApiError, errorMessage } from '@/lib/api/errors';
 import {
@@ -11,6 +11,7 @@ import {
   type Draft, type DraftEvent, type DraftExam, type DraftMarks, type DraftQuestion, type DraftSubject, type Extraction,
 } from '@/lib/api/college';
 import { Crumb, Loadable } from '../shared/ui';
+import { NotFoundPage } from '@/app/RouteError';
 import { humanize, todayIso } from '../shared/format';
 import '../shared/pages.css';
 
@@ -347,6 +348,7 @@ export default function ReviewPage() {
       }
     },
     refetchInterval: (q) => (q.state.data && RUNNING.includes(q.state.data.status) ? 1500 : false),
+    enabled: doc.isSuccess,   // never start reading a document that is missing or belongs to someone else
   });
   const [starting, setStarting] = useState(false);
 
@@ -360,6 +362,9 @@ export default function ReviewPage() {
       setStarting(false);
     }
   };
+
+  if (doc.error instanceof ApiError && doc.error.status === 404) return <NotFoundPage />;
+  if (doc.isError) return <ErrorState message={errorMessage(doc.error)} onRetry={() => doc.refetch()} />;
 
   return (
     <div className="page stack">

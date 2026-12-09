@@ -4,12 +4,16 @@ import com.smartstudy.ai.AiGateway;
 import com.smartstudy.common.exception.ConflictException;
 import com.smartstudy.common.exception.NotFoundException;
 import com.smartstudy.common.exception.ValidationException;
+import com.smartstudy.auth.service.AuthService;
+import com.smartstudy.common.security.PasswordPolicy;
+import com.smartstudy.user.repository.UserRepository;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.json.JsonMapper;
@@ -26,11 +30,45 @@ public class AdminService {
     private final NamedParameterJdbcTemplate jdbc;
     private final AiGateway ai;
     private final JsonMapper mapper;
+    private final UserRepository users;
+    private final PasswordEncoder encoder;
+    private final PasswordPolicy policy;
 
-    public AdminService(NamedParameterJdbcTemplate jdbc, AiGateway ai, JsonMapper mapper) {
+    public AdminService(NamedParameterJdbcTemplate jdbc, AiGateway ai, JsonMapper mapper, UserRepository users, PasswordEncoder encoder,
+                        PasswordPolicy policy) {
         this.jdbc = jdbc;
         this.ai = ai;
         this.mapper = mapper;
+        this.users = users;
+        this.encoder = encoder;
+        this.policy = policy;
+    }
+
+    // ---------------------------------------------------------------- password reset (R-05)
+
+    /**
+     * Admin-assisted password reset (R-05; there is no e-mail sending). The admin gives the student a one-time temporary
+     * password in person; the student must choose a new one right after signing in with it. The student's open sessions
+     * are ended. The audit row names the account but holds no password.
+     */
+    @Transactional
+    public void resetPassword(UUID admin, String email, String temporaryPassword) {
+        if (email == null || email.isBlank()) {
+            throw ValidationException.forField("email", "Enter the student's e-mail address.");
+        }
+        String normalized = AuthService.normalizeEmail(email);
+        var user = users.findByEmail(normalized).orElseThrow(() -> new NotFoundException("An account with that e-mail"));
+        if (user.id().equals(admin)) {
+            throw ValidationException.forField("email", "Change your own password in Settings › Password.");
+        }
+        try {
+            policy.check(temporaryPassword, normalized);
+        } catch (ValidationException e) {
+            throw ValidationException.forField("temporaryPassword", e.getMessage());
+        }
+        users.updatePassword(user.id(), encoder.encode(temporaryPassword), true);
+        jdbc.update("DELETE FROM spring_session WHERE principal_name = :e", Map.of("e", normalized));
+        audit(admin, "PASSWORD_RESET", "USER", user.id(), Map.of());
     }
 
     // ---------------------------------------------------------------- overview

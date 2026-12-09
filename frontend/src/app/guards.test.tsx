@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { problem, server, testUser } from '@/test/server';
 import { renderApp } from '@/test/render';
@@ -22,6 +23,22 @@ describe('route guards', () => {
   it('sends a signed-in user away from the sign-in page', async () => {
     const { router } = renderApp('/login');
     await waitFor(() => expect(router.state.location.pathname).toBe('/app'));
+  });
+
+  it('makes a user with a temporary password choose a new one before anything else', async () => {
+    let mustChange = true;
+    server.use(
+      http.get('/api/auth/me', () => HttpResponse.json({ ...testUser, mustChangePassword: mustChange })),
+      http.post('/api/me/password', () => { mustChange = false; return new HttpResponse(null, { status: 204 }); }),
+    );
+    const user = userEvent.setup();
+    renderApp('/app/settings');
+    expect(await screen.findByRole('heading', { name: /choose a new password/i })).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Temporary password'), 'orange kite sunday');
+    await user.type(screen.getByLabelText('New password'), 'quiet harbour lamp');
+    await user.type(screen.getByLabelText('Repeat new password'), 'quiet harbour lamp');
+    await user.click(screen.getByRole('button', { name: 'Change password' }));
+    await waitFor(() => expect(screen.queryByRole('heading', { name: /choose a new password/i })).not.toBeInTheDocument());
   });
 
   it('shows a friendly page for unknown addresses', async () => {

@@ -18,7 +18,9 @@ if (Get-Command java -ErrorAction SilentlyContinue) {
 } else { Bad "Java not found. Install JDK 21 (Temurin) and check JAVA_HOME and PATH." }
 if (Test-Path backend\mvnw.cmd) { Pass 'Maven wrapper: backend\mvnw.cmd' } else { Bad 'backend\mvnw.cmd is missing' }
 if (Get-Command node -ErrorAction SilentlyContinue) {
-  $nv = (& node --version); if ([int]($nv.TrimStart('v').Split('.')[0]) -ge 20) { Pass "Node.js $nv" } else { Bad "Node.js 20 or newer needed, found $nv" }
+  $nv = (& node --version); $nvp = $nv.TrimStart('v').Split('.'); $nmaj = [int]$nvp[0]; $nmin = [int]$nvp[1]
+  # react-router 8 needs Node.js 22.22 or newer
+  if ($nmaj -gt 22 -or ($nmaj -eq 22 -and $nmin -ge 22)) { Pass "Node.js $nv" } else { Bad "Node.js 22.22 or newer needed, found $nv" }
 } else { Bad 'Node.js not found. Install the LTS version from nodejs.org.' }
 if (Get-Command docker -ErrorAction SilentlyContinue) {
   & docker info *> $null; if ($LASTEXITCODE -eq 0) { Pass 'Docker is running' } else { Note 'Docker is installed but not running (start Docker Desktop).' }

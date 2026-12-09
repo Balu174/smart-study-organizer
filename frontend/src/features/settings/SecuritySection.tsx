@@ -4,7 +4,8 @@ import { Button, TextField, toast } from '@/design-system/components';
 import { endpoints } from '@/lib/api/endpoints';
 import { ApiError, errorMessage } from '@/lib/api/errors';
 
-export function SecuritySection() {
+/** `onChanged` runs after a successful change (the forced-change screen uses it to continue into the app). */
+export function SecuritySection({ onChanged, currentLabel = 'Current password' }: { onChanged?: () => void; currentLabel?: string } = {}) {
   const [currentPassword, setCurrent] = useState('');
   const [newPassword, setNew] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -16,6 +17,7 @@ export function SecuritySection() {
       setNew('');
       setConfirm('');
       toast.success('Password changed');
+      onChanged?.();
     },
   });
   const fe = change.error instanceof ApiError ? change.error.fieldErrors : {};
@@ -32,7 +34,7 @@ export function SecuritySection() {
   return (
     <form className="stack" onSubmit={onSubmit} noValidate style={{ maxWidth: 480 }}>
       <h2 className="card-title">Change password</h2>
-      <TextField label="Current password" type="password" autoComplete="current-password" value={currentPassword}
+      <TextField label={currentLabel} type="password" autoComplete="current-password" value={currentPassword}
         onChange={(e) => setCurrent(e.target.value)} error={fe.currentPassword} />
       <TextField label="New password" type="password" autoComplete="new-password" value={newPassword} maxLength={128}
         hint="At least 8 characters." onChange={(e) => setNew(e.target.value)} error={newError} />

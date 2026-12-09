@@ -72,7 +72,7 @@ function CompanionForm({ initial }: { initial: CompanionSettings }) {
       <ChoiceGroup legend="Where the companion button sits" name="position" value={s.position} onChange={(v) => set('position', v)}
         options={[{ value: 'BOTTOM_RIGHT', label: 'Bottom right' }, { value: 'BOTTOM_LEFT', label: 'Bottom left' }, { value: 'SIDE_PANEL', label: 'Side panel' }]} />
       <Switch label="Show the companion button" checked={s.visible} onCheckedChange={(v) => set('visible', v)}
-        description="The companion chat itself arrives in a later update; these settings are saved for it now." />
+        description="When this is off, you can still open the companion with Alt+K." />
       {save.isError && !Object.keys(fe).length && <p className="field-error" role="alert">{errorMessage(save.error)}</p>}
       <div><Button type="submit" loading={save.isPending}>Save companion</Button></div>
     </form>

@@ -36,8 +36,9 @@ export default function PrivacyPage() {
           <section>
             <h2 className="card-title">Your choices</h2>
             <p>
-              You can change your profile and preferences at any time in Settings. "Download my data" and "Delete my
-              account" will be added to Settings in a later update of this app.
+              You can change your profile and preferences at any time in Settings. In Settings › Data &amp; privacy you can
+              "Download my data" (a zip file with everything you have saved) and "Delete my account" (this removes your
+              records and uploaded files for good).
             </p>
           </section>
         </Card>

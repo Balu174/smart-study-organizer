@@ -74,7 +74,13 @@ class PlanIntegrationTest extends IntegrationTestBase {
     void generateShowsDaysReasonsNotesAndReadinessSeparately() throws Exception {
         Setup x = setup();
         ApiClient c = x.student().client();
+        // Before a plan exists, the dashboard suggests making one (exam in 15 days → "Should do").
+        List<String> should = JsonPath.read(body(expect(c.get("/api/dashboard"), 200)), "$.lanes.SHOULD[*].ref");
+        assertThat(should).contains("examplan:" + x.examId());
+        assertThat(JsonPath.<List<String>>read(body(expect(c.get("/api/dashboard"), 200)), "$.lanes.SHOULD[*].title"))
+                .contains("Make a study plan for Internal 1");
         MvcResult plan = expect(c.postJson("/api/academic/exams/" + x.examId() + "/plan", "{}"), 200);
+        assertThat(body(expect(c.get("/api/dashboard"), 200))).doesNotContain("examplan:");
         assertThat(read(plan, "$.mode")).isEqualTo("EXAM_PREPARATION");
         assertThat(read(plan, "$.daysLeft")).isEqualTo("15");
         assertThat(read(plan, "$.summary.notes")).contains("Assumed equal weighting");

@@ -102,7 +102,7 @@ public class QuestionService {
             questions.visible(me, questionId).orElseThrow(() -> new NotFoundException("The question"));
         }
         gateway.requireAvailable();
-        throw new ComingLaterException("AI practice questions arrive with the Learning Studio update.");
+        throw new ComingLaterException("Coming later: generating similar practice questions with AI is not built yet. Use the curated and your own questions for now.");
     }
 
     public record TopicSuggestion(UUID conceptId, String title, double confidence) {}

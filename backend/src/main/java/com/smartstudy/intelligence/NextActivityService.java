@@ -44,6 +44,7 @@ public class NextActivityService {
         List<Candidate> cands = new ArrayList<>();
         cands.addAll(planItems(p, today));
         cands.addAll(deadlines(p, today));
+        cands.addAll(examsWithoutPlan(p, today));
         cands.addAll(reviews(p, today));
         cands.addAll(gaps(p));
         cands.addAll(needsPractice(p));
@@ -112,6 +113,22 @@ public class NextActivityService {
             return new Candidate("plan:" + rs.getString("id"), "ACADEMIC", lane, rs.getString("title"), reason, rs.getInt("estimated_minutes"),
                     new Action("OPEN_PAGE", "/app/college/exams/" + rs.getString("exam_id") + "/plan"), urgency, importance,
                     1 - rs.getDouble("mastery"));
+        });
+    }
+
+    /** An exam in the next 30 days that has no active study plan yet (found in the Phase 7 review of the demo dashboard). */
+    private List<Candidate> examsWithoutPlan(MapSqlParameterSource p, LocalDate today) {
+        return jdbc.query("""
+                SELECT e.id, e.name, e.exam_date FROM exams e
+                WHERE e.user_id = :u AND e.status = 'UPCOMING' AND e.exam_date BETWEEN CAST(:today AS date) AND CAST(:today AS date) + 30
+                  AND NOT EXISTS (SELECT 1 FROM roadmaps r WHERE r.user_id = :u AND r.exam_id = e.id AND r.status = 'ACTIVE')
+                ORDER BY e.exam_date LIMIT 3""", p, (rs, i) -> {
+            long days = ChronoUnit.DAYS.between(today, rs.getDate("exam_date").toLocalDate());
+            return new Candidate("examplan:" + rs.getString("id"), "ACADEMIC", days <= 14 ? "MUST" : "SHOULD",
+                    "Make a study plan for " + rs.getString("name"),
+                    (days == 0 ? "The exam is today" : "The exam is in " + days + (days == 1 ? " day" : " days")) + " and has no study plan yet",
+                    10, new Action("OPEN_PAGE", "/app/college/exams/" + rs.getString("id") + "/plan"),
+                    NextActivityRanker.urgencyForDays(days), 0.95, 1.0);
         });
     }
 

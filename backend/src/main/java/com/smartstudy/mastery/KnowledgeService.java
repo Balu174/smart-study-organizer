@@ -184,7 +184,6 @@ public class KnowledgeService {
         out.put("prerequisites", repo.prerequisitesWithState(userId, conceptId));
         out.put("dependants", repo.dependants(userId, conceptId));
         out.put("activeGap", gaps.active(userId, conceptId).map(GapRepository.Gap::id).orElse(null));
-        out.put("resources", Map.of("status", "COMING_LATER", "message", "Coming later: curated resources arrive in a later phase."));
         return out;
     }
 

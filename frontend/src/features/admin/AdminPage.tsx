@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Badge, Button, Card, EmptyState, ErrorState, PageSkeleton, SelectField, TextField, toast } from '@/design-system/components';
-import { errorMessage } from '@/lib/api/errors';
+import { ApiError, errorMessage } from '@/lib/api/errors';
 import { RESOURCE_TYPES, adminApi, typeLabel } from '@/lib/api/motivation';
 import '@/features/shared/pages.css';
 
@@ -153,11 +153,43 @@ function CuratedResources() {
   );
 }
 
+function PasswordReset() {
+  const [email, setEmail] = useState('');
+  const [temporaryPassword, setTemp] = useState('');
+  const reset = useMutation({
+    mutationFn: () => adminApi.resetPassword(email.trim(), temporaryPassword),
+    onSuccess: () => {
+      toast.success(`Temporary password set for ${email.trim()}. They must choose a new one when they sign in.`);
+      setEmail('');
+      setTemp('');
+    },
+  });
+  const fe = reset.error instanceof ApiError ? reset.error.fieldErrors : {};
+  return (
+    <Card aria-label="Password reset">
+      <h2 className="h3">Reset a student's password</h2>
+      <p className="item-meta">
+        For a student who forgot their password. Give them the temporary password in person (never by e-mail or chat);
+        they must choose a new one right after signing in with it. Their open sessions are signed out.
+      </p>
+      <form className="stack" style={{ maxWidth: 480 }} noValidate onSubmit={(e) => { e.preventDefault(); reset.mutate(); }}>
+        <TextField label="Student's e-mail" type="email" autoComplete="off" value={email} error={fe.email}
+          onChange={(e) => setEmail(e.target.value)} />
+        <TextField label="Temporary password" type="text" autoComplete="off" value={temporaryPassword} maxLength={128}
+          hint="At least 8 characters; not a common password." error={fe.temporaryPassword}
+          onChange={(e) => setTemp(e.target.value)} />
+        {reset.isError && !Object.keys(fe).length && <p className="field-error" role="alert">{errorMessage(reset.error)}</p>}
+        <div><Button type="submit" loading={reset.isPending}>Set temporary password</Button></div>
+      </form>
+    </Card>
+  );
+}
+
 export default function AdminPage() {
   return (
     <div className="page stack" style={{ gap: 'var(--space-5)' }}>
       <header className="page-header"><h1>Admin console</h1><p>Moderation and usage. Student answers and private notes are never shown here.</p></header>
-      <Overview /><Catalog /><Shares /><Reports /><CuratedResources />
+      <Overview /><Catalog /><Shares /><Reports /><CuratedResources /><PasswordReset />
     </div>
   );
 }

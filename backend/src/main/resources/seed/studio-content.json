@@ -244,7 +244,7 @@
     "value": 3,
     "absTol": 0
    },
-   "explanation": "`//` is floor division: it divides and drops the fractional part. 7 / 2 = 3.5, so `7 // 2` is 3.",
+   "explanation": "`//` is floor division: it divides and rounds down to a whole number. 7 / 2 = 3.5, so `7 // 2` is 3. (For negative numbers it still rounds down: `-7 // 2` is -4.)",
    "hints": [
     "It rounds down to a whole number."
    ]
@@ -278,7 +278,7 @@
     {
      "id": "a",
      "text": "6",
-     "misconception": "`**` is not repeated multiplication of the two numbers; it raises the left number to the power of the right."
+     "misconception": "6 is 2 x 3. `**` is the power operator: it multiplies the left number by itself as many times as the right number says (2 x 2 x 2)."
     },
     {
      "id": "b",
@@ -970,7 +970,7 @@
    "marks": 1,
    "difficulty": 1,
    "application": false,
-   "stem": "A `while` loop whose condition never becomes False runs forever.",
+   "stem": "A `while` loop whose condition never becomes False, and that has no `break`, runs forever.",
    "options": [
     {
      "id": "true",
@@ -2533,7 +2533,8 @@
     },
     {
      "id": "d",
-     "text": "=D4*B$1"
+     "text": "=D4*$B1",
+     "misconception": "`$B1` locks only the column. Copied down, the row still changes (B2, B3…), so the rate reference breaks. `B$1` or `$B$1` would keep the row fixed."
     }
    ],
    "answerKey": {
@@ -2952,7 +2953,7 @@
    "answerKey": {
     "correct": true
    },
-   "explanation": "With TRUE (or omitted) VLOOKUP does an approximate match on a sorted first column, which gives wrong results for IDs and names.",
+   "explanation": "With TRUE (or omitted) VLOOKUP does an approximate match on a sorted first column, which can silently return the wrong row for IDs and names (and needs the first column sorted).",
    "hints": []
   },
   {
@@ -3675,7 +3676,7 @@
      "type": "COMMON_MISTAKES",
      "items": [
       "Off-by-one with `range`: the stop value is not included.",
-      "A `while` loop that never changes its condition runs forever.",
+      "A `while` loop that never changes its condition (and has no `break`) runs forever.",
       "Forgetting to start the accumulator (`total = 0`) before the loop.",
       "Indenting the `print` so it prints at every repeat instead of once at the end."
      ]
@@ -3716,7 +3717,7 @@
    "blocks": [
     {
      "type": "HOOK",
-     "text": "A clock's minute hand goes round 60 times for every one turn of the hour hand. Which kind of loop does that look like?",
+     "text": "A clock's second hand goes round 60 times for every one turn of the minute hand. Which kind of loop does that look like?",
      "short": "A loop inside a loop — why?"
     },
     {
@@ -3830,7 +3831,7 @@
     },
     {
      "type": "EXPLANATION",
-     "markdown": "A **list** holds an ordered collection in square brackets:\n\n```python\nmarks = [60, 70, 80]\nmarks[0]        # 60 (first item — index starts at 0)\nmarks[-1]       # 80 (last item)\nlen(marks)      # 3\nmarks.append(90)   # add at the end\nsum(marks)      # total of the numbers\nfor m in marks:  # visit every item\n    print(m)\n```\n\nLists are **mutable** — you can change them after creating them (`marks[0] = 65`). A **slice** `marks[1:3]` gives a new list of items 1 and 2."
+     "markdown": "A **list** holds an ordered collection in square brackets:\n\n```python\nmarks = [60, 70, 80]\nmarks[0]        # 60 (first item — index starts at 0)\nmarks[-1]       # 80 (last item)\nlen(marks)      # 3\nmarks.append(90)   # add at the end\nsum(marks)      # total of the numbers\nfor m in marks:  # visit every item\n    print(m)\n```\n\nLists are **mutable** — you can change them after creating them (`marks[0] = 65`). A **slice** `marks[1:3]` gives a new list of the items at indexes 1 and 2."
     },
     {
      "type": "VISUAL",
@@ -4148,7 +4149,7 @@
     },
     {
      "type": "EXPLANATION",
-     "markdown": "A **cell reference** names a cell (column letter + row number, e.g. `B2`). When you copy a formula, Excel adjusts references:\n\n| Style | Example | When copied one row down |\n|---|---|---|\n| Relative | `B2` | becomes `B3` |\n| Absolute | `$B$2` | stays `$B$2` |\n| Mixed (row locked) | `B$2` | column moves, row stays |\n| Mixed (column locked) | `$B2` | row moves, column stays |\n\nPress **F4** while editing a formula to cycle through the styles. Rule of thumb: lock the cells that hold **one fixed input** (a tax rate, an interest rate, an exchange rate)."
+     "markdown": "A **cell reference** names a cell (column letter + row number, e.g. `B2`). When you copy a formula, Excel adjusts references:\n\n| Style | Example | When copied one row down |\n|---|---|---|\n| Relative | `B2` | becomes `B3` |\n| Absolute | `$B$2` | stays `$B$2` |\n| Mixed (row locked) | `B$2` | column moves, row stays |\n| Mixed (column locked) | `$B2` | row moves, column stays |\n\nPress **F4** while editing a formula to cycle through the styles (on a Mac: **⌘ + T**). Rule of thumb: lock the cells that hold **one fixed input** (a tax rate, an interest rate, an exchange rate)."
     },
     {
      "type": "VISUAL",
@@ -4781,7 +4782,7 @@
      "items": [
       {
        "title": "Why 72?",
-       "text": "The rule of 72 estimates doubling time: years ≈ 72 / interest rate."
+       "text": "The rule of 72 estimates doubling time: years ≈ 72 / (interest rate in percent). At 8% a year, money doubles in about 72 / 8 = 9 years."
       },
       {
        "title": "RATE and NPER",

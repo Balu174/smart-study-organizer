@@ -103,7 +103,7 @@ public class SkillService {
     /** The optional placement check needs the practice engine (a later phase). */
     public void placement(UUID userId, UUID id) {
         roadmaps.requireGoal(userId, id);
-        throw new ComingLaterException("The placement check arrives with practice questions in a later update. You can skip it for now.");
+        throw new ComingLaterException("Coming later: the placement check is not built yet. Skip it for now; you can mark topics you already know as done on your roadmap.");
     }
 
     private void validate(UUID userId, GoalInput in) {

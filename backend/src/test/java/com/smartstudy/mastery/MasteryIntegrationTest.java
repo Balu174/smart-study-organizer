@@ -155,6 +155,49 @@ class MasteryIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
+    void stillNeedingPracticeAfterThePlannedSlotReplansWithTookLonger() throws Exception {
+        ApiClient c = student();
+        String track = JsonPath.<List<String>>read(body(expect(c.get("/api/skills/tracks?q=Python"), 200)),
+                "$[?(@.key=='python-fundamentals')].id").getFirst();
+        String goal = read(expect(c.postJson("/api/skills/goals", """
+                {"title":"Learn Python","desiredOutcome":"Automate tasks","currentLevel":"NONE","weeklyMinutes":180,"skillTrackId":"%s"}"""
+                .formatted(track)), 201), "$.id");
+        expect(c.postJson("/api/skills/goals/" + goal + "/roadmap", "{\"mode\":\"TRACK\"}"), 200);
+        String u = userId(c);
+        // The Loops sessions were planned for three days ago (the slot has passed).
+        int moved = jdbc.update("""
+                UPDATE roadmap_items SET scheduled_date = current_date - 3
+                WHERE concept_id = ?::uuid AND roadmap_id IN (SELECT id FROM roadmaps WHERE user_id = ?::uuid)""", cid("py-loops"), u);
+        assertThat(moved).isPositive();
+
+        List<String> qs = autoQuestions("py-loops").subList(0, 3);
+        String s = lessonCheck(c, "py-loops", qs);
+        for (String q : qs) {
+            answer(c, s, q, false);
+        }
+        assertThat(jdbc.queryForObject("SELECT state FROM concept_mastery WHERE user_id = ?::uuid AND concept_id = ?::uuid", String.class, u,
+                cid("py-loops"))).isEqualTo("NEEDS_PRACTICE");
+        List<Map<String, Object>> changes = jdbc.queryForList("""
+                SELECT pc.trigger, pc.summary FROM plan_changes pc JOIN roadmaps r ON r.id = pc.roadmap_id
+                WHERE r.user_id = ?::uuid AND pc.trigger = 'TOOK_LONGER'""", u);
+        assertThat(changes).hasSize(1);
+        assertThat((String) changes.getFirst().get("summary")).contains("still needs practice after its planned sessions");
+        assertThat(jdbc.queryForList("""
+                SELECT pc.trigger FROM plan_changes pc JOIN roadmaps r ON r.id = pc.roadmap_id WHERE r.user_id = ?::uuid""", String.class, u))
+                .doesNotContain("LEARNED_FASTER");
+
+        // A second student's mastery change never replans the first student's roadmap.
+        ApiClient other = student();
+        String s2 = lessonCheck(other, "py-loops", qs);
+        for (String q : qs) {
+            answer(other, s2, q, false);
+        }
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM plan_changes pc JOIN roadmaps r ON r.id = pc.roadmap_id
+                WHERE r.user_id = ?::uuid AND pc.trigger = 'TOOK_LONGER'""", Integer.class, u)).isEqualTo(1);
+    }
+
+    @Test
     void gapDiagnosisFindsTheWeakestPrerequisiteAndReturnsToTheTopic() throws Exception {
         ApiClient c = student();
         MvcResult g = expect(c.postJson("/api/gaps/diagnose", "{\"conceptId\":\"" + cid("py-nested-loops") + "\"}"), 201);
