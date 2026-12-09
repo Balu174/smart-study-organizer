@@ -1,4 +1,8 @@
 server:
+  # Production runs behind an HTTPS reverse proxy (docs/DEPLOYMENT.md). "native" makes the app use the
+  # proxy's X-Forwarded-For / X-Forwarded-Proto, so login rate limiting sees the real client address.
+  # Set FORWARD_HEADERS_STRATEGY=none only if the app is reached directly (not recommended).
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:native}
   servlet:
     session:
       cookie:
