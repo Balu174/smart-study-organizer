@@ -3,10 +3,18 @@
 > Next session: read `docs/MASTER_PROMPT.md`, this file, and `docs/DECISIONS.md` first, then continue.
 
 ## Current phase
-**Phase 7 — Testing, security, accessibility, performance, content review and documentation: COMPLETE (2026-12-09).**
-Next: **Phase 8** (see MASTER_PROMPT.md phase list).
+**Phase 8 — Final packaging and verification: COMPLETE (2026-12-09).** Phase 7 also complete.
+Next: run the pilot (`PILOT_VALIDATION_PLAN.md`).
 Built and tested with `AI_PROVIDER=none` and the test-profile stub; live-AI tests and the live Judge0 test are reported as **not executed**.
 Full numbers and the "not run" list: [`TEST_REPORT.md`](TEST_REPORT.md).
+
+## Phase 8 summary (2026-12-09) — final packaging
+- Mobile bottom bar now has Home, College, Skills, Progress, Companion + a "More" button (rest under More); Vitest `bottomNav.test.tsx` added.
+- Privacy page has "Who runs this pilot" fields, marked "not filled in yet"; edit the two constants at the top of `frontend/src/features/public/PrivacyPage.tsx`.
+- `scripts/package-release.sh` (run and verified) and `.ps1` (**not executed**: no PowerShell here) build `dist/smart-study-organizer-v1.0.0-source.zip`; the ZIP is committed to `release/`.
+- Verification (run): key paths present; no `.env`, `node_modules`, `target`, `.git`; secret scan found no keys; from an extracted copy `./mvnw -DskipTests package` built the jar and `npm ci && npm run build` succeeded (181.6 KB gzipped initial load).
+- Bug found while packaging: an exclusion rule for `storage/` also dropped the Java package `com/smartstudy/storage`; fixed (only the root `storage/` folder is excluded).
+- Only the related frontend tests were run in this phase (7 passed); the full suites were last run at the Phase 6/7 checkpoints (see TEST_REPORT.md).
 
 ## Phase 7 summary (2026-12-09)
 Tests added: "topic took longer" replan (`MasteryIntegrationTest`), cross-student isolation over ~40 endpoints
