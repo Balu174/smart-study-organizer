@@ -57,7 +57,7 @@ AI_OUTPUT_INVALID, AI_PROVIDER_ERROR, CODE_RUNNER_NOT_CONFIGURED, JOB_QUEUE_FULL
 | Motivation | `GET /api/motivation/streak` · `GET …/xp` · `GET …/badges` · `GET …/missions` · `GET/PUT …/weekly-goal` · `GET/PUT …/rest-days` | 6 |
 | Dashboard | `GET /api/dashboard` · `POST /api/dashboard/items/{ref}/pin` · `…/snooze` · `…/skip` | 1 / 6 |
 | Content reports | `POST /api/content-reports` | 4 |
-| Admin | `GET /api/admin/verification-queue` · `POST /api/admin/catalog/{type}/{id}/verify` · `POST /api/admin/share-requests/{id}/decision` · `GET /api/admin/content-reports` · `POST …/{id}/resolve` · `GET/POST/PUT /api/admin/resources` · `GET /api/admin/ai-usage?from=&to=` · `GET /api/admin/stats` · `POST /api/admin/users/{id}/temporary-password` (R-05) | 6 |
+| Admin | `GET /api/admin/overview` (users, AI usage and estimated cost, open items) · `POST /api/admin/users/password-reset` `{email, temporaryPassword}` → 204 (R-05: sets a temporary password, signs the student out everywhere, forces a new password at next sign-in; audited without the password) · `GET /api/admin/catalog/pending` · `POST /api/admin/catalog/{kind}/{id}/decision` · `GET /api/admin/reports?status=OPEN` · `POST /api/admin/reports/{id}/resolve` · `GET/POST /api/admin/resources` · `POST /api/admin/resources/{id}/review` | 6–7 |
 
 ## 3. Main flows — example requests and responses
 
@@ -146,6 +146,9 @@ POST /api/practice/sessions/s1/attempts   { "questionId": "q1", "response": { "s
   "upcoming": [ { "date": "2027-01-24", "title": "Internal 1 — Financial Accounting I", "type": "INTERNAL_EXAM", "verificationStatus": "STUDENT_UPLOADED" } ],
   "streak": { "current": 4, "longest": 9 }, "xpToday": 35, "missions": [ … ] }
 ```
+Lane candidates (by `ref` prefix): `plan:` exam-plan sessions, `skill:` roadmap items, `review:` due revisions, `practice:`, `gap:`, `event:` calendar items, `connect:` and `explore:` suggestions, and (Phase 7)
+`examplan:<examId>` — an upcoming exam within 30 days that has no active plan ("Make a study plan for …",
+MUST when 14 days or less, else SHOULD; opens `/app/college/exams/{id}/plan`).
 
 ## Learning Studio and practice (Phase 4)
 | Method | Path | Notes |

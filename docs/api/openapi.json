@@ -16,12 +16,12 @@
             "description": "AI companion conversations"
         },
         {
-            "name": "Me",
-            "description": "Profile, preferences, onboarding, password"
+            "name": "Motivation",
+            "description": "Streak, XP, badges, missions and the weekly goal (all rules run on the server)"
         },
         {
-            "name": "Auth",
-            "description": "Registration, login, logout, current user, CSRF token"
+            "name": "Admin",
+            "description": "Verification queues, content reports, curated resources, usage (never student content)"
         },
         {
             "name": "Catalogue",
@@ -32,16 +32,36 @@
             "description": "College ↔ skill connections"
         },
         {
-            "name": "Dashboard",
-            "description": "What should I do next? How am I progressing? What's coming up?"
-        },
-        {
             "name": "Companion",
             "description": "Companion customisation"
         },
         {
             "name": "System",
             "description": "Connection status and the 'Coming later' list"
+        },
+        {
+            "name": "Me",
+            "description": "Profile, preferences, onboarding, password"
+        },
+        {
+            "name": "Reports",
+            "description": "Report a problem with content"
+        },
+        {
+            "name": "Dashboard",
+            "description": "What should I do next? How am I progressing? What's coming up? What can I explore?"
+        },
+        {
+            "name": "Resources",
+            "description": "Resource organiser, links, feedback and recommendations with reasons"
+        },
+        {
+            "name": "Auth",
+            "description": "Registration, login, logout, current user, CSRF token"
+        },
+        {
+            "name": "Account",
+            "description": "Download my data, delete my account"
         }
     ],
     "paths": {
@@ -311,12 +331,104 @@
                 }
             }
         },
+        "/api/resources/{id}": {
+            "get": {
+                "tags": [
+                    "Resources"
+                ],
+                "operationId": "get",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Dto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Resources"
+                ],
+                "operationId": "update_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Input"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Dto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Resources"
+                ],
+                "operationId": "delete_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/api/questions/{id}": {
             "get": {
                 "tags": [
                     "Question bank"
                 ],
-                "operationId": "get",
+                "operationId": "get_1",
                 "parameters": [
                     {
                         "name": "id",
@@ -346,7 +458,7 @@
                     "Question bank"
                 ],
                 "summary": "Edit your own question. Send the version you edited in the If-Match header.",
-                "operationId": "update_1",
+                "operationId": "update_2",
                 "parameters": [
                     {
                         "name": "id",
@@ -394,7 +506,7 @@
                 "tags": [
                     "Question bank"
                 ],
-                "operationId": "delete_1",
+                "operationId": "delete_2",
                 "parameters": [
                     {
                         "name": "id",
@@ -475,6 +587,37 @@
                 "responses": {
                     "200": {
                         "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/motivation/weekly-goal": {
+            "put": {
+                "tags": [
+                    "Motivation"
+                ],
+                "operationId": "weeklyGoal",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WeeklyGoalRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -580,7 +723,7 @@
                 "tags": [
                     "Companion"
                 ],
-                "operationId": "get_1",
+                "operationId": "get_2",
                 "responses": {
                     "200": {
                         "description": "OK",
@@ -598,7 +741,7 @@
                 "tags": [
                     "Companion"
                 ],
-                "operationId": "update_2",
+                "operationId": "update_3",
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -1771,13 +1914,213 @@
                 }
             }
         },
+        "/api/resources": {
+            "get": {
+                "tags": [
+                    "Resources"
+                ],
+                "operationId": "list",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "targetType",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "targetId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Dto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Resources"
+                ],
+                "operationId": "create_1",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Input"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Dto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/resources/{id}/links": {
+            "post": {
+                "tags": [
+                    "Resources"
+                ],
+                "operationId": "addLink",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LinkInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Dto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/resources/{id}/feedback": {
+            "post": {
+                "tags": [
+                    "Resources"
+                ],
+                "operationId": "feedback",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FeedbackInput"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Dto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/reports": {
+            "post": {
+                "tags": [
+                    "Reports"
+                ],
+                "summary": "Report a problem; only content the student can see can be reported",
+                "operationId": "report",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReportRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/questions": {
             "get": {
                 "tags": [
                     "Question bank"
                 ],
                 "summary": "Your questions plus curated ones. Filters: subjectId, unitId, conceptId, marks, type, year, origin, q",
-                "operationId": "list",
+                "operationId": "list_1",
                 "parameters": [
                     {
                         "name": "subjectId",
@@ -1893,7 +2236,7 @@
                 "tags": [
                     "Question bank"
                 ],
-                "operationId": "create_1",
+                "operationId": "create_2",
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -2253,6 +2596,19 @@
                 }
             }
         },
+        "/api/motivation/reminder/dismiss": {
+            "post": {
+                "tags": [
+                    "Motivation"
+                ],
+                "operationId": "dismiss",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/api/me/password": {
             "post": {
                 "tags": [
@@ -2304,6 +2660,30 @@
                                 }
                             }
                         }
+                    }
+                }
+            }
+        },
+        "/api/me/delete-account": {
+            "post": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Permanently delete the account, its data and its files (password required)",
+                "operationId": "delete_3",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeleteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
                     }
                 }
             }
@@ -2373,13 +2753,91 @@
                 }
             }
         },
+        "/api/dashboard/items/{ref}/snooze": {
+            "post": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "operationId": "snooze",
+                "parameters": [
+                    {
+                        "name": "ref",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SnoozeRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/dashboard/items/{ref}/skip": {
+            "post": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "operationId": "skip",
+                "parameters": [
+                    {
+                        "name": "ref",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/dashboard/items/{ref}/pin": {
+            "post": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "operationId": "pin",
+                "parameters": [
+                    {
+                        "name": "ref",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/api/content-reports": {
             "post": {
                 "tags": [
                     "Learning Studio"
                 ],
                 "summary": "Report a wrong lesson or question",
-                "operationId": "report",
+                "operationId": "report_1",
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -2564,7 +3022,7 @@
                 "tags": [
                     "Companion"
                 ],
-                "operationId": "list_1",
+                "operationId": "list_2",
                 "parameters": [
                     {
                         "name": "contextType",
@@ -2604,7 +3062,7 @@
                 "tags": [
                     "Companion"
                 ],
-                "operationId": "create_2",
+                "operationId": "create_3",
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -2922,6 +3380,30 @@
                 }
             }
         },
+        "/api/admin/users/password-reset": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Set a one-time temporary password for a student (R-05); they must choose a new one at their next sign-in",
+                "operationId": "resetPassword",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordResetRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/api/admin/share-requests/{id}/decision": {
             "post": {
                 "tags": [
@@ -2959,6 +3441,169 @@
                                 }
                             }
                         }
+                    }
+                }
+            }
+        },
+        "/api/admin/resources": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "operationId": "resources",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "operationId": "createResource",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CuratedRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/resources/{id}/review": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "operationId": "review",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReviewRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/admin/reports/{id}/resolve": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "operationId": "resolve",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReviewRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/admin/catalog/{kind}/{id}/decision": {
+            "post": {
+                "tags": [
+                    "Admin"
+                ],
+                "operationId": "decideCatalog",
+                "parameters": [
+                    {
+                        "name": "kind",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Decision"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
                     }
                 }
             }
@@ -3370,7 +4015,7 @@
                 "tags": [
                     "Academic documents"
                 ],
-                "operationId": "list_2",
+                "operationId": "list_3",
                 "parameters": [
                     {
                         "name": "type",
@@ -4148,6 +4793,47 @@
                 }
             }
         },
+        "/api/resources/recommendations": {
+            "get": {
+                "tags": [
+                    "Resources"
+                ],
+                "summary": "Curated and own resources for a topic or goal, ranked, each with a plain-language reason",
+                "operationId": "recommendations",
+                "parameters": [
+                    {
+                        "name": "conceptId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "goalId",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Recommendations"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/questions/patterns": {
             "get": {
                 "tags": [
@@ -4218,7 +4904,7 @@
                     "Practice and assessment"
                 ],
                 "summary": "A session with its questions (no answers) and your progress; use it to resume after re-login",
-                "operationId": "get_2",
+                "operationId": "get_3",
                 "parameters": [
                     {
                         "name": "id",
@@ -4271,6 +4957,50 @@
                                 "schema": {
                                     "type": "object",
                                     "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/motivation/summary": {
+            "get": {
+                "tags": [
+                    "Motivation"
+                ],
+                "summary": "Streak, XP, badges, today's missions, weekly goal and the day's gentle reminder",
+                "operationId": "summary",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/me/export": {
+            "get": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Download everything that belongs to the signed-in student as a zip of JSON files and uploaded files",
+                "operationId": "export",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "byte"
                                 }
                             }
                         }
@@ -4426,12 +5156,46 @@
                 }
             }
         },
+        "/api/dashboard/lanes/{lane}": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Every ranked item of one lane (MUST, SHOULD or EXPLORE)",
+                "operationId": "lane",
+                "parameters": [
+                    {
+                        "name": "lane",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/LaneItem"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/connections": {
             "get": {
                 "tags": [
                     "Connections"
                 ],
-                "operationId": "list_3",
+                "operationId": "list_4",
                 "parameters": [
                     {
                         "name": "subjectId",
@@ -4657,6 +5421,87 @@
                 }
             }
         },
+        "/api/admin/reports": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "operationId": "reports",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "OPEN"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/overview": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "User counts, AI usage and estimated cost by feature and day, and the sizes of the queues",
+                "operationId": "overview_1",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/catalog/pending": {
+            "get": {
+                "tags": [
+                    "Admin"
+                ],
+                "operationId": "pendingCatalog",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": {}
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/academic/subjects": {
             "get": {
                 "tags": [
@@ -4750,7 +5595,7 @@
                 "tags": [
                     "Academic documents"
                 ],
-                "operationId": "get_3",
+                "operationId": "get_4",
                 "parameters": [
                     {
                         "name": "id",
@@ -4779,7 +5624,7 @@
                 "tags": [
                     "Academic documents"
                 ],
-                "operationId": "delete_2",
+                "operationId": "delete_4",
                 "parameters": [
                     {
                         "name": "id",
@@ -4921,12 +5766,69 @@
                 }
             }
         },
+        "/api/resources/{id}/links/{linkId}": {
+            "delete": {
+                "tags": [
+                    "Resources"
+                ],
+                "operationId": "removeLink",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "linkId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/dashboard/items/{ref}": {
+            "delete": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Undo a pin, snooze or skip",
+                "operationId": "clear",
+                "parameters": [
+                    {
+                        "name": "ref",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/api/connections/{id}": {
             "delete": {
                 "tags": [
                     "Connections"
                 ],
-                "operationId": "dismiss",
+                "operationId": "dismiss_1",
                 "parameters": [
                     {
                         "name": "id",
@@ -4984,7 +5886,7 @@
                 "tags": [
                     "Companion"
                 ],
-                "operationId": "delete_3",
+                "operationId": "delete_5",
                 "parameters": [
                     {
                         "name": "id",
@@ -5273,6 +6175,156 @@
                     "conceptIds"
                 ]
             },
+            "Input": {
+                "type": "object",
+                "properties": {
+                    "resourceType": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 0
+                    },
+                    "url": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "minLength": 0
+                    },
+                    "documentId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "providerName": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "minLength": 0
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "minLength": 0
+                    },
+                    "language": {
+                        "type": "string",
+                        "maxLength": 8,
+                        "minLength": 0
+                    },
+                    "level": {
+                        "type": "string"
+                    },
+                    "teachingStyle": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 30,
+                            "minLength": 0
+                        },
+                        "maxItems": 8,
+                        "minItems": 0
+                    }
+                },
+                "required": [
+                    "resourceType",
+                    "title"
+                ]
+            },
+            "Dto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "resourceType": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "documentId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "providerName": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "level": {
+                        "type": "string"
+                    },
+                    "teachingStyle": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "curated": {
+                        "type": "boolean"
+                    },
+                    "mine": {
+                        "type": "boolean"
+                    },
+                    "reviewStatus": {
+                        "type": "string"
+                    },
+                    "links": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Link"
+                        }
+                    },
+                    "myHelpful": {
+                        "type": "boolean"
+                    },
+                    "myClarity": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "helpfulCount": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "notHelpfulCount": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "version": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "Link": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "targetType": {
+                        "type": "string"
+                    },
+                    "targetId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "domain": {
+                        "type": "string"
+                    },
+                    "targetTitle": {
+                        "type": "string"
+                    }
+                }
+            },
             "QuestionInput": {
                 "type": "object",
                 "properties": {
@@ -5444,6 +6496,23 @@
                 "properties": {
                     "content": {
                         "type": "string"
+                    }
+                }
+            },
+            "WeeklyGoalRequest": {
+                "type": "object",
+                "properties": {
+                    "targetMinutes": {
+                        "type": "integer",
+                        "format": "int32",
+                        "maximum": 6000,
+                        "minimum": 0
+                    },
+                    "targetItems": {
+                        "type": "integer",
+                        "format": "int32",
+                        "maximum": 500,
+                        "minimum": 0
                     }
                 }
             },
@@ -7128,6 +8197,66 @@
                     }
                 }
             },
+            "LinkInput": {
+                "type": "object",
+                "properties": {
+                    "targetType": {
+                        "type": "string"
+                    },
+                    "targetId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "targetId",
+                    "targetType"
+                ]
+            },
+            "FeedbackInput": {
+                "type": "object",
+                "properties": {
+                    "helpful": {
+                        "type": "boolean"
+                    },
+                    "clarity": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "comment": {
+                        "type": "string",
+                        "maxLength": 1000,
+                        "minLength": 0
+                    }
+                }
+            },
+            "ReportRequest": {
+                "type": "object",
+                "properties": {
+                    "targetType": {
+                        "type": "string"
+                    },
+                    "targetId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 0
+                    },
+                    "details": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "reason",
+                    "targetId",
+                    "targetType"
+                ]
+            },
             "TopicSuggestion": {
                 "type": "object",
                 "properties": {
@@ -7289,6 +8418,18 @@
                     }
                 }
             },
+            "DeleteRequest": {
+                "type": "object",
+                "properties": {
+                    "password": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "password"
+                ]
+            },
             "DiagnoseRequest": {
                 "type": "object",
                 "properties": {
@@ -7301,18 +8442,12 @@
                     }
                 }
             },
-            "ReportRequest": {
+            "SnoozeRequest": {
                 "type": "object",
                 "properties": {
-                    "targetType": {
-                        "type": "string"
-                    },
-                    "targetId": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "reason": {
-                        "type": "string"
+                    "days": {
+                        "type": "integer",
+                        "format": "int32"
                     }
                 }
             },
@@ -7707,6 +8842,17 @@
                     "password"
                 ]
             },
+            "PasswordResetRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "temporaryPassword": {
+                        "type": "string"
+                    }
+                }
+            },
             "Decision": {
                 "type": "object",
                 "properties": {
@@ -7748,6 +8894,35 @@
                     "reviewedAt": {
                         "type": "string",
                         "format": "date-time"
+                    }
+                }
+            },
+            "CuratedRequest": {
+                "type": "object",
+                "properties": {
+                    "resource": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "links": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            },
+            "ReviewRequest": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    },
+                    "notes": {
+                        "type": "string"
                     }
                 }
             },
@@ -8478,6 +9653,61 @@
                     }
                 }
             },
+            "Recommendation": {
+                "type": "object",
+                "properties": {
+                    "resource": {
+                        "$ref": "#/components/schemas/Dto"
+                    },
+                    "score": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "why": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "Recommendations": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Recommendation"
+                        }
+                    },
+                    "searchSuggestions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SearchSuggestion"
+                        }
+                    },
+                    "aiAvailable": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "SearchSuggestion": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "why": {
+                        "type": "string"
+                    },
+                    "searchUrl": {
+                        "type": "string"
+                    }
+                }
+            },
             "PageResultQuestionDto": {
                 "type": "object",
                 "properties": {
@@ -8602,8 +9832,11 @@
                         "type": "string"
                     },
                     "readiness": {
-                        "type": "number",
-                        "format": "double"
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "nextExamDate": {
+                        "type": "string"
                     },
                     "conceptsDemonstrated": {
                         "type": "integer",
@@ -8635,6 +9868,16 @@
                             }
                         }
                     },
+                    "laneCounts": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    "balanceNote": {
+                        "type": "string"
+                    },
                     "progress": {
                         "$ref": "#/components/schemas/Progress"
                     },
@@ -8650,6 +9893,30 @@
                     "xpToday": {
                         "type": "integer",
                         "format": "int32"
+                    },
+                    "xpTotal": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "missions": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "weeklyGoal": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "reminder": {
+                        "type": "string"
+                    },
+                    "recentActivity": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RecentItem"
+                        }
                     }
                 }
             },
@@ -8674,6 +9941,9 @@
                     },
                     "action": {
                         "$ref": "#/components/schemas/Action"
+                    },
+                    "pinned": {
+                        "type": "boolean"
                     }
                 }
             },
@@ -8709,6 +9979,17 @@
                     }
                 }
             },
+            "RecentItem": {
+                "type": "object",
+                "properties": {
+                    "at": {
+                        "type": "string"
+                    },
+                    "text": {
+                        "type": "string"
+                    }
+                }
+            },
             "SkillsProgress": {
                 "type": "object",
                 "properties": {
@@ -8720,8 +10001,8 @@
                         "type": "string"
                     },
                     "percentComplete": {
-                        "type": "number",
-                        "format": "double"
+                        "type": "integer",
+                        "format": "int32"
                     },
                     "projectedCompletion": {
                         "type": "string"
@@ -8742,6 +10023,19 @@
                     "longest": {
                         "type": "integer",
                         "format": "int32"
+                    },
+                    "freezes": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "qualifiedToday": {
+                        "type": "boolean"
+                    },
+                    "restDayToday": {
+                        "type": "boolean"
+                    },
+                    "comebackAvailable": {
+                        "type": "boolean"
                     }
                 }
             },

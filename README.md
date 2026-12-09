@@ -217,7 +217,7 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-Wait for the `Database: connected …` line and `Started SmartStudyApplication`.
+Wait for `Started SmartStudyApplication` and, just after it, the `Database: connected …` line.
 
 Terminal 2 — frontend:
 
@@ -238,10 +238,12 @@ starts PostgreSQL (Docker), the backend and the frontend together.
 1. Click **Create a free account**, fill in the form (your timezone is detected automatically), confirm you are 18+ and accept the privacy notice.
 2. Answer the three onboarding questions — or press **Skip setup**. Everything can be changed later in Settings.
 3. The dashboard shows one clear **Next up** step and three lanes (Must do · Should do · Explore), each with a reason.
-4. **My Skills → Explore skills → Python Fundamentals → Start this skill**, then **Use the learning path** for a week-by-week roadmap with a project.
-5. On the track page press **Learn this** on *Variables & data types*: read the lesson, answer the check questions, then
-   **Practise this topic**. Open **Rewards** — XP and the day's streak only appear after real answers.
-6. **Knowledge Maps** shows what you have shown you understand; on a hard topic press **I'm stuck** for a short gap check.
+4. **My Skills → Explore skills → Python Fundamentals → Start this skill → Create goal**, then **Use the learning path** for a
+   week-by-week roadmap with a project.
+5. In the roadmap press **Learn** next to *Variables & data types — learn*: read the lesson, answer the check questions
+   (**Submit answer**), then **Practise this topic**. Open **Rewards** — XP and the day's streak only appear after real answers.
+6. **Knowledge Maps** shows what you have shown you understand. Open a topic from the map and press **I'm stuck** for a
+   short gap check.
 7. **College Learning → Set up my semester**: search for your college (or add it), choose or add your programme,
    then use a syllabus another student shared, upload yours, or press **Enter it myself** and add subjects, units and topics.
 8. **Exams and plans → Add exam**, then **Open plan → Make my plan**. Tick sessions as you finish them; the plan adjusts and says why.
@@ -294,7 +296,9 @@ With a native PostgreSQL: `DROP DATABASE smartstudy;` and `CREATE DATABASE smart
 
 `cd backend && ./mvnw -Pprod-bundle package` builds the React app and puts it inside one jar; run it with
 `java -jar target/smart-study-organizer-1.0.0.jar --spring.profiles.active=prod` and open <http://localhost:8080>.
-Put it behind HTTPS before real students use it — see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+The `prod` profile marks the session cookie `Secure`; browsers still accept it on `http://localhost`, which is why this
+local test works, but on any real address the app **must** be served over HTTPS — see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+(The first `-Pprod-bundle` build downloads one extra Maven plugin, so run it online once.)
 A `docker-compose.full.yml` (database + app in containers) is part of Phase 8 (packaging) and does not exist yet.
 
 ## 15. Troubleshooting (top 15)
