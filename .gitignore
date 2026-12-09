@@ -13,8 +13,9 @@ dist/
 node_modules/
 
 # Uploaded files and runtime data
-storage/
-backend/storage/
+# Uploaded files (STORAGE_DIR). Anchored so the Java package com/smartstudy/storage is NOT ignored.
+/storage/
+/backend/storage/
 
 # Logs and test output
 *.log
