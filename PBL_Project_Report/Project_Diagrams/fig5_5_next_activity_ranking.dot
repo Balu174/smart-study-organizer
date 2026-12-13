@@ -1,0 +1,13 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.3; ranksep=0.26;
+  a [label="Collect candidates from both sections\n(reviews, plan items, lessons, gap checks, skill tasks)", fillcolor="#E3F2FD"];
+  b [label="Drop skill items if skills are paused;\nhide snoozed / skipped items until their date"];
+  c [label="score = urgency x importance x need x preference"];
+  d [label="Pinned items +1000; sort each lane by score"];
+  e [label="Keep top 3 per lane: MUST, SHOULD, EXPLORE"];
+  f [label="Exam within 7 days?", shape=diamond, style=filled, fillcolor="#FFF8E1"];
+  g [label="At least 70% academic items in MUST / SHOULD"];
+  h [label="Keep at least one skill item visible\n(unless skills are paused)"];
+  i [label="Next up = first item of the first non-empty lane", fillcolor="#E0F2F1"];
+  a -> b -> c -> d -> e -> f; f -> g [label="yes"]; g -> h; f -> h [label="no"]; h -> i;
+}

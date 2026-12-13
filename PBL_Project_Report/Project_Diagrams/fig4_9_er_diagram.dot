@@ -1,0 +1,29 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.2; ranksep=0.4;
+  node [shape=record, style=filled, fillcolor="#FFFFFF", fontsize=10];
+  users [label="{users|PK id\lemail, role, timezone\l}", fillcolor="#E3F2FD"];
+  prefs [label="{user_preferences|PK,FK user_id\l}"];
+  ap [label="{academic_profiles|FK user_id\l}"];
+  cur [label="{curricula|verification_status\l}"];
+  sub [label="{subjects|FK curriculum_id\l}"];
+  uni [label="{units|FK subject_id\l}"];
+  con [label="{concepts|domain\lFK unit / track / goal\l}", fillcolor="#E8F5E9"];
+  pre [label="{concept_prerequisites|FK concept_id\lFK prerequisite_id\l}"];
+  trk [label="{skill_tracks}"];
+  goal [label="{learning_goals|FK user_id\l}"];
+  doc [label="{documents|FK user_id\l}"];
+  job [label="{extraction_jobs|FK document_id\l}"];
+  q [label="{questions|type, spec (jsonb)\l}"];
+  ps [label="{practice_sessions|FK user_id\l}"];
+  at [label="{attempts|FK session_id\lFK question_id\l}"];
+  cm [label="{concept_mastery|FK user_id, concept_id\lscore, state\l}", fillcolor="#E8F5E9"];
+  mev [label="{mastery_events}"];
+  rm [label="{roadmaps|FK user_id\l}"];
+  ri [label="{roadmap_items|FK roadmap_id\lFK concept_id\l}"];
+  xp [label="{xp_ledger|FK user_id\l}"];
+  users -> prefs [label="1:1"]; users -> ap; users -> doc; users -> goal;
+  users -> ps [minlen=3]; users -> rm [minlen=3]; users -> xp [minlen=2]; users -> cm [minlen=4];
+  ap -> cur [label="N:M"]; cur -> sub; sub -> uni; uni -> con; trk -> con; goal -> con [minlen=2];
+  con -> pre; doc -> job; ps -> at; q -> at; q -> con [label="N:M", dir=both];
+  con -> cm; cm -> mev; rm -> ri; con -> ri;
+}

@@ -1,0 +1,15 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.3; ranksep=0.28;
+  s [label="Start: exam, portions, student minutes per day", fillcolor="#E3F2FD"];
+  a [label="Days left -> suggested mode\n(<= 5 Sprint, > 21 Deep learning, else Exam preparation)"];
+  b [label="Effort per topic from its mastery state and the mode"];
+  c [label="Order: prerequisites first (Kahn's topological sort),\nthen priority = weight x (1 - readiness)"];
+  d [label="Reserve last day(s) for revision;\none mock exam if >= 4 days remain"];
+  e [label="Daily capacity = minutes - 15% slack - work already done"];
+  f [label="Total work fits?", shape=diamond, style=filled, fillcolor="#FFF8E1"];
+  g [label="Triage: keep highest-priority topics with their\nprerequisites; list others as DEPRIORITISED"];
+  h [label="Fill days in order with 25-50 minute sessions"];
+  i [label="Top half by priority (+ foundations) = MUST, rest = SHOULD"];
+  j [label="Save roadmap, roadmap_items, plan_changes (with reasons)", fillcolor="#E0F2F1"];
+  s -> a -> b -> c -> d -> e -> f; f -> h [label="yes"]; f -> g [label="no"]; g -> h -> i -> j;
+}

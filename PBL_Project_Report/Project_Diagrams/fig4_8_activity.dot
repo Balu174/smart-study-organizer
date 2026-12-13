@@ -1,0 +1,24 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.25; ranksep=0.22;
+  node [fontsize=12];
+  s [label="", shape=circle, style=filled, fillcolor=black, width=0.22];
+  e [label="", shape=doublecircle, style=filled, fillcolor=black, width=0.18];
+  a1 [label="Register and sign in"]; a2 [label="Onboarding (optional)"];
+  d1 [label="Section?", shape=diamond, style=filled, fillcolor="#FFF8E1"];
+  c1 [label="Set up semester\n(upload or enter)"]; c2 [label="Review & confirm"]; c3 [label="Exam -> study plan"];
+  k1 [label="Choose track / goal"]; k2 [label="Skill roadmap"];
+  n1 [label="Dashboard: next activities"];
+  l1 [label="Open lesson"]; l2 [label="Answer question"];
+  g1 [label="Grade + update mastery"];
+  d2 [label="Gap\nsuspected?", shape=diamond, style=filled, fillcolor="#FFF8E1"];
+  gp [label="Gap check (7 steps)"];
+  x1 [label="XP, streak, replan"];
+  d3 [label="Continue?", shape=diamond, style=filled, fillcolor="#FFF8E1"];
+  s -> a1 -> a2 -> d1;
+  d1 -> c1 [label="College"]; c1 -> c2 -> c3 -> n1;
+  d1 -> k1 [label="Skills"]; k1 -> k2 -> n1;
+  n1 -> l1 -> l2 -> g1 -> d2;
+  d2 -> gp [label="yes"]; gp -> l1 [label="return", constraint=false];
+  d2 -> x1 [label="no"]; x1 -> d3;
+  d3 -> n1 [label="yes", constraint=false]; d3 -> e [label="no"];
+}

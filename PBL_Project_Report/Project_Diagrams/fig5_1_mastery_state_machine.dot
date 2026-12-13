@@ -1,0 +1,16 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.6; ranksep=0.5;
+  node [shape=box, style="rounded,filled", fillcolor="#E8F5E9", fontsize=11];
+  NS [label="NOT_STARTED", fillcolor="#ECEFF1"]; UP [label="UPCOMING", fillcolor="#ECEFF1"];
+  CL [label="CURRENTLY_LEARNING"]; NP [label="NEEDS_PRACTICE", fillcolor="#FFF3E0"];
+  DU [label="DEMONSTRATED_UNDERSTANDING", fillcolor="#C8E6C9"]; MA [label="MASTERED", fillcolor="#A5D6A7"];
+  NR [label="NEEDS_REVISION", fillcolor="#FFE0B2"];
+  {rank=same; NS; UP;} {rank=same; CL; NP;} {rank=same; MA; NR;}
+  NS -> UP [label="in a plan"]; NS -> CL [label="first answer /\nlesson opened"]; UP -> CL;
+  CL -> NP [label="score < 0.60\nafter >= 3 answers"]; NP -> CL [label="score >= 0.60", constraint=false];
+  CL -> DU [label="score >= 0.75, >= 4 answers,\nvariety, unseen item right"]; NP -> DU;
+  DU -> MA [label="score >= 0.85, retention\npassed >= 7 days later,\napplication, 2 days"];
+  DU -> NR [label="failed retention /\nforgotten / review due"];
+  MA -> NR [label="failed retention /\nreview due", constraint=false];
+  NR -> DU [label="retention passed"];
+}

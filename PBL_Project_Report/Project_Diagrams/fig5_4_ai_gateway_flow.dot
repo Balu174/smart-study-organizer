@@ -1,0 +1,17 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.3; ranksep=0.26;
+  a [label="Feature service builds AiRequest\n(prompt template + minimal context)", fillcolor="#E3F2FD"];
+  b [label="AI_PROVIDER = none?", shape=diamond, style=filled, fillcolor="#FFF8E1"];
+  b1 [label="503 AI_NOT_CONFIGURED\n(non-AI path still works)", fillcolor="#FFEBEE"];
+  c [label="Per-user rate limit (default 20 / minute)"];
+  d [label="Daily token budget: per user and global"];
+  e [label="Call provider (java.net.http.HttpClient, timeout)"];
+  f [label="HTTP 429 / 5xx?", shape=diamond, style=filled, fillcolor="#FFF8E1"];
+  f1 [label="Retry once after 800 ms"];
+  g [label="Structured output?", shape=diamond, style=filled, fillcolor="#FFF8E1"];
+  h [label="Parse JSON + validate;\none repair request, else AI_OUTPUT_INVALID"];
+  i [label="Write ai_usage_log (tokens, latency, cost; no prompt text)"];
+  j [label="Return result, labelled as AI;\ndata changes need student confirmation", fillcolor="#E0F2F1"];
+  a -> b; b -> b1 [label="yes"]; b -> c [label="no"]; c -> d -> e -> f; f -> f1 [label="yes"]; f1 -> g; f -> g [label="no"];
+  g -> h [label="yes"]; h -> i; g -> i [label="no"]; i -> j;
+}

@@ -1,0 +1,9 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.3; ranksep=0.35;
+  node [fontsize=11];
+  pages [label="React pages (src/features/*)\ncollege, skills, studio, maps, progress, rewards, resources, settings", fillcolor="#E3F2FD"];
+  rq [label="TanStack Query hooks (useQuery / useMutation)\ncache, loading / error states, invalidation", fillcolor="#E3F2FD"];
+  client [label="lib/api client (axios)\nadds X-XSRF-TOKEN, normalises errors to ApiError", fillcolor="#E3F2FD"];
+  api [shape=record, style=filled, fillcolor="#E8F5E9", fontsize=10, label="{Spring Boot REST API (135 documented paths)|/api/auth/*, /api/me/*\l/api/academic/*, /api/exams/*, /api/catalog/*\l/api/skills/*\l/api/studio/*, /api/practice/*, /api/questions/*\l/api/knowledge-map, /api/concepts/*, /api/gaps/*, /api/progress\l/api/dashboard\l/api/companion/*\l/api/motivation/*, /api/resources/*, /api/system/*, /api/admin/*\l}"];
+  pages -> rq -> client -> api [label=" JSON over HTTP"];
+}

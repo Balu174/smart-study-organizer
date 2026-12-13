@@ -1,0 +1,21 @@
+
+digraph G { rankdir=LR; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.12; ranksep=0.9;
+  node [shape=ellipse, style=filled, fillcolor="#F4F6F8", fontsize=10, width=2.3];
+  st [label="Student\n(actor)", shape=box, style="rounded", width=1.0];
+  ad [label="Administrator\n(actor)", shape=box, style="rounded", width=1.0];
+  ai [label="AI provider\n(external,\noptional)", shape=box, style="rounded,dashed", width=1.0];
+  subgraph cluster_sys { label="Smart Study Organizer"; style="rounded"; color="#37474F";
+    u1 [label="Register / sign in"]; u2 [label="Onboarding & preferences"];
+    u3 [label="Set up semester\n(upload or enter syllabus)"]; u4 [label="Review & confirm draft"];
+    u5 [label="Add exam & get study plan"]; u6 [label="Choose track / skill goal"];
+    u7 [label="Study a lesson"]; u8 [label="Practise, quiz, write code"];
+    u9 [label="Knowledge map & gap check"]; u10 [label="Chat with companion"];
+    u11 [label="Organise resources"]; u12 [label="Progress, XP, streak"];
+    u13 [label="Export / delete my data"];
+    a1 [label="Verify shared curriculum"]; a2 [label="Review resources & reports"];
+    a3 [label="Monitor AI usage"]; a4 [label="Reset a student password"];
+  }
+  st -> {u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13} [arrowhead=none];
+  {a1 a2 a3 a4} -> ad [arrowhead=none];
+  u10 -> ai [style=dashed, arrowhead=none]; u4 -> ai [style=dashed, arrowhead=none];
+}

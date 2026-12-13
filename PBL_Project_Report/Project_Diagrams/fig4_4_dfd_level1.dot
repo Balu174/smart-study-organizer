@@ -1,0 +1,29 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.25; ranksep=0.4;
+  node [shape=circle, fixedsize=true, width=1.25, fillcolor="#E3F2FD", fontsize=10];
+  st [label="Student", shape=box, fixedsize=false, fillcolor="#FFFFFF"];
+  p1 [label="1.0\nAuthenticate\n& profile"];
+  p2 [label="2.0\nBuild\ncurriculum"];
+  p3 [label="3.0\nTeach &\npractise"];
+  p4 [label="4.0\nGrade &\nupdate\nmastery"];
+  p5 [label="5.0\nPlan exams\n& roadmaps"];
+  p6 [label="6.0\nRank next\nactivities"];
+  p7 [label="7.0\nAward XP\n& streaks"];
+  node [shape=box, style=filled, fixedsize=false, fillcolor="#E0F2F1", fontsize=10];
+  d1 [label="D1 users,\npreferences,\nsessions"];
+  d2 [label="D2 documents,\ncurricula,\nconcepts"];
+  d3 [label="D3 questions,\nlessons,\nattempts"];
+  d4 [label="D4 concept_\nmastery, events,\ngaps"];
+  d5 [label="D5 exams,\nroadmaps,\nplan_changes"];
+  d6 [label="D6 xp_ledger,\nstreaks,\nbadges"];
+  {rank=same; p1; p2; p3;}
+  {rank=same; d1; d2; d3;}
+  {rank=same; p4; p7;}
+  {rank=same; d4; d6;}
+  {rank=same; p5; p6;}
+  st -> p1 [label="credentials"]; st -> p2 [label="syllabus"]; st -> p3 [label="answers"];
+  p1 -> d1; p2 -> d2; d2 -> p3; p3 -> d3 [dir=both];
+  p3 -> p4 [label="graded\nattempt"]; p3 -> p7 [label="after\ncommit"]; p4 -> d4; p7 -> d6;
+  d4 -> p5; d4 -> p6; p5 -> d5 [dir=both]; d5 -> p6;
+  p6 -> st [label="next\nactivities", constraint=false];
+}

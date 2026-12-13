@@ -1,0 +1,14 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.3; ranksep=0.4;
+  node [shape=record, style=filled, fillcolor="#FFFFFF", fontsize=11];
+  ap [label="{«abstract» AbstractPlanner\<I\>|MIN_SESSION = 25, MAX_SESSION = 50\lSLACK = 0.15\l|+ plan(input): PlanResult\l}", fillcolor="#FFF8E1"];
+  xp [label="{ExamPlanner|+ suggestMode(daysLeft, threshold)\l}"]; sp [label="{SkillPlanner}"];
+  dg [label="{DependencyGraph|+ addEdge(concept, prerequisite)\l+ hasCycle()\l+ topologicalOrder()\l}"];
+  rd [label="{Readiness|+ topic(mastery, examStyle)\l}"];
+  ag [label="{AiGateway|+ complete(request)\l+ stream(request, onText)\l+ completeJson(request, type)\l}", fillcolor="#FCE4EC"];
+  apv [label="{«interface» AiProvider|+ model(tier)\l}", fillcolor="#FFF8E1"];
+  p1 [label="{AnthropicProvider}"]; p2 [label="{OpenAiCompatibleProvider}"]; p3 [label="{DisabledAiProvider}"];
+  ap -> xp [dir=back, arrowtail=empty]; ap -> sp [dir=back, arrowtail=empty]; xp -> dg; xp -> rd;
+  dg -> ag [style=invis]; rd -> ag [style=invis];
+  ag -> apv; apv -> p1 [dir=back, arrowtail=empty, style=dashed]; apv -> p2 [dir=back, arrowtail=empty, style=dashed]; apv -> p3 [dir=back, arrowtail=empty, style=dashed];
+}

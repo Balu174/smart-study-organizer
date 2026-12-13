@@ -1,0 +1,10 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.35; ranksep=0.28;
+  t [label="Trigger: >= 3 conceptual/application failures\nand a weak REQUIRED prerequisite\n(AdaptationRules -> DIAGNOSE_PREREQUISITE)", fillcolor="#FFF8E1"];
+  s1 [label="1. Find what it builds on (<= 3 suspects)"];
+  s2 [label="2. Short diagnostic (<= 8 auto-marked items)"];
+  s3 [label="3. Confirm the gap (pass mark 0.6)"];
+  s4 [label="4. Why it matters"]; s5 [label="5. Learn the gap"]; s6 [label="6. Reassess"];
+  s7 [label="7. Back to the original topic", fillcolor="#E0F2F1"];
+  t -> s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+}

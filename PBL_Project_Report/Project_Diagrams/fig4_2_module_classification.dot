@@ -1,0 +1,10 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.15; ranksep=0.5;
+  root [label="com.smartstudy (Spring Boot application)", fillcolor="#CFD8DC"];
+  p [label="Platform\n\ncommon\nauth\nuser, account\nsystem\nstorage"];
+  c [label="College Learning\n\ncatalog\nacademic\ndocument\nquestion"];
+  k [label="Skill\nDevelopment\n\nskills"];
+  e [label="Shared learning engine\n\nstudio, practice\nmastery, planner\nintelligence, resource\nmotivation, companion, ai"];
+  o [label="Operations\n\nadmin\ndemo, seed\nconnections"];
+  root -> {p c k e o};
+}

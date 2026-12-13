@@ -1,0 +1,16 @@
+
+digraph G { rankdir=TB; fontname="DejaVu Sans"; fontsize=12; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#37474F", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9, color="#37474F", arrowsize=0.7]; nodesep=0.9; ranksep=0.7;
+  st [label="Student", style=filled, fillcolor="#FFFFFF", shape=box];
+  ad [label="Administrator", style=filled, fillcolor="#FFFFFF", shape=box];
+  sys [label="0\nSmart Study\nOrganizer", shape=circle, fillcolor="#E3F2FD", width=1.6, fixedsize=true];
+  ai [label="AI provider\n(optional)", shape=box, style="filled,dashed", fillcolor="#FFFFFF"];
+  j0 [label="Judge0\n(optional)", shape=box, style="filled,dashed", fillcolor="#FFFFFF"];
+  {rank=same; st; ad;}
+  {rank=same; ai; j0;}
+  st -> sys [label="registration, syllabus,\nexams, goals, answers"];
+  sys -> st [label="lessons, feedback,\nmastery, plans, progress"];
+  ad -> sys [label="verification\ndecisions"];
+  sys -> ad [label="queues, reports,\nAI usage"];
+  sys -> ai [label="prompt +\nminimal context"]; ai -> sys [label="text / JSON"];
+  sys -> j0 [label="code + tests"]; j0 -> sys [label="run results"];
+}
